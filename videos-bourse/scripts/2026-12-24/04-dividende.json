@@ -1,7 +1,7 @@
 {
  "id": "dividende",
  "titre": "Le dividende n'est pas un cadeau",
- "couleur": "orange",
+ "objet": "pieces",
  "legende": "On te verse 5 €… et l'action baisse de 5 €. Explication 💶",
  "hashtags": [
   "bourse",
@@ -19,16 +19,14 @@
    "type": "accroche",
    "titre": "Le dividende n'est pas un cadeau",
    "sous": "Ce qu'on oublie de dire",
-   "emoji": "🎁",
-   "say": "On t'a peut-être dit que les dividendes, c'est de l'argent gratuit. C'est faux.",
-   "humeur": "surpris"
+   "say": "On t'a peut-être dit que les dividendes, c'est de l'argent gratuit. C'est faux."
   },
   {
    "type": "texte",
    "titre": "Un dividende, c'est quoi ?",
-   "emoji": "💶",
    "texte": "Une partie de l'argent de l'entreprise, versée à ses actionnaires",
-   "say": "Un dividende, c'est de l'argent que l'entreprise verse à ses actionnaires."
+   "say": "Un dividende, c'est de l'argent que l'entreprise verse à ses actionnaires.",
+   "objet": "coffre"
   },
   {
    "type": "barres",
@@ -83,14 +81,14 @@
    "titre": "Alors, à quoi ça sert ?",
    "items": [
     {
-     "e": "🏦",
      "n": "Verser",
-     "t": "l'actionnaire reçoit l'argent tout de suite"
+     "t": "l'actionnaire reçoit l'argent tout de suite",
+     "icone": "banknote"
     },
     {
-     "e": "🏗️",
      "n": "Garder",
-     "t": "l'entreprise investit pour grandir"
+     "t": "l'entreprise investit pour grandir",
+     "icone": "building-2"
     }
    ],
    "signe": "ou",
@@ -102,10 +100,9 @@
   {
    "type": "texte",
    "titre": "Le signal à surveiller",
-   "emoji": "🚩",
-   "humeur": "inquiet",
    "texte": "Un rendement énorme vient parfois d'un cours qui s'est effondré",
-   "say": "Et méfie-toi d'un rendement énorme. Parfois, c'est juste le prix de l'action qui s'est effondré."
+   "say": "Et méfie-toi d'un rendement énorme. Parfois, c'est juste le prix de l'action qui s'est effondré.",
+   "objet": "bulle"
   },
   {
    "type": "fin",

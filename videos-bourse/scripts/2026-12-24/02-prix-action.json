@@ -1,7 +1,7 @@
 {
  "id": "prix-action",
  "titre": "Pourquoi le prix d'une action bouge ?",
- "couleur": "violet",
+ "objet": "balance",
  "legende": "Personne ne « décide » du prix d'une action. Voilà comment il se fabrique 👀",
  "hashtags": [
   "bourse",
@@ -19,25 +19,23 @@
    "type": "accroche",
    "titre": "Qui décide du prix d'une action ?",
    "sous": "Réponse en 1 minute",
-   "emoji": "🤔",
-   "say": "Qui décide du prix d'une action ? Personne. Enfin… tout le monde.",
-   "humeur": "surpris"
+   "say": "Qui décide du prix d'une action ? Personne. Enfin… tout le monde."
   },
   {
    "type": "duel",
    "titre": "Deux camps face à face",
    "items": [
     {
-     "e": "🙋",
      "n": "Acheteur",
      "t": "« Je paie 20 €, pas plus »",
-     "c": "vert"
+     "c": "vert",
+     "icone": "shopping-cart"
     },
     {
-     "e": "🧑‍💼",
      "n": "Vendeur",
      "t": "« Je vends à 21 €, pas moins »",
-     "c": "rouge"
+     "c": "rouge",
+     "icone": "tag"
     }
    ],
    "say": [
@@ -91,16 +89,16 @@
    "titre": "Ce qui les fait changer d'avis",
    "items": [
     {
-     "e": "📊",
-     "t": "Les résultats de l'entreprise"
+     "t": "Les résultats de l'entreprise",
+     "icone": "chart-column"
     },
     {
-     "e": "🏦",
-     "t": "Les taux d'intérêt"
+     "t": "Les taux d'intérêt",
+     "icone": "landmark"
     },
     {
-     "e": "😱",
-     "t": "Les émotions"
+     "t": "Les émotions",
+     "icone": "activity"
     }
    ],
    "say": [
@@ -113,7 +111,8 @@
    "type": "texte",
    "titre": "Le piège à connaître",
    "texte": "Une bonne nouvelle déjà attendue ne fait pas forcément monter le prix.",
-   "say": "Attention. Une bonne nouvelle que tout le monde attendait est souvent déjà dans le prix."
+   "say": "Attention. Une bonne nouvelle que tout le monde attendait est souvent déjà dans le prix.",
+   "objet": "documents"
   },
   {
    "type": "fin",

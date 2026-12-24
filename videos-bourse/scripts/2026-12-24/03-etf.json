@@ -1,7 +1,7 @@
 {
  "id": "etf",
  "titre": "C'est quoi un ETF ?",
- "couleur": "vert",
+ "objet": "panier",
  "legende": "Au lieu de chercher la bonne entreprise… tu prends tout le panier 🧺",
  "hashtags": [
   "bourse",
@@ -20,32 +20,30 @@
    "type": "accroche",
    "titre": "Acheter 500 entreprises d'un coup ?",
    "sous": "C'est possible",
-   "emoji": "🧺",
-   "say": "Tu peux acheter un petit bout de cinq cents entreprises, d'un seul coup.",
-   "humeur": "surpris"
+   "say": "Tu peux acheter un petit bout de cinq cents entreprises, d'un seul coup."
   },
   {
    "type": "texte",
    "titre": "Ça s'appelle un ETF",
-   "emoji": "🧺",
    "texte": "Un panier d'actions, qui s'achète comme une seule action",
-   "say": "Ça s'appelle un ETF. C'est un panier rempli d'actions, qui s'achète comme une seule."
+   "say": "Ça s'appelle un ETF. C'est un panier rempli d'actions, qui s'achète comme une seule.",
+   "icone": "shopping-basket"
   },
   {
    "type": "liste",
    "titre": "Il suit un indice",
    "items": [
     {
-     "e": "🇫🇷",
-     "t": "CAC 40 : 40 grandes entreprises"
+     "t": "CAC 40 : 40 grandes entreprises",
+     "icone": "map-pin"
     },
     {
-     "e": "🇺🇸",
-     "t": "S&P 500 : environ 500 entreprises"
+     "t": "S&P 500 : environ 500 entreprises",
+     "icone": "flag"
     },
     {
-     "e": "🌍",
-     "t": "MSCI World : plus de 1 000"
+     "t": "MSCI World : plus de 1 000",
+     "icone": "globe"
     }
    ],
    "say": [
@@ -79,10 +77,9 @@
   {
    "type": "texte",
    "titre": "Mais attention",
-   "emoji": "⚠️",
-   "humeur": "inquiet",
    "texte": "Si tout le marché baisse, ton ETF baisse aussi",
-   "say": "Mais ce n'est pas magique. Si tout le marché baisse, ton ETF baisse aussi."
+   "say": "Mais ce n'est pas magique. Si tout le marché baisse, ton ETF baisse aussi.",
+   "objet": "dominos"
   },
   {
    "type": "quiz",

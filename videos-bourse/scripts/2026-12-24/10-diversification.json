@@ -1,7 +1,7 @@
 {
  "id": "diversification",
  "titre": "Ne mets pas tous tes œufs…",
- "couleur": "bleu",
+ "objet": "oeufs",
  "legende": "Vendeur de glaces + vendeur de parapluies = une idée géniale 🍦☂️",
  "hashtags": [
   "bourse",
@@ -19,7 +19,6 @@
    "type": "accroche",
    "titre": "Glaces ou parapluies ?",
    "sous": "La bourse en 1 histoire",
-   "emoji": "☂️",
    "say": "Tu vends des glaces, ou des parapluies ? La bonne réponse va te servir en bourse."
   },
   {
@@ -27,14 +26,14 @@
    "titre": "Une seule boutique",
    "items": [
     {
-     "e": "🍦",
      "n": "Glaces",
-     "t": "super l'été, vide quand il pleut"
+     "t": "super l'été, vide quand il pleut",
+     "icone": "ice-cream-cone"
     },
     {
-     "e": "☂️",
      "n": "Parapluies",
-     "t": "super sous la pluie, vide au soleil"
+     "t": "super sous la pluie, vide au soleil",
+     "icone": "umbrella"
     }
    ],
    "say": [
@@ -58,7 +57,6 @@
    "couleur": "rouge",
    "min": 0,
    "max": 100,
-   "humeur": "inquiet",
    "legende": "Exemple inventé",
    "say": "Avec une seule boutique, tes revenus font les montagnes russes."
   },
@@ -86,16 +84,16 @@
    "titre": "En bourse, on mélange",
    "items": [
     {
-     "e": "🏭",
-     "t": "Des secteurs différents"
+     "t": "Des secteurs différents",
+     "icone": "factory"
     },
     {
-     "e": "🌍",
-     "t": "Des pays différents"
+     "t": "Des pays différents",
+     "icone": "globe"
     },
     {
-     "e": "🏢",
-     "t": "Des tailles différentes"
+     "t": "Des tailles différentes",
+     "icone": "building-2"
     }
    ],
    "say": [

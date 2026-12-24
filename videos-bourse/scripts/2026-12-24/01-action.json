@@ -1,7 +1,7 @@
 {
  "id": "action",
  "titre": "C'est quoi une action ?",
- "couleur": "bleu",
+ "objet": "part",
  "legende": "Une action, c'est une part d'entreprise, pas un ticket de loterie 🍕 Tu achèterais une part de quelle entreprise ?",
  "hashtags": [
   "bourse",
@@ -19,7 +19,6 @@
    "type": "accroche",
    "titre": "Une action, c'est une pizza",
    "sous": "La bourse sans jargon",
-   "emoji": "🍕",
    "say": "Une action, c'est une part de pizza. Et je te le prouve."
   },
   {
@@ -68,14 +67,14 @@
    "titre": "Comment tu peux gagner",
    "items": [
     {
-     "e": "💶",
      "n": "Dividende",
-     "t": "une partie du bénéfice, versée si l'entreprise le décide"
+     "t": "une partie du bénéfice, versée si l'entreprise le décide",
+     "icone": "banknote"
     },
     {
-     "e": "📈",
      "n": "Plus-value",
-     "t": "revendre plus cher que ton prix d'achat"
+     "t": "revendre plus cher que ton prix d'achat",
+     "icone": "trending-up"
     }
    ],
    "signe": "+",
@@ -87,10 +86,9 @@
   {
    "type": "texte",
    "titre": "Et si ça se passe mal ?",
-   "emoji": "📉",
    "texte": "Ta part peut perdre de la valeur, et même tomber à zéro.",
-   "humeur": "inquiet",
-   "say": "Mais si la pizzeria va mal, ta part perd de la valeur. Elle peut même tomber à zéro."
+   "say": "Mais si la pizzeria va mal, ta part perd de la valeur. Elle peut même tomber à zéro.",
+   "objet": "dominos"
   },
   {
    "type": "quiz",

@@ -1,7 +1,7 @@
 {
  "id": "moins-50-plus-100",
  "titre": "−50 % puis +50 % : le piège",
- "couleur": "rouge",
+ "objet": "escalier",
  "legende": "−50 % puis +50 %… non, tu n'es pas revenu au départ 🤯",
  "hashtags": [
   "bourse",
@@ -19,9 +19,7 @@
    "type": "accroche",
    "titre": "−50 % puis +50 % : retour au départ ?",
    "sous": "Le piège des pourcentages",
-   "emoji": "🤯",
-   "say": "Tu perds 50 %, puis tu gagnes 50 %. Tu es revenu au point de départ ? Non.",
-   "humeur": "surpris"
+   "say": "Tu perds 50 %, puis tu gagnes 50 %. Tu es revenu au point de départ ? Non."
   },
   {
    "type": "barres",
@@ -55,32 +53,31 @@
    "valeur": 25,
    "apres": " €",
    "couleur": "rouge",
-   "humeur": "inquiet",
    "legende": "alors que les deux pourcentages sont égaux",
    "say": "Il te manque encore 25 €. Pourtant, les deux pourcentages semblaient égaux."
   },
   {
    "type": "texte",
    "titre": "Pourquoi ?",
-   "emoji": "🧮",
    "texte": "Le deuxième pourcentage s'applique à une somme plus petite",
-   "say": "Parce que le deuxième pourcentage s'applique à une somme plus petite."
+   "say": "Parce que le deuxième pourcentage s'applique à une somme plus petite.",
+   "objet": "loupe"
   },
   {
    "type": "liste",
    "titre": "Pour revenir au départ",
    "items": [
     {
-     "e": "🟢",
-     "t": "−10 % → il faut +11 %"
+     "t": "−10 % → il faut +11 %",
+     "icone": "trending-down"
     },
     {
-     "e": "🟠",
-     "t": "−30 % → il faut +43 %"
+     "t": "−30 % → il faut +43 %",
+     "icone": "trending-down"
     },
     {
-     "e": "🔴",
-     "t": "−50 % → il faut +100 %"
+     "t": "−50 % → il faut +100 %",
+     "icone": "trending-down"
     }
    ],
    "say": [

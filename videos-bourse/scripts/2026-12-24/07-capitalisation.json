@@ -1,7 +1,7 @@
 {
  "id": "capitalisation",
  "titre": "Une action à 10 € est-elle moins chère ?",
- "couleur": "bleu",
+ "objet": "ville",
  "legende": "Action à 10 € ou à 500 € : laquelle est la plus chère ? Le piège classique 👇",
  "hashtags": [
   "bourse",
@@ -19,7 +19,6 @@
    "type": "accroche",
    "titre": "10 € ou 500 € : laquelle est chère ?",
    "sous": "Le piège des débutants",
-   "emoji": "🏷️",
    "say": "Une action à 10 €, une autre à 500 €. Laquelle est la plus chère ? Attention, piège."
   },
   {
@@ -27,14 +26,14 @@
    "titre": "Deux entreprises inventées",
    "items": [
     {
-     "e": "🍎",
      "n": "Pomme SA",
-     "t": "10 € l'action\n1 milliard d'actions"
+     "t": "10 € l'action\n1 milliard d'actions",
+     "icone": "building"
     },
     {
-     "e": "🍐",
      "n": "Poire SA",
-     "t": "500 € l'action\n1 million d'actions"
+     "t": "500 € l'action\n1 million d'actions",
+     "icone": "building-2"
     }
    ],
    "say": [
@@ -86,15 +85,16 @@
   {
    "type": "texte",
    "titre": "Donc…",
-   "emoji": "💡",
    "texte": "L'action à 10 € appartient à l'entreprise 20 fois plus grosse",
-   "say": "Donc l'action à 10 € appartient à une entreprise vingt fois plus grosse !"
+   "say": "Donc l'action à 10 € appartient à une entreprise vingt fois plus grosse !",
+   "objet": "loupe"
   },
   {
    "type": "texte",
    "titre": "Et pour savoir si c'est cher ?",
    "texte": "Il faut comparer ce prix à ce que l'entreprise gagne",
-   "say": "Et pour savoir si c'est vraiment cher, il faut comparer ce prix aux bénéfices. C'est le PER, la prochaine étape."
+   "say": "Et pour savoir si c'est vraiment cher, il faut comparer ce prix aux bénéfices. C'est le PER, la prochaine étape.",
+   "objet": "documents"
   },
   {
    "type": "fin",

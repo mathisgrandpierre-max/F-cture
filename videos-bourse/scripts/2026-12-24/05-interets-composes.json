@@ -1,7 +1,7 @@
 {
  "id": "interets-composes",
  "titre": "Les intérêts composés",
- "couleur": "vert",
+ "objet": "sablier",
  "legende": "36 000 € versés, environ 122 000 € à l'arrivée ? Le calcul, et ses limites ⏳",
  "hashtags": [
   "bourse",
@@ -19,7 +19,6 @@
    "type": "accroche",
    "titre": "Ton meilleur allié : le temps",
    "sous": "L'effet boule de neige",
-   "emoji": "⛄",
    "say": "En bourse, l'un de tes meilleurs alliés, c'est le temps. Regarde."
   },
   {
@@ -47,9 +46,9 @@
   {
    "type": "texte",
    "titre": "Deuxième année",
-   "emoji": "❄️",
    "texte": "Les 7 % se calculent maintenant sur 1 070 €",
-   "say": "La deuxième année, les 7 % se calculent sur 1 070 €. Tes gains font des gains."
+   "say": "La deuxième année, les 7 % se calculent sur 1 070 €. Tes gains font des gains.",
+   "objet": "courbe"
   },
   {
    "type": "barres",
@@ -87,10 +86,9 @@
   {
    "type": "texte",
    "titre": "Soyons honnêtes",
-   "emoji": "⚠️",
-   "humeur": "inquiet",
    "texte": "7 % par an est une hypothèse, avant frais, impôts et inflation",
-   "say": "Mais ces 7 % sont une hypothèse. En vrai, certaines années sont très négatives, et rien n'est promis."
+   "say": "Mais ces 7 % sont une hypothèse. En vrai, certaines années sont très négatives, et rien n'est promis.",
+   "icone": "triangle-alert"
   },
   {
    "type": "fin",

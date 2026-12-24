@@ -1,7 +1,7 @@
 {
  "id": "inflation",
  "titre": "L'argent qui dort perd de la valeur",
- "couleur": "orange",
+ "objet": "glace",
  "legende": "Tes 1 000 € sont toujours là… mais ils achètent moins 🥖",
  "hashtags": [
   "inflation",
@@ -19,9 +19,7 @@
    "type": "accroche",
    "titre": "Ton argent fond en silence",
    "sous": "Même sans y toucher",
-   "emoji": "🧊",
-   "say": "Tu ne touches pas à ton argent, et pourtant, il fond. Voilà pourquoi.",
-   "humeur": "surpris"
+   "say": "Tu ne touches pas à ton argent, et pourtant, il fond. Voilà pourquoi."
   },
   {
    "type": "barres",
@@ -46,10 +44,9 @@
   {
    "type": "texte",
    "titre": "Ton billet, lui…",
-   "emoji": "💶",
-   "humeur": "inquiet",
    "texte": "…vaut toujours 100 €. Il te manque 2 €.",
-   "say": "Mais ton billet, lui, vaut toujours 100 €. Il te manque 2 €."
+   "say": "Mais ton billet, lui, vaut toujours 100 €. Il te manque 2 €.",
+   "objet": "pieces"
   },
   {
    "type": "courbe",
@@ -105,15 +102,15 @@
    "titre": "Il n'y a pas de magie",
    "items": [
     {
-     "e": "🛟",
      "n": "Épargne",
      "t": "disponible et stable, mais peut perdre face aux prix",
-     "c": "vert"
+     "c": "vert",
+     "icone": "piggy-bank"
     },
     {
-     "e": "🎢",
      "n": "Bourse",
-     "t": "peut rapporter plus, mais peut aussi baisser fort"
+     "t": "peut rapporter plus, mais peut aussi baisser fort",
+     "icone": "chart-line"
     }
    ],
    "say": [

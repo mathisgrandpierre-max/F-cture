@@ -1,5 +1,5 @@
 """script.json -> son.wav + temps.json (voix, musique, bruitages, minutage des mots)"""
-import json,re,sys,wave,os,hashlib,warnings
+import json,re,sys,wave,os,hashlib,pickle,warnings
 warnings.filterwarnings("ignore")
 import numpy as np
 import torch,difflib,unicodedata
@@ -43,37 +43,74 @@ def dire(phrases,voix,graine):
         for k in re.findall(r"(?:\{[^{}]*\}|[^ \n{}])+",x):n=len(lettres(oral(k)));m.append([vu(k),f(c+.01),f(c+max(n,.5)-.03)]);c+=n
         out.append(m)
     return y,out,q,entendu
-def env(n,a,d):return np.minimum(np.arange(n)/SR/a,1)*np.exp(-np.arange(n)/SR/d)
-def note(f,d,dec,forme=0):
-    n=int(d*SR);t=np.arange(n)/SR;y=np.sin(2*np.pi*f*t)+(.35*np.sin(4*np.pi*f*t)+.12*np.sin(6*np.pi*f*t) if forme else .15*np.sin(4*np.pi*f*t));return y*env(n,.008 if forme else .25,dec)
-def musique(n,g):
-    """musique d'ambiance fabriquée ici : aucun droit d'auteur"""
-    r=np.random.default_rng(g);y=np.zeros(n+SR*6);base=[196.0,174.61,207.65,185.0][g%4];bpm=[92,98,104,88][(g//4)%4];b=60/bpm;pr=[[0,7,9,5],[0,5,9,7],[9,5,0,7]][(g//16)%3];k=0;t=0
-    while t*SR<n:
-        deg=pr[k%4];q=[0,3,7] if deg==9 else [0,4,7]
-        for x in q:
-            s=note(base/2*2**((deg+x)/12),4*b+1,3.0)*.10;i=int(t*SR);y[i:i+len(s)]+=s[:len(y)-i]
-        s=note(base/4*2**(deg/12),2*b,.7)*.22
-        for u in(0,2.5):
-            i=int((t+u*b)*SR);y[i:i+len(s)]+=s[:max(0,len(y)-i)]
-        for u in range(8):
-            if r.random()<.72:
-                s=note(base*2**((deg+q[r.integers(3)]+12*(r.random()<.3))/12),.6,.16,1)*.075;i=int((t+u*b/2)*SR);y[i:i+len(s)]+=s[:max(0,len(y)-i)]
+HR=48000
+def filtre(y,bas=0,haut=0,pente=2):
+    """passe-haut « bas » et passe-bas « haut », en Hz"""
+    n=len(y);N=1<<int(np.ceil(np.log2(n+HR//4)));Y=np.fft.rfft(y,N);f=np.fft.rfftfreq(N,1/HR)
+    if haut:Y*=1/(1+(f/haut)**(2*pente))**.5
+    if bas:Y*=1-1/(1+(f/bas)**(2*pente))**.5
+    return np.fft.irfft(Y,N)[:n]
+def conv(y,h):
+    n=len(y)+len(h);N=1<<int(np.ceil(np.log2(n)));return np.fft.irfft(np.fft.rfft(y,N)*np.fft.rfft(h,N),N)[:len(y)]
+def salle(y,duree=1.9,g=3):
+    """réverbération stéréo"""
+    n=int(duree*HR);r=np.random.default_rng(g);e=np.exp(-np.arange(n)/HR*6.2/duree)*np.minimum(1,np.arange(n)/HR/.012);o=[]
+    for c in(0,1):h=filtre(r.standard_normal(n)*e,250,4200);o.append(conv(y[c],h/np.sqrt(np.sum(h*h))))
+    return np.array(o)
+def env(n,a,d):return np.minimum(np.arange(n)/HR/a,1)*np.exp(-np.arange(n)/HR/d)
+def pose(y,s,t,pan=0):
+    i=int(t*HR)
+    if i<0 or i>=y.shape[1]:return
+    m=min(s.shape[-1],y.shape[1]-i);y[0,i:i+m]+=s[...,:m]*np.sqrt((1-pan)/2);y[1,i:i+m]+=s[...,:m]*np.sqrt((1+pan)/2)
+def hz(m):return 440*2**((m-69)/12)
+def musique(D,g,deb,fin):
+    """musique originale, fabriquée ici : nappe, basse, notes pincées et batterie douce. La batterie joue entre deb et fin."""
+    r=np.random.default_rng(g);n=int((D+3)*HR);nap,bas,pin,bat=[np.zeros((2,n)) for _ in range(4)];pas=60/[96,100,104,92][g%4];ton=[-3,0,2,-5][(g//4)%4]
+    # accords ouverts (mineur 9, majeur 7...), écrits note à note
+    pr=[[(45,[57,60,64,71]),(41,[57,60,64,69]),(48,[55,60,64,71]),(43,[55,59,62,69])],[(41,[57,60,64,67]),(43,[55,59,62,69]),(45,[57,60,64,71]),(48,[55,59,64,67])],[(45,[57,60,64,67]),(40,[55,59,62,67]),(41,[57,60,64,69]),(43,[55,60,62,69])]][(g//16)%3]
+    mes=4*pas;k=0;t=0;mot=[r.integers(0,4,16) for _ in range(2)];joue=[r.random(16)<.55 for _ in range(2)];tk=[]
+    while t<D+1:
+        b,A=pr[k%4];m=int((mes+1.2)*HR);x=np.arange(m)/HR;e=np.minimum(1,x/.9)*np.minimum(1,np.maximum(0,(mes+1.2-x)/1.2))
+        for a in A:
+            for c,(d,ph) in enumerate(((1.0025,0),(.9975,1.3))):
+                f=hz(a+ton)*d;s=sum(np.sin(2*np.pi*f*h*x+ph*h)/h**1.7 for h in range(1,6));i=int(t*HR);q=min(m,n-i);nap[c,i:i+q]+=(s*e)[:q]*.05
+        on=deb-.05<=t+mes*.5 and t<fin
+        for u,l in((0,1.4),(1.5,.45),(2.5,1.2)):
+            m=int(l*pas*HR);x=np.arange(m)/HR;f=hz(b-12+ton)
+            if on:pose(bas,np.tanh(1.6*np.sin(2*np.pi*f*x)+.35*np.sin(4*np.pi*f*x))*np.minimum(1,x/.012)*np.minimum(1,(l*pas-x)/.06)*.17,t+u*pas)
+        for u in range(16):
+            if joue[k%2][u]:
+                f=hz(A[mot[k%2][u]]+12+ton);m=int(.7*HR);x=np.arange(m)/HR;s=(np.sin(2*np.pi*f*x)+.4*np.sin(4*np.pi*f*x)*np.exp(-x/.05)+.18*np.sin(6*np.pi*f*x)*np.exp(-x/.03))*env(m,.004,.17);pose(pin,s*.06*(1 if u%4==0 else .7),t+u*pas/4,-.5 if u%2 else .5)
         for u in range(4):
-            m=int(.05*SR);s=r.standard_normal(m)*env(m,.001,.012)*.035;i=int((t+(u+.5)*b)*SR);y[i:i+m]+=s[:max(0,len(y)-i)]
-        t+=4*b;k+=1
-    return y[:n]
+            z=t+u*pas
+            if not deb-.05<=z<fin:continue
+            tk.append(z);m=int(.28*HR);x=np.arange(m)/HR;pose(bat,np.sin(2*np.pi*(48*x+4.2*(1-np.exp(-x/.028))))*env(m,.002,.085)*.42,z)
+            m=int(.07*HR);pose(bat,filtre(r.standard_normal(m)*env(m,.004,.018),5500,11000)*.09,z+pas/2,.3)
+            if u%2:m=int(.16*HR);pose(bat,filtre(r.standard_normal(m)*env(m,.001,.04),900,5200)*.13,z,-.1)
+        t+=mes;k+=1
+    nap=np.array([filtre(c,130,1500,1) for c in nap]);d=int(.75*pas*HR);ec=np.zeros_like(pin)
+    for q in(1,2,3):ec[:,d*q:]+=pin[::(-1)**q,:-d*q]*.42**q
+    pin=pin+ec;pompe=np.ones(n)
+    for z in tk:
+        i=int(z*HR);m=min(int(.3*HR),n-i)
+        if i>=0 and m>0:pompe[i:i+m]=np.minimum(pompe[i:i+m],.55+.45*np.arange(m)/(.3*HR))
+    y=(nap+bas)*pompe+pin+bat+salle(nap*.5+pin,2.4,g%99)*.5;return y[:,:int(D*HR)]
 def bruit(nom):
-    if nom=="pop":n=int(.09*SR);t=np.arange(n)/SR;return np.sin(2*np.pi*(420*t+2600*t*t))*env(n,.003,.03)*.22
-    if nom=="ding":return (note(1046.5,.7,.18,1)+np.pad(note(1568,.6,.2,1),(int(.1*SR),0))[:int(.7*SR)])*.10
-    if nom=="tic":n=int(.03*SR);return np.sin(2*np.pi*1500*np.arange(n)/SR)*env(n,.001,.008)*.12
-    n=int(.35*SR);z=np.random.default_rng(1).standard_normal(n);z=np.convolve(z,np.ones(9)/9,"same");return z*np.sin(np.pi*np.arange(n)/n)**2*.16
-def main(src,dst):
+    if nom=="pop":n=int(.12*HR);x=np.arange(n)/HR;return np.array([np.sin(2*np.pi*(190*x+3*(1-np.exp(-x/.01))))*env(n,.001,.022)*.13+filtre(np.random.default_rng(2).standard_normal(n)*env(n,.0005,.004),2500,9000)*.10]*2)
+    if nom=="ding":
+        n=int(1.6*HR);x=np.arange(n)/HR;y=sum(np.pad(sum(a*np.sin(2*np.pi*f*h*x)*np.exp(-x/(.42/h)) for h,a in((1,1),(2.01,.3),(3.98,.12)))*np.minimum(1,x/.003),(int(z*HR),0))[:n] for f,z in((659.3,0),(987.8,.09)))*.06;return np.array([y,y])+salle(np.array([y,y]),1.4)*.5
+    if nom=="tic":n=int(.06*HR);x=np.arange(n)/HR;return np.array([(np.sin(2*np.pi*820*x)+.4*np.sin(2*np.pi*2150*x))*env(n,.0008,.009)*.12]*2)
+    # souffle de transition : bruit filtré qui traverse de gauche à droite
+    n=int(.62*HR);x=np.linspace(0,1,n);z=np.random.default_rng(1).standard_normal(n);y=(filtre(z,180,700)*(1-x)*2.2+filtre(z,900,3800)*x)*np.where(x<.62,(x/.62)**2.4,((1-x)/.38)**1.6)*.12;return np.array([y*np.sqrt(1-x*.8),y*np.sqrt(.2+x*.8)])
+def monter(y):
+    """voix 24 kHz -> 48 kHz, nettoyée et tenue comme en studio"""
+    n=len(y);Y=np.fft.rfft(y);z=np.fft.irfft(np.concatenate([Y,np.zeros(n+1-len(Y))]),2*n)*2;z=filtre(z,75);z=z+filtre(z,2600,7500,1)*.28
+    e=np.sqrt(np.maximum(1e-9,np.convolve(z*z,np.ones(1200)/1200,"same")));return z*np.clip((.11/np.maximum(e,.012))**.38,.6,1.7)
+def parler(d,gr,nomv):
     global MODELE,OREILLE
     from pocket_tts import TTSModel
     from faster_whisper import WhisperModel
-    torch.set_num_threads(1);d=json.load(open(src,encoding="utf8"));O=os.environ.get("OUTILS","/tmp/outils-video");MODELE=TTSModel.load_model(language="french");OREILLE=WhisperModel(O+"/oreille",device="cpu",compute_type="int8",cpu_threads=1)
-    voix=MODELE.get_state_for_audio_prompt(d.get("voix") or os.environ.get("VOIX") or "estelle");gr=int(hashlib.sha256(d["id"].encode()).hexdigest()[:6],16);bilan=[]
+    torch.set_num_threads(1);O=os.environ.get("OUTILS","/tmp/outils-video");MODELE=TTSModel.load_model(language="french");OREILLE=WhisperModel(O+"/oreille",device="cpu",compute_type="int8",cpu_threads=1);voix=MODELE.get_state_for_audio_prompt(nomv);bilan=[]
     P=[];S=[];t=.12;fx=[]
     for si,s in enumerate(d["scenes"]):
         deb=t;say=s["say"] if isinstance(s["say"],list) else [s["say"]];ph=[]
@@ -97,15 +134,30 @@ def main(src,dst):
             fx+=[(x,"pop") for x in it]
         else:it=[]
         t+=.34;S.append({"t":deb-.12 if si else 0,"phrases":ph,"items":it})
-    fin=t+.9;N=int(fin*SR);v=np.zeros(N)
-    for a,y in P:i=int(a*SR);v[i:i+len(y)]+=y[:N-i]*(.10/max(.01,np.sqrt(np.mean(y[np.abs(y)>.02]**2))))
-    e=np.sqrt(np.convolve(v*v,np.ones(441)/441,"same"));nf=int(fin*FPS);amp=[round(float(min(1,e[min(N-1,int(i/FPS*SR))]*5)),2) for i in range(nf)]
-    g=int(hashlib.sha256(d["id"].encode()).hexdigest()[:6],16);m=musique(N,g);duck=1-.62*np.convolve(np.minimum(1,e*8),np.ones(4000)/4000,"same");m*=duck*.85
-    m[:SR//2]*=np.linspace(0,1,SR//2);m[-SR:]*=np.linspace(1,0,SR);mix=v+m
-    for a,b in fx:
-        s=bruit(b);i=max(0,int(a*SR));mix[i:i+len(s)]+=s[:N-i]
-    mix*=.89/np.abs(mix).max();os.makedirs(dst,exist_ok=True)
-    with wave.open(dst+"/son.wav","wb") as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((mix*32767).astype("<i2").tobytes())
+    return P,S,fx,t,bilan
+def melanger(d,gr,dst,P,S,fx,t,bilan):
+    fin=t+1.1;N=int(fin*HR);v=np.zeros(N)
+    for a,y in P:y=monter(y*(.10/max(.01,np.sqrt(np.mean(y[np.abs(y)>.02]**2)))));i=int(a*HR);v[i:i+len(y)]+=y[:N-i]
+    nf=int(fin*FPS);e=np.sqrt(np.maximum(0,filtre(v*v,0,12,1)));m=.42*musique(fin,gr,S[1]["t"]+.12,S[-1]["t"]+.12)
+    # la musique s'efface sous la voix, la voix garde sa place au centre
+    duck=1-.64*np.clip(filtre(np.minimum(1,e*14),0,3,1),0,1);z=np.linspace(0,1,HR);m[:,:HR//2]*=z[::2];m[:,-HR:]*=z[::-1]
+    mix=np.array([v,v])+m*duck+salle(np.array([v,v]),.5)*.035
+    for a,b in fx:pose2(mix,bruit(b),a-(.26 if b=="souffle" else 0))
+    pic=np.abs(mix).max();mix=np.tanh(mix/pic*1.35)/np.tanh(1.35)*.89
+    with wave.open(dst+"/son.wav","wb") as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(HR);w.writeframes((mix.T*32767).astype("<i2").tobytes())
     for i,s in enumerate(S):s["fin"]=S[i+1]["t"] if i+1<len(S) else fin
-    json.dump({"fin":fin,"images":nf,"amp":amp,"scenes":S},open(dst+"/temps.json","w"),ensure_ascii=False);print("\n".join(["%s %.1f s"%(d["id"],fin)]+bilan))
+    json.dump({"fin":fin,"images":nf,"scenes":S},open(dst+"/temps.json","w"),ensure_ascii=False);print("\n".join(["%s %.1f s"%(d["id"],fin)]+bilan))
+    if os.environ.get("ANALYSE"):
+        db=lambda q:20*np.log10(np.sqrt(np.mean(q**2))+1e-9);on=e>.03;print("  voix %.1f dB, musique sous la voix %.1f dB, musique seule %.1f dB"%(db(v[on]),db((m*duck)[:,on]),db((m*duck)[:,~on])))
+def pose2(y,s,t):
+    i=max(0,int(t*HR));m=min(s.shape[1],y.shape[1]-i)
+    if m>0:y[:,i:i+m]+=s[:,:m]
+def main(src,dst):
+    d=json.load(open(src,encoding="utf8"));os.makedirs(dst,exist_ok=True);gr=int(hashlib.sha256(d["id"].encode()).hexdigest()[:6],16);nomv=d.get("voix") or os.environ.get("VOIX") or "estelle"
+    # la voix, longue à faire, est gardée tant que le texte dit ne change pas
+    cle=hashlib.sha256(json.dumps([d["id"],nomv,[[s["type"],s["say"],s.get("at"),len(s.get("items",[]))] for s in d["scenes"]]]).encode()).hexdigest();F=dst+"/voix.pkl"
+    try:c,V=pickle.load(open(F,"rb"))
+    except Exception:c=V=None
+    if c!=cle:V=parler(d,gr,nomv);pickle.dump((cle,V),open(F,"wb"))
+    melanger(d,gr,dst,*V)
 main(*sys.argv[1:3])

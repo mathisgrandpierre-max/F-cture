@@ -1,7 +1,7 @@
 {
  "id": "per",
  "titre": "Le PER expliqué simplement",
- "couleur": "violet",
+ "objet": "etiquette",
  "legende": "Le PER : combien d'années de bénéfices tu paies 🍞",
  "hashtags": [
   "bourse",
@@ -20,7 +20,6 @@
    "type": "accroche",
    "titre": "Cher ou pas cher ?",
    "sous": "Le chiffre à connaître",
-   "emoji": "🍞",
    "say": "Comment savoir si une action est chère ? Commence par une boulangerie."
   },
   {
@@ -28,15 +27,15 @@
    "titre": "Une boulangerie à vendre",
    "items": [
     {
-     "e": "🏷️",
      "n": "100 000 €",
-     "t": "le prix demandé"
+     "t": "le prix demandé",
+     "icone": "tag"
     },
     {
-     "e": "💶",
      "n": "10 000 €",
      "t": "le bénéfice de chaque année",
-     "c": "vert"
+     "c": "vert",
+     "icone": "coins"
     }
    ],
    "signe": "→",
@@ -91,12 +90,12 @@
    "titre": "PER élevé : deux lectures",
    "items": [
     {
-     "e": "🚀",
-     "t": "Les gens attendent une forte croissance"
+     "t": "Les gens attendent une forte croissance",
+     "icone": "rocket"
     },
     {
-     "e": "🎈",
-     "t": "Ou l'action est trop chère"
+     "t": "Ou l'action est trop chère",
+     "icone": "triangle-alert"
     }
    ],
    "say": [
@@ -107,9 +106,9 @@
   {
    "type": "texte",
    "titre": "La règle d'or",
-   "emoji": "⚖️",
    "texte": "Compare avec le même secteur et avec son passé",
-   "say": "Un PER seul ne veut rien dire. Compare avec le même secteur, et avec le passé de l'entreprise."
+   "say": "Un PER seul ne veut rien dire. Compare avec le même secteur, et avec le passé de l'entreprise.",
+   "objet": "balance"
   },
   {
    "type": "fin",
