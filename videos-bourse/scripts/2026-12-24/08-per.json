@@ -1,0 +1,121 @@
+{
+ "id": "per",
+ "titre": "Le PER expliqué simplement",
+ "couleur": "violet",
+ "legende": "Le PER : combien d'années de bénéfices tu paies 🍞",
+ "hashtags": [
+  "bourse",
+  "investir",
+  "educationfinanciere",
+  "apprendresurtiktok",
+  "analysefondamentale"
+ ],
+ "fiche": {
+  "retenir": "PER = prix de l'action ÷ bénéfice par action. Il se compare au secteur et à l'historique, jamais seul.",
+  "question": "Action à 60 €, bénéfice par action de 4 € : quel PER ?",
+  "reponse": "60 ÷ 4 = 15 : tu paies 15 années de bénéfices actuels."
+ },
+ "scenes": [
+  {
+   "type": "accroche",
+   "titre": "Cher ou pas cher ?",
+   "sous": "Le chiffre à connaître",
+   "emoji": "🍞",
+   "say": "Comment savoir si une action est chère ? Commence par une boulangerie."
+  },
+  {
+   "type": "duel",
+   "titre": "Une boulangerie à vendre",
+   "items": [
+    {
+     "e": "🏷️",
+     "n": "100 000 €",
+     "t": "le prix demandé"
+    },
+    {
+     "e": "💶",
+     "n": "10 000 €",
+     "t": "le bénéfice de chaque année",
+     "c": "vert"
+    }
+   ],
+   "signe": "→",
+   "say": [
+    "On te la vend 100 000 €.",
+    "Elle gagne 10 000 € par an."
+   ]
+  },
+  {
+   "type": "formule",
+   "titre": "Combien d'années de bénéfices ?",
+   "a": {
+    "t": "Prix",
+    "v": "100 000 €"
+   },
+   "b": {
+    "t": "Bénéfice par an",
+    "v": "10 000 €"
+   },
+   "r": {
+    "t": "PER",
+    "v": "10"
+   },
+   "say": [
+    "Prends le prix,",
+    "divise par le bénéfice annuel.",
+    "Ça fait dix. Tu paies dix années de bénéfices. C'est le PER !"
+   ]
+  },
+  {
+   "type": "barres",
+   "titre": "Pour 1 € de bénéfice, tu paies…",
+   "items": [
+    {
+     "n": "PER de 10",
+     "v": 10
+    },
+    {
+     "n": "PER de 40",
+     "v": 40,
+     "c": "or"
+    }
+   ],
+   "apres": " €",
+   "say": [
+    "Avec un PER de dix, tu paies 10 € pour un euro de bénéfice.",
+    "Avec un PER de quarante, tu en paies 40."
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "PER élevé : deux lectures",
+   "items": [
+    {
+     "e": "🚀",
+     "t": "Les gens attendent une forte croissance"
+    },
+    {
+     "e": "🎈",
+     "t": "Ou l'action est trop chère"
+    }
+   ],
+   "say": [
+    "Un PER élevé peut vouloir dire que l'on attend une forte croissance.",
+    "Ou alors, que l'action est tout simplement trop chère."
+   ]
+  },
+  {
+   "type": "texte",
+   "titre": "La règle d'or",
+   "emoji": "⚖️",
+   "texte": "Compare avec le même secteur et avec son passé",
+   "say": "Un PER seul ne veut rien dire. Compare avec le même secteur, et avec le passé de l'entreprise."
+  },
+  {
+   "type": "fin",
+   "titre": "PER = années de bénéfices que tu paies",
+   "question": "60 € l'action, 4 € de bénéfice : PER ?",
+   "say": "Dernière question. Action à 60 €, bénéfice de 4 €. Quel est le PER ? Réponds en commentaire."
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "interets-composes",
+ "titre": "Les intérêts composés",
+ "couleur": "vert",
+ "legende": "36 000 € versés, environ 122 000 € à l'arrivée ? Le calcul, et ses limites ⏳",
+ "hashtags": [
+  "bourse",
+  "investir",
+  "educationfinanciere",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "Les gains produisent à leur tour des gains : c'est la durée qui fait le plus gros du travail.",
+  "question": "1 000 € à 7 % par an : combien après 2 ans ?",
+  "reponse": "1 000 × 1,07 × 1,07 = 1 144,90 €. Les 4,90 € en plus sont des intérêts sur les intérêts."
+ },
+ "scenes": [
+  {
+   "type": "accroche",
+   "titre": "Ton meilleur allié : le temps",
+   "sous": "L'effet boule de neige",
+   "emoji": "⛄",
+   "say": "En bourse, l'un de tes meilleurs alliés, c'est le temps. Regarde."
+  },
+  {
+   "type": "formule",
+   "titre": "Première année",
+   "op": "+",
+   "a": {
+    "t": "Tu places",
+    "v": "1 000 €"
+   },
+   "b": {
+    "t": "Gain supposé de 7 %",
+    "v": "70 €"
+   },
+   "r": {
+    "t": "Tu as",
+    "v": "1 070 €"
+   },
+   "say": [
+    "Imagine 1 000 € placés,",
+    "avec un gain de 7 % par an.",
+    "Au bout d'un an, tu as 1 070 €."
+   ]
+  },
+  {
+   "type": "texte",
+   "titre": "Deuxième année",
+   "emoji": "❄️",
+   "texte": "Les 7 % se calculent maintenant sur 1 070 €",
+   "say": "La deuxième année, les 7 % se calculent sur 1 070 €. Tes gains font des gains."
+  },
+  {
+   "type": "barres",
+   "titre": "1 000 €, sans rien ajouter",
+   "items": [
+    {
+     "n": "10 ans",
+     "v": 1967
+    },
+    {
+     "n": "20 ans",
+     "v": 3870
+    },
+    {
+     "n": "30 ans",
+     "v": 7612,
+     "c": "or"
+    }
+   ],
+   "apres": " €",
+   "say": [
+    "Après dix ans, presque 2 000 €.",
+    "Après vingt ans, près de 3 900 €.",
+    "Et après trente ans, plus de 7 600 €."
+   ]
+  },
+  {
+   "type": "chiffre",
+   "titre": "Et avec 100 € par mois ?",
+   "valeur": 122000,
+   "apres": " €",
+   "legende": "après 30 ans à 7 % par an, dont 36 000 € versés",
+   "say": "Avec 100 € par mois pendant trente ans, on arrive à environ 122 000 €, dont 36 000 € versés."
+  },
+  {
+   "type": "texte",
+   "titre": "Soyons honnêtes",
+   "emoji": "⚠️",
+   "humeur": "inquiet",
+   "texte": "7 % par an est une hypothèse, avant frais, impôts et inflation",
+   "say": "Mais ces 7 % sont une hypothèse. En vrai, certaines années sont très négatives, et rien n'est promis."
+  },
+  {
+   "type": "fin",
+   "titre": "Le temps fait une grosse partie du travail",
+   "question": "À quel âge as-tu commencé ?",
+   "say": "À quel âge as-tu commencé à t'y intéresser ? Écris-le en commentaire."
+  }
+ ]
+}

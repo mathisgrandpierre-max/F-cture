@@ -1,0 +1,106 @@
+{
+ "id": "capitalisation",
+ "titre": "Une action à 10 € est-elle moins chère ?",
+ "couleur": "bleu",
+ "legende": "Action à 10 € ou à 500 € : laquelle est la plus chère ? Le piège classique 👇",
+ "hashtags": [
+  "bourse",
+  "investir",
+  "educationfinanciere",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "Le prix d'une action ne dit rien seul : la taille de l'entreprise, c'est prix × nombre d'actions.",
+  "question": "Action à 50 €, 2 millions d'actions : quelle capitalisation ?",
+  "reponse": "50 × 2 000 000 = 100 millions d'euros."
+ },
+ "scenes": [
+  {
+   "type": "accroche",
+   "titre": "10 € ou 500 € : laquelle est chère ?",
+   "sous": "Le piège des débutants",
+   "emoji": "🏷️",
+   "say": "Une action à 10 €, une autre à 500 €. Laquelle est la plus chère ? Attention, piège."
+  },
+  {
+   "type": "duel",
+   "titre": "Deux entreprises inventées",
+   "items": [
+    {
+     "e": "🍎",
+     "n": "Pomme SA",
+     "t": "10 € l'action\n1 milliard d'actions"
+    },
+    {
+     "e": "🍐",
+     "n": "Poire SA",
+     "t": "500 € l'action\n1 million d'actions"
+    }
+   ],
+   "say": [
+    "Pomme a un milliard d'actions, à 10 €.",
+    "Poire a un million d'actions, à 500 €."
+   ]
+  },
+  {
+   "type": "formule",
+   "titre": "La vraie taille",
+   "op": "×",
+   "a": {
+    "t": "Prix d'une action"
+   },
+   "b": {
+    "t": "Nombre d'actions"
+   },
+   "r": {
+    "t": "Résultat",
+    "v": "Capitalisation"
+   },
+   "say": [
+    "Pour comparer, prends le prix de l'action,",
+    "multiplie par le nombre d'actions,",
+    "et tu obtiens la capitalisation. Le prix de toute l'entreprise."
+   ]
+  },
+  {
+   "type": "barres",
+   "titre": "En milliards d'euros",
+   "items": [
+    {
+     "n": "Pomme SA",
+     "v": 10
+    },
+    {
+     "n": "Poire SA",
+     "v": 0.5,
+     "c": "or"
+    }
+   ],
+   "dec": 1,
+   "apres": " Md€",
+   "say": [
+    "Pomme vaut dix milliards d'euros.",
+    "Poire, seulement un demi milliard."
+   ]
+  },
+  {
+   "type": "texte",
+   "titre": "Donc…",
+   "emoji": "💡",
+   "texte": "L'action à 10 € appartient à l'entreprise 20 fois plus grosse",
+   "say": "Donc l'action à 10 € appartient à une entreprise vingt fois plus grosse !"
+  },
+  {
+   "type": "texte",
+   "titre": "Et pour savoir si c'est cher ?",
+   "texte": "Il faut comparer ce prix à ce que l'entreprise gagne",
+   "say": "Et pour savoir si c'est vraiment cher, il faut comparer ce prix aux bénéfices. C'est le PER, la prochaine étape."
+  },
+  {
+   "type": "fin",
+   "titre": "Le prix d'une action seul ne veut rien dire",
+   "question": "Tu serais tombé dans le piège ?",
+   "say": "Tu serais tombé dans le piège ? Dis la vérité en commentaire."
+  }
+ ]
+}

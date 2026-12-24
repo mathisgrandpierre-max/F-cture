@@ -1,0 +1,108 @@
+{
+ "id": "etf",
+ "titre": "C'est quoi un ETF ?",
+ "couleur": "vert",
+ "legende": "Au lieu de chercher la bonne entreprise… tu prends tout le panier 🧺",
+ "hashtags": [
+  "bourse",
+  "investir",
+  "educationfinanciere",
+  "apprendresurtiktok",
+  "etf"
+ ],
+ "fiche": {
+  "retenir": "Un ETF est un fonds coté qui suit un indice, donc beaucoup d'entreprises à la fois.",
+  "question": "Un ETF supprime-t-il le risque de perte ?",
+  "reponse": "Non. Il réduit le risque lié à une seule entreprise, mais il baisse quand tout le marché baisse."
+ },
+ "scenes": [
+  {
+   "type": "accroche",
+   "titre": "Acheter 500 entreprises d'un coup ?",
+   "sous": "C'est possible",
+   "emoji": "🧺",
+   "say": "Tu peux acheter un petit bout de cinq cents entreprises, d'un seul coup.",
+   "humeur": "surpris"
+  },
+  {
+   "type": "texte",
+   "titre": "Ça s'appelle un ETF",
+   "emoji": "🧺",
+   "texte": "Un panier d'actions, qui s'achète comme une seule action",
+   "say": "Ça s'appelle un ETF. C'est un panier rempli d'actions, qui s'achète comme une seule."
+  },
+  {
+   "type": "liste",
+   "titre": "Il suit un indice",
+   "items": [
+    {
+     "e": "🇫🇷",
+     "t": "CAC 40 : 40 grandes entreprises"
+    },
+    {
+     "e": "🇺🇸",
+     "t": "S&P 500 : environ 500 entreprises"
+    },
+    {
+     "e": "🌍",
+     "t": "MSCI World : plus de 1 000"
+    }
+   ],
+   "say": [
+    "Le panier copie une liste, qu'on appelle un indice. Le CAC 40, par exemple.",
+    "Le {S&P 500|esse and pi cinq cents}, aux États-Unis.",
+    "Ou le MSCI World, avec plus de mille entreprises de pays développés."
+   ]
+  },
+  {
+   "type": "barres",
+   "titre": "Si une entreprise s'effondre de 50 %",
+   "items": [
+    {
+     "n": "tu n'as qu'elle",
+     "v": -50,
+     "c": "rouge"
+    },
+    {
+     "n": "1 % de ton panier",
+     "v": -0.5,
+     "c": "vert"
+    }
+   ],
+   "apres": " %",
+   "dec": 1,
+   "say": [
+    "Si tu n'as qu'elle, tu perds la moitié.",
+    "Si elle pèse 1 % de ton panier, tu perds 0,5 %."
+   ]
+  },
+  {
+   "type": "texte",
+   "titre": "Mais attention",
+   "emoji": "⚠️",
+   "humeur": "inquiet",
+   "texte": "Si tout le marché baisse, ton ETF baisse aussi",
+   "say": "Mais ce n'est pas magique. Si tout le marché baisse, ton ETF baisse aussi."
+  },
+  {
+   "type": "quiz",
+   "titre": "Un ETF, c'est…",
+   "items": [
+    "Une seule entreprise",
+    "Un livret garanti",
+    "Un panier d'actions"
+   ],
+   "bonne": 2,
+   "say": [
+    "Alors, un ETF, c'est quoi ?",
+    "Réponse C. Un panier d'actions !"
+   ]
+  },
+  {
+   "type": "fin",
+   "titre": "Un ETF = un panier",
+   "question": "Une seule action ou un panier ?",
+   "say": "Toi, tu préfères choisir une action, ou prendre le panier ? Dis-moi pourquoi."
+  }
+ ]
+}

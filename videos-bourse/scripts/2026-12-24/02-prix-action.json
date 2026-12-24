@@ -1,0 +1,125 @@
+{
+ "id": "prix-action",
+ "titre": "Pourquoi le prix d'une action bouge ?",
+ "couleur": "violet",
+ "legende": "Personne ne « décide » du prix d'une action. Voilà comment il se fabrique 👀",
+ "hashtags": [
+  "bourse",
+  "investir",
+  "educationfinanciere",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "Le prix est celui du dernier échange entre un acheteur et un vendeur.",
+  "question": "Une entreprise publie un bénéfice en hausse et son action baisse. Comment est-ce possible ?",
+  "reponse": "Le marché attendait encore mieux : le prix contenait déjà les attentes."
+ },
+ "scenes": [
+  {
+   "type": "accroche",
+   "titre": "Qui décide du prix d'une action ?",
+   "sous": "Réponse en 1 minute",
+   "emoji": "🤔",
+   "say": "Qui décide du prix d'une action ? Personne. Enfin… tout le monde.",
+   "humeur": "surpris"
+  },
+  {
+   "type": "duel",
+   "titre": "Deux camps face à face",
+   "items": [
+    {
+     "e": "🙋",
+     "n": "Acheteur",
+     "t": "« Je paie 20 €, pas plus »",
+     "c": "vert"
+    },
+    {
+     "e": "🧑‍💼",
+     "n": "Vendeur",
+     "t": "« Je vends à 21 €, pas moins »",
+     "c": "rouge"
+    }
+   ],
+   "say": [
+    "D'un côté, un acheteur prêt à payer 20 €.",
+    "De l'autre, un vendeur qui en veut 21 €. Pour l'instant, rien ne se passe."
+   ]
+  },
+  {
+   "type": "chiffre",
+   "titre": "Quelqu'un cède…",
+   "de": 20,
+   "valeur": 21,
+   "apres": " €",
+   "legende": "Le dernier échange devient le prix affiché",
+   "say": "L'acheteur accepte finalement 21 €. L'échange se fait, et ce prix s'affiche partout."
+  },
+  {
+   "type": "courbe",
+   "titre": "Et ça recommence, sans arrêt",
+   "points": [
+    20,
+    20.5,
+    21,
+    20.8,
+    22,
+    23,
+    22.6,
+    21.4,
+    20.2,
+    19.5
+   ],
+   "reperes": [
+    {
+     "i": 5,
+     "t": "plus d'acheteurs"
+    },
+    {
+     "i": 9,
+     "t": "plus de vendeurs",
+     "bas": true
+    }
+   ],
+   "legende": "Exemple inventé",
+   "say": [
+    "Quand les acheteurs sont plus pressés, le prix monte.",
+    "Quand les vendeurs sont plus pressés, il baisse."
+   ]
+  },
+  {
+   "type": "liste",
+   "titre": "Ce qui les fait changer d'avis",
+   "items": [
+    {
+     "e": "📊",
+     "t": "Les résultats de l'entreprise"
+    },
+    {
+     "e": "🏦",
+     "t": "Les taux d'intérêt"
+    },
+    {
+     "e": "😱",
+     "t": "Les émotions"
+    }
+   ],
+   "say": [
+    "Les résultats de l'entreprise,",
+    "les taux d'intérêt,",
+    "et parfois, juste la peur."
+   ]
+  },
+  {
+   "type": "texte",
+   "titre": "Le piège à connaître",
+   "texte": "Une bonne nouvelle déjà attendue ne fait pas forcément monter le prix.",
+   "say": "Attention. Une bonne nouvelle que tout le monde attendait est souvent déjà dans le prix."
+  },
+  {
+   "type": "fin",
+   "titre": "Le prix = le dernier échange",
+   "question": "Bonne nouvelle, prix en baisse : déjà vu ?",
+   "say": "Tu as déjà vu une action baisser après une bonne nouvelle ? Raconte en commentaire."
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": "diversification",
+ "titre": "Ne mets pas tous tes œufs…",
+ "couleur": "bleu",
+ "legende": "Vendeur de glaces + vendeur de parapluies = une idée géniale 🍦☂️",
+ "hashtags": [
+  "bourse",
+  "investir",
+  "educationfinanciere",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "Diversifier, c'est mélanger des placements qui ne réagissent pas pareil.",
+  "question": "Dix actions de fabricants de puces, est-ce diversifié ?",
+  "reponse": "Pas vraiment : même secteur, donc mêmes chocs au même moment."
+ },
+ "scenes": [
+  {
+   "type": "accroche",
+   "titre": "Glaces ou parapluies ?",
+   "sous": "La bourse en 1 histoire",
+   "emoji": "☂️",
+   "say": "Tu vends des glaces, ou des parapluies ? La bonne réponse va te servir en bourse."
+  },
+  {
+   "type": "duel",
+   "titre": "Une seule boutique",
+   "items": [
+    {
+     "e": "🍦",
+     "n": "Glaces",
+     "t": "super l'été, vide quand il pleut"
+    },
+    {
+     "e": "☂️",
+     "n": "Parapluies",
+     "t": "super sous la pluie, vide au soleil"
+    }
+   ],
+   "say": [
+    "Les glaces, c'est parfait au soleil.",
+    "Les parapluies, c'est parfait sous la pluie."
+   ]
+  },
+  {
+   "type": "courbe",
+   "titre": "Seulement des glaces",
+   "points": [
+    50,
+    90,
+    30,
+    95,
+    20,
+    85,
+    25,
+    90
+   ],
+   "couleur": "rouge",
+   "min": 0,
+   "max": 100,
+   "humeur": "inquiet",
+   "legende": "Exemple inventé",
+   "say": "Avec une seule boutique, tes revenus font les montagnes russes."
+  },
+  {
+   "type": "courbe",
+   "titre": "Les deux ensemble",
+   "points": [
+    55,
+    58,
+    56,
+    60,
+    57,
+    61,
+    59,
+    60
+   ],
+   "min": 0,
+   "max": 100,
+   "couleur": "vert",
+   "legende": "Exemple inventé",
+   "say": "Avec les deux, quand l'une souffre, l'autre compense. C'est beaucoup plus calme."
+  },
+  {
+   "type": "liste",
+   "titre": "En bourse, on mélange",
+   "items": [
+    {
+     "e": "🏭",
+     "t": "Des secteurs différents"
+    },
+    {
+     "e": "🌍",
+     "t": "Des pays différents"
+    },
+    {
+     "e": "🏢",
+     "t": "Des tailles différentes"
+    }
+   ],
+   "say": [
+    "En bourse, c'est pareil. On mélange les secteurs,",
+    "les pays,",
+    "et les tailles d'entreprises."
+   ]
+  },
+  {
+   "type": "quiz",
+   "titre": "Dix actions de puces : diversifié ?",
+   "items": [
+    "Oui, il y en a dix",
+    "Non, même secteur",
+    "Ça dépend du prix"
+   ],
+   "bonne": 1,
+   "say": [
+    "Dix fabricants de puces, c'est diversifié ?",
+    "Réponse B. Non ! Elles risquent de tomber ensemble."
+   ]
+  },
+  {
+   "type": "fin",
+   "titre": "Diversifier, c'est mélanger vraiment",
+   "question": "Tu as combien de secteurs ?",
+   "say": "Ça n'empêche pas toutes les pertes, mais ça amortit. Et toi, tu as combien de secteurs différents ?"
+  }
+ ]
+}

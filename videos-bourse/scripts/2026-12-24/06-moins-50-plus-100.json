@@ -1,0 +1,113 @@
+{
+ "id": "moins-50-plus-100",
+ "titre": "−50 % puis +50 % : le piège",
+ "couleur": "rouge",
+ "legende": "−50 % puis +50 %… non, tu n'es pas revenu au départ 🤯",
+ "hashtags": [
+  "bourse",
+  "investir",
+  "educationfinanciere",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "Plus la perte est grande, plus le gain nécessaire pour revenir au départ est énorme.",
+  "question": "Tu perds 20 %. Combien faut-il regagner pour revenir au départ ?",
+  "reponse": "De 80 à 100, il faut 20 ÷ 80 = 25 %."
+ },
+ "scenes": [
+  {
+   "type": "accroche",
+   "titre": "−50 % puis +50 % : retour au départ ?",
+   "sous": "Le piège des pourcentages",
+   "emoji": "🤯",
+   "say": "Tu perds 50 %, puis tu gagnes 50 %. Tu es revenu au point de départ ? Non.",
+   "humeur": "surpris"
+  },
+  {
+   "type": "barres",
+   "titre": "Suis l'argent",
+   "items": [
+    {
+     "n": "départ",
+     "v": 100
+    },
+    {
+     "n": "après −50 %",
+     "v": 50,
+     "c": "rouge"
+    },
+    {
+     "n": "après +50 %",
+     "v": 75,
+     "c": "or"
+    }
+   ],
+   "apres": " €",
+   "say": [
+    "Tu pars avec 100 €.",
+    "Tu perds la moitié, il reste 50 €.",
+    "Tu gagnes 50 % de 50 €. Tu arrives à 75 €."
+   ]
+  },
+  {
+   "type": "chiffre",
+   "titre": "Il te manque encore",
+   "valeur": 25,
+   "apres": " €",
+   "couleur": "rouge",
+   "humeur": "inquiet",
+   "legende": "alors que les deux pourcentages sont égaux",
+   "say": "Il te manque encore 25 €. Pourtant, les deux pourcentages semblaient égaux."
+  },
+  {
+   "type": "texte",
+   "titre": "Pourquoi ?",
+   "emoji": "🧮",
+   "texte": "Le deuxième pourcentage s'applique à une somme plus petite",
+   "say": "Parce que le deuxième pourcentage s'applique à une somme plus petite."
+  },
+  {
+   "type": "liste",
+   "titre": "Pour revenir au départ",
+   "items": [
+    {
+     "e": "🟢",
+     "t": "−10 % → il faut +11 %"
+    },
+    {
+     "e": "🟠",
+     "t": "−30 % → il faut +43 %"
+    },
+    {
+     "e": "🔴",
+     "t": "−50 % → il faut +100 %"
+    }
+   ],
+   "say": [
+    "Après une perte de 10 %, il faut 11 % de gain.",
+    "Après 30 % de perte, il faut 43 %.",
+    "Et après 50 %, il faut doubler. 100 % de gain !"
+   ]
+  },
+  {
+   "type": "quiz",
+   "titre": "Tu perds 20 %. Il faut…",
+   "items": [
+    "+20 %",
+    "+25 %",
+    "+40 %"
+   ],
+   "bonne": 1,
+   "say": [
+    "À toi. Tu perds 20 %. Combien faut-il regagner ?",
+    "Réponse B. 25 %, car 20 sur 80, ça fait un quart."
+   ]
+  },
+  {
+   "type": "fin",
+   "titre": "Éviter les grosses pertes, c'est déjà gagner",
+   "question": "Tu avais trouvé ?",
+   "say": "Tu avais la bonne réponse ? Dis-le en commentaire, sans tricher."
+  }
+ ]
+}

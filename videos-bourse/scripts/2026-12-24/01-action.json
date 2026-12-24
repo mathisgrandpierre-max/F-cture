@@ -1,0 +1,116 @@
+{
+ "id": "action",
+ "titre": "C'est quoi une action ?",
+ "couleur": "bleu",
+ "legende": "Une action, c'est une part d'entreprise, pas un ticket de loterie 🍕 Tu achèterais une part de quelle entreprise ?",
+ "hashtags": [
+  "bourse",
+  "investir",
+  "educationfinanciere",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "Une action est une part de propriété d'une entreprise.",
+  "question": "Si une entreprise a 1 000 actions et que tu en as 10, quelle part possèdes-tu ?",
+  "reponse": "10 ÷ 1 000 = 1 % de l'entreprise."
+ },
+ "scenes": [
+  {
+   "type": "accroche",
+   "titre": "Une action, c'est une pizza",
+   "sous": "La bourse sans jargon",
+   "emoji": "🍕",
+   "say": "Une action, c'est une part de pizza. Et je te le prouve."
+  },
+  {
+   "type": "parts",
+   "titre": "Une pizzeria coupée en 8",
+   "items": [
+    {
+     "n": "les autres",
+     "v": 7
+    },
+    {
+     "n": "toi",
+     "v": 1,
+     "sort": true
+    }
+   ],
+   "legende": "8 parts = 8 actions",
+   "say": [
+    "Imagine une pizzeria découpée en huit parts égales.",
+    "Tu en achètes une. Un huitième de la pizzeria est à toi."
+   ]
+  },
+  {
+   "type": "formule",
+   "titre": "Ta part de l'entreprise",
+   "a": {
+    "t": "Tes actions",
+    "v": "1"
+   },
+   "b": {
+    "t": "Toutes les actions",
+    "v": "8"
+   },
+   "r": {
+    "t": "Ta part",
+    "v": "12,5 %"
+   },
+   "say": [
+    "Le calcul est simple. Tes actions,",
+    "divisées par toutes les actions.",
+    "Un sur huit, ça fait 12,5 %."
+   ]
+  },
+  {
+   "type": "duel",
+   "titre": "Comment tu peux gagner",
+   "items": [
+    {
+     "e": "💶",
+     "n": "Dividende",
+     "t": "une partie du bénéfice, versée si l'entreprise le décide"
+    },
+    {
+     "e": "📈",
+     "n": "Plus-value",
+     "t": "revendre plus cher que ton prix d'achat"
+    }
+   ],
+   "signe": "+",
+   "say": [
+    "Si la pizzeria gagne de l'argent, elle peut t'en verser une partie. C'est le dividende.",
+    "Et si ta part prend de la valeur, tu peux la revendre plus cher."
+   ]
+  },
+  {
+   "type": "texte",
+   "titre": "Et si ça se passe mal ?",
+   "emoji": "📉",
+   "texte": "Ta part peut perdre de la valeur, et même tomber à zéro.",
+   "humeur": "inquiet",
+   "say": "Mais si la pizzeria va mal, ta part perd de la valeur. Elle peut même tomber à zéro."
+  },
+  {
+   "type": "quiz",
+   "titre": "Une action, c'est…",
+   "items": [
+    "Un prêt à l'entreprise",
+    "Une part de l'entreprise",
+    "Un compte épargne"
+   ],
+   "bonne": 1,
+   "say": [
+    "Alors, une action, c'est quoi ?",
+    "Réponse B. Une part de l'entreprise !"
+   ]
+  },
+  {
+   "type": "fin",
+   "titre": "Une action = une part d'entreprise",
+   "question": "Tu achèterais une part de quoi ?",
+   "say": "Et toi, tu achèterais une part de quelle entreprise ? Dis-le en commentaire."
+  }
+ ]
+}

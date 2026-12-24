@@ -1,0 +1,131 @@
+{
+ "id": "inflation",
+ "titre": "L'argent qui dort perd de la valeur",
+ "couleur": "orange",
+ "legende": "Tes 1 000 € sont toujours là… mais ils achètent moins 🥖",
+ "hashtags": [
+  "inflation",
+  "epargne",
+  "educationfinanciere",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "L'inflation réduit ce que ton argent peut acheter, même si la somme ne change pas.",
+  "question": "Ton livret rapporte 1,5 % et l'inflation est de 2 %. Ton pouvoir d'achat monte ou baisse ?",
+  "reponse": "Il baisse d'environ 0,5 % : 1,5 − 2."
+ },
+ "scenes": [
+  {
+   "type": "accroche",
+   "titre": "Ton argent fond en silence",
+   "sous": "Même sans y toucher",
+   "emoji": "🧊",
+   "say": "Tu ne touches pas à ton argent, et pourtant, il fond. Voilà pourquoi.",
+   "humeur": "surpris"
+  },
+  {
+   "type": "barres",
+   "titre": "Un panier de courses",
+   "items": [
+    {
+     "n": "cette année",
+     "v": 100
+    },
+    {
+     "n": "l'an prochain",
+     "v": 102,
+     "c": "rouge"
+    }
+   ],
+   "apres": " €",
+   "say": [
+    "Cette année, ton panier coûte 100 €.",
+    "Avec 2 % d'inflation, il coûtera 102 € l'an prochain."
+   ]
+  },
+  {
+   "type": "texte",
+   "titre": "Ton billet, lui…",
+   "emoji": "💶",
+   "humeur": "inquiet",
+   "texte": "…vaut toujours 100 €. Il te manque 2 €.",
+   "say": "Mais ton billet, lui, vaut toujours 100 €. Il te manque 2 €."
+  },
+  {
+   "type": "courbe",
+   "titre": "Ce que 1 000 € permettent d'acheter",
+   "points": [
+    1000,
+    961,
+    924,
+    888,
+    853,
+    820,
+    788,
+    758,
+    728,
+    700,
+    673
+   ],
+   "couleur": "rouge",
+   "reperes": [
+    {
+     "i": 10,
+     "t": "673 € après 20 ans",
+     "bas": false
+    }
+   ],
+   "legende": "Hypothèse : 2 % d'inflation par an",
+   "say": "Sur vingt ans, à ce rythme, tes 1 000 € n'achètent plus que l'équivalent de 673 €."
+  },
+  {
+   "type": "formule",
+   "titre": "Le calcul utile",
+   "op": "−",
+   "a": {
+    "t": "Ce que ton placement rapporte",
+    "v": "1,5 %"
+   },
+   "b": {
+    "t": "Inflation",
+    "v": "2 %"
+   },
+   "r": {
+    "t": "Ton gain réel",
+    "v": "−0,5 %"
+   },
+   "say": [
+    "Regarde ce que ton placement rapporte,",
+    "enlève l'inflation,",
+    "et tu as ton gain réel. Ici, tu perds un demi pour cent."
+   ]
+  },
+  {
+   "type": "duel",
+   "titre": "Il n'y a pas de magie",
+   "items": [
+    {
+     "e": "🛟",
+     "n": "Épargne",
+     "t": "disponible et stable, mais peut perdre face aux prix",
+     "c": "vert"
+    },
+    {
+     "e": "🎢",
+     "n": "Bourse",
+     "t": "peut rapporter plus, mais peut aussi baisser fort"
+    }
+   ],
+   "say": [
+    "L'épargne de sécurité reste indispensable.",
+    "La bourse peut rapporter plus, mais elle peut aussi baisser fort."
+   ]
+  },
+  {
+   "type": "fin",
+   "titre": "Regarde toujours le gain réel",
+   "question": "Quel prix t'a le plus choqué ?",
+   "say": "Quel prix a le plus augmenté autour de toi ? Dis-le en commentaire."
+  }
+ ]
+}

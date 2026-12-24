@@ -1,0 +1,117 @@
+{
+ "id": "dividende",
+ "titre": "Le dividende n'est pas un cadeau",
+ "couleur": "orange",
+ "legende": "On te verse 5 €… et l'action baisse de 5 €. Explication 💶",
+ "hashtags": [
+  "bourse",
+  "investir",
+  "educationfinanciere",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "Le jour du détachement, le cours baisse en théorie du montant du dividende.",
+  "question": "Une action à 100 € détache 4 € de dividende. Quel est son cours théorique juste après ?",
+  "reponse": "96 €, plus 4 € versés : ta richesse n'a pas changé ce jour-là (avant impôts)."
+ },
+ "scenes": [
+  {
+   "type": "accroche",
+   "titre": "Le dividende n'est pas un cadeau",
+   "sous": "Ce qu'on oublie de dire",
+   "emoji": "🎁",
+   "say": "On t'a peut-être dit que les dividendes, c'est de l'argent gratuit. C'est faux.",
+   "humeur": "surpris"
+  },
+  {
+   "type": "texte",
+   "titre": "Un dividende, c'est quoi ?",
+   "emoji": "💶",
+   "texte": "Une partie de l'argent de l'entreprise, versée à ses actionnaires",
+   "say": "Un dividende, c'est de l'argent que l'entreprise verse à ses actionnaires."
+  },
+  {
+   "type": "barres",
+   "titre": "Le jour du versement",
+   "items": [
+    {
+     "n": "action avant",
+     "v": 100
+    },
+    {
+     "n": "action après",
+     "v": 95,
+     "c": "or"
+    },
+    {
+     "n": "dividende",
+     "v": 5,
+     "c": "vert"
+    }
+   ],
+   "apres": " €",
+   "say": [
+    "Ton action vaut 100 €.",
+    "L'entreprise verse 5 €. En théorie, l'action retombe à 95 €.",
+    "Et toi, tu reçois les 5 €."
+   ]
+  },
+  {
+   "type": "formule",
+   "titre": "Ta richesse ce jour-là",
+   "op": "+",
+   "a": {
+    "t": "Ton action",
+    "v": "95 €"
+   },
+   "b": {
+    "t": "Ton dividende",
+    "v": "5 €"
+   },
+   "r": {
+    "t": "Total, avant impôts",
+    "v": "100 €"
+   },
+   "say": [
+    "95 € d'action,",
+    "plus 5 € de dividende.",
+    "Total, 100 €. Exactement comme avant."
+   ]
+  },
+  {
+   "type": "duel",
+   "titre": "Alors, à quoi ça sert ?",
+   "items": [
+    {
+     "e": "🏦",
+     "n": "Verser",
+     "t": "l'actionnaire reçoit l'argent tout de suite"
+    },
+    {
+     "e": "🏗️",
+     "n": "Garder",
+     "t": "l'entreprise investit pour grandir"
+    }
+   ],
+   "signe": "ou",
+   "say": [
+    "L'entreprise peut verser cet argent,",
+    "ou le garder pour grandir. L'important, c'est qu'elle en gagne vraiment."
+   ]
+  },
+  {
+   "type": "texte",
+   "titre": "Le signal à surveiller",
+   "emoji": "🚩",
+   "humeur": "inquiet",
+   "texte": "Un rendement énorme vient parfois d'un cours qui s'est effondré",
+   "say": "Et méfie-toi d'un rendement énorme. Parfois, c'est juste le prix de l'action qui s'est effondré."
+  },
+  {
+   "type": "fin",
+   "titre": "Un dividende sort de la valeur de l'action",
+   "question": "Tu le savais ?",
+   "say": "Tu savais que l'action baissait ce jour-là ? Sois honnête, dis-le en commentaire."
+  }
+ ]
+}
