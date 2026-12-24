@@ -55,7 +55,7 @@ function sous(t){let p=null;for(const s of T.scenes)for(const q of s.phrases)if(
 async function image(t){let k=T.scenes.findIndex(s=>t<s.fin);if(k<0)k=T.scenes.length-1;const s=D.scenes[k],q=T.scenes[k],a=q.t,n=T.scenes.length,film=s.type==='accroche'||s.type==='fin'?PRI:s.objet;s._f=q.fin;s._p=q.phrases;c.globalAlpha=1;c.drawImage(FOND,-90+70*Math.sin(t*.22),-110+90*Math.cos(t*.17),W*1.16,H*1.16);
   if(OBJ[film]){const e=k?io((t-a)/.45):1,u=(t-a)/Math.max(3.9,q.fin-a);await decor(film,s.type==='fin'?1-u:u,e);al(e,voile)}
   const f=k<n-1?1-io((t-q.fin+.16)/.16):1;c.save();c.globalAlpha=f;c.translate(0,(f-1)*22);S[s.type](s,t,a+(k?.1:0),q.items);c.restore();sous(t);
-  F(27,700);c.letterSpacing='6px';c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle=BL;c.fillText(D.marque||'KHETWA',M,176);
+  F(27,700);c.letterSpacing='6px';c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle=BL;c.fillText(D.marque||'DÉCLIC BOURSE',M,176);
   F(26,500);c.letterSpacing='0px';c.fillStyle='rgba(245,241,232,.62)';c.fillText('Contenu éducatif, pas un conseil en investissement',M,1524);
   const g=8,w=(L+50-g*(n-1))/n;T.scenes.forEach((x,i)=>{const v=cl((t-x.t)/(x.fin-x.t));filet(M+i*(w+g),112,w,1,'rgba(245,241,232,.22)',5);filet(M+i*(w+g),112,w,v,BL,5)})}
 if(mode==='planche'){const n=T.scenes.length,w=324,h=576,P=createCanvas(w*Math.min(n,6),h*Math.ceil(n/6)),p=P.getContext('2d');let i=0;for(const s of T.scenes){await image(Math.min(s.fin-.3,s.t+(s.fin-s.t)*.88));p.drawImage(cv,(i%6)*w,Math.floor(i/6)*h,w,h);i++};fs.writeFileSync(dir+'/planche.jpg',P.toBuffer('image/jpeg',85))}
