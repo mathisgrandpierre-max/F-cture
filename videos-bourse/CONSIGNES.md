@@ -3,7 +3,7 @@ Public : débutants francophones sur TikTok. But : une idée par vidéo, compris
 
 1. `bash videos-bourse/installer.sh` (une minute).
 2. DATE = date du jour à Paris. Si `scripts/DATE` contient déjà 10 fichiers, ne réécris rien : passe à l'étape 5.
-3. Choisis 10 sujets dans `PROGRAMME.md`. Relis 2 scripts existants comme modèles. Écris `scripts/DATE/01-<id>.json` … `10-<id>.json`.
+3. Prends les 10 sujets de la ligne datée du jour dans `PROGRAMME.md`. Relis 2 scripts existants comme modèles. Écris `scripts/DATE/01-<id>.json` … `10-<id>.json`.
 4. Relis chaque script comme un prof sévère : calculs refaits un par un, aucune généralité fausse, aucune promesse.
 5. `PLANCHES=1 bash videos-bourse/fabriquer.sh videos-bourse/scripts/DATE <dossier>` : regarde les 10 `travail/*/planche.jpg` (texte coupé, chevauchement, élément absent). Corrige.
 6. `bash videos-bourse/fabriquer.sh videos-bourse/scripts/DATE <dossier>` : environ 3 minutes, à lancer en arrière-plan. Résultat : 10 MP4, `LEGENDES.txt`, `FICHE.txt`.
