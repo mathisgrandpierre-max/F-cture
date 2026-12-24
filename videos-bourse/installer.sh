@@ -1,12 +1,15 @@
 #!/bin/bash
-# Prépare la machine (environ 1 minute). Relançable sans risque.
+# Prépare la machine (environ 3 minutes). Relançable sans risque.
 set -e
-D="$(cd "$(dirname "$0")" && pwd)"; O="${OUTILS:-/tmp/outils-video}"; mkdir -p "$O"; cd "$O"
+O="${OUTILS:-/tmp/outils-video}"; mkdir -p "$O"; cd "$O"; export HF_HUB_DISABLE_XET=1
 [ -x ve/bin/python ] || python3 -m venv ve
-ve/bin/python -c "import piper,numpy" 2>/dev/null || ve/bin/pip -q install piper-tts==1.9.2 numpy
+ve/bin/python -c "import pocket_tts,faster_whisper,num2words" 2>/dev/null || ve/bin/pip -q install pocket-tts==4.0.1 faster-whisper==1.2.1 num2words==0.5.14 "tokenizers<0.23" torch==2.16.0
 [ -d node_modules/@napi-rs/canvas ] || npm i --silent --no-audit --no-fund --prefix "$O" @napi-rs/canvas
-R=https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx
-[ -f voix.onnx.json ] || curl -sfL -o voix.onnx.json "$R.json"
-if ! echo "5fb1f33170653efe62f5d209d7c89743c5402e24e6010cb0b66cd39ec836e315  voix.onnx" | sha256sum -c --status 2>/dev/null; then curl -sfL -o voix.onnx "$R"; echo "5fb1f33170653efe62f5d209d7c89743c5402e24e6010cb0b66cd39ec836e315  voix.onnx" | sha256sum -c --status; fi
+# oreille : réécoute la voix pour contrôler les mots et caler les sous-titres
+[ -f oreille/model.bin ] || ve/bin/python -c "from huggingface_hub import snapshot_download as s;s('Systran/faster-whisper-small',local_dir='oreille')"
+# voix : Pocket TTS de Kyutai (CC BY 4.0), voix « estelle » (CC0)
+ve/bin/python -c "
+from pocket_tts import TTSModel
+m=TTSModel.load_model(language='french');m.get_state_for_audio_prompt('estelle')" 2>/dev/null
 command -v ffmpeg >/dev/null || { echo "ffmpeg manque"; exit 1; }
 echo "prêt : $O"
