@@ -1,4 +1,4 @@
-"""deposer.py scripts/AAAA-MM-JJ dossier_des_mp4 : met les vidéos de la nuit dans l'appli.
+"""deposer.py scripts/AAAA-MM-JJ dossier_des_mp4 [thème] [bilan.txt] : met la série dans l'appli, avec le bilan TikTok de la précédente.
 Adresse et clé viennent des variables DEPOT_URL et DEPOT_CLE (jamais écrites dans ce dépôt public)."""
 import json,sys,glob,os,subprocess,time,hashlib,urllib.request,urllib.parse,urllib.error
 S,X=sys.argv[1].rstrip("/"),sys.argv[2];J=os.path.basename(S);U,K=os.environ["DEPOT_URL"],os.environ["DEPOT_CLE"]
@@ -19,4 +19,4 @@ for s in sorted(glob.glob(S+"/*.json")):
     envoi(J+"/"+n+".mp4",b);envoi(J+"/"+n+".jpg",open(j,"rb").read());print("déposée :",n,flush=True)
     L.append({"n":n,"t":d["titre"],"l":d["legende"],"h":" ".join("#"+h.lstrip("#") for h in d["hashtags"]),"r":k["retenir"],"q":k["question"],"a":k["reponse"],"s":" ; ".join(d.get("sources",[])),"d":du,"v":hashlib.sha256(b).hexdigest()[:10]})
 if not L:raise SystemExit("aucune vidéo")
-print(envoi(J+"/nuit.json",json.dumps({"theme":sys.argv[3] if len(sys.argv)>3 else "","videos":L},ensure_ascii=False).encode()))
+print(envoi(J+"/nuit.json",json.dumps({"theme":sys.argv[3] if len(sys.argv)>3 else "","videos":L,"bilan":open(sys.argv[4],encoding="utf8").read().strip() if len(sys.argv)>4 else ""},ensure_ascii=False).encode()))

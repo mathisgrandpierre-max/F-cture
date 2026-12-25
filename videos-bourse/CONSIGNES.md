@@ -1,13 +1,14 @@
-# Fabriquer les 10 vidéos de la nuit
+# Fabriquer une série de 10 vidéos
+Une nouvelle série se fabrique seulement quand les 10 vidéos précédentes sont toutes publiées. Avant d'écrire, on lit les statistiques et on en tire des leçons (voir « Apprendre des résultats »).
 Public : débutants francophones sur TikTok. But : une idée par vidéo, comprise en 40 à 60 secondes. Contenu éducatif, jamais un conseil.
 
 1. `bash videos-bourse/installer.sh` (environ 3 minutes).
 2. DATE = date du jour à Paris. Si `scripts/DATE` contient déjà 10 fichiers, ne réécris rien : passe à l'étape 5.
-3. Prends les 10 sujets de la ligne datée du jour dans `PROGRAMME.md`. Relis 2 scripts existants comme modèles. Écris `scripts/DATE/01-<id>.json` … `10-<id>.json`.
+3. Sujets : 6 au moins viennent de `PROGRAMME.md` (première ligne pas encore faite, dans l'ordre), 4 au plus viennent des leçons tirées des statistiques. Aucun sujet déjà traité : regarde `scripts/*/` ET les noms des vidéos dans `index.json`. Relis 2 scripts existants comme modèles. Écris `scripts/DATE/01-<id>.json` … `10-<id>.json`.
 4. Relis chaque script comme un prof sévère : calculs refaits un par un, aucune généralité fausse, aucune promesse.
 5. `PLANCHES=1 bash videos-bourse/fabriquer.sh videos-bourse/scripts/DATE <dossier>` : regarde les 10 `travail/*/planche.jpg` (texte coupé, chevauchement, élément absent). Corrige. Compte 1 à 2 minutes par vidéo : lance-le en arrière-plan. Lis aussi le bilan de la voix : chaque scène est réécoutée automatiquement, et « scène 3 : 85 % fidèle, entendu … » signale un mot peut-être mal dit. Si l'erreur vient de la voix et pas de l'oreille, reformule la phrase et relance.
 6. `bash videos-bourse/fabriquer.sh videos-bourse/scripts/DATE <dossier>` (à lancer en arrière-plan ; le son déjà fait est réutilisé). Résultat : 10 MP4, `LEGENDES.txt`, `FICHE.txt`.
-7. `python3 videos-bourse/deposer.py videos-bourse/scripts/DATE <dossier> "<thème>"` : met les vidéos dans l'appli, page « Mes vidéos ». L'adresse et la clé (`DEPOT_URL`, `DEPOT_CLE`) sont dans la consigne de la tâche : ne les écris jamais dans ce dépôt.
+7. `python3 videos-bourse/deposer.py videos-bourse/scripts/DATE <dossier> "<thème>" <dossier>/bilan.txt` : met les vidéos et le bilan dans l'appli, page « Mes vidéos ». L'adresse et la clé (`DEPOT_URL`, `DEPOT_CLE`) sont dans la consigne de la tâche : ne les écris jamais dans ce dépôt.
 
 ## Un script
 `{"id","titre","objet":"<objet 3D principal>","legende","hashtags":[3 à 5],"fiche":{"retenir","question","reponse"},"scenes":[7 à 11]}`, plus `"chiffres_reels":true,"sources":["Nom — URL"]` dès qu'un chiffre ou un fait réel est cité.
@@ -24,16 +25,26 @@ Chaque scène a `type`, `titre` (46 caractères maximum) et `say` : ce qui est d
 ## Image : un rendu professionnel
 Nom affiché en haut des vidéos : DÉCLIC BOURSE (compte TikTok). Ne cite pas Khetwa dans les vidéos ni dans les légendes.
 Style : studio sombre, texte aligné à gauche, une seule couleur forte (émeraude). Aucun emoji à l'image, aucune mascotte. L'or et le rouge servent seulement quand ils ont un sens (`"c":"or"`, `"c":"rouge"` pour une perte).
-- **Objets 3D** (`objet`), filmés à l'avance : `part` (gâteau en parts : action, répartition), `panier` (bol de billes : ETF), `sablier` (temps), `pieces` (piles de pièces), `etiquette` (prix), `balance` (offre et demande, comparer), `oeufs` (diversification), `escalier` (progresser, remonter), `ville` (grandes et petites entreprises), `glace` (pièce dans la glace : inflation, argent bloqué), `courbe` (hausse), `dominos` (krach, contagion), `bulle` (bulle, prix gonflé), `coffre` (épargne, trésorerie), `documents` (comptes, résultats), `loupe` (analyser), `echecs` (stratégie), `cible` (objectif), `cadenas` (sécurité, blocage), `anneaux` (lien, corrélation), `engrenages` (mécanisme). Un objet principal différent pour chaque vidéo de la nuit, et 1 ou 2 autres objets dans des scènes `texte`.
+- **Objets 3D** (`objet`), filmés à l'avance : `part` (gâteau en parts : action, répartition), `panier` (bol de billes : ETF), `sablier` (temps), `pieces` (piles de pièces), `etiquette` (prix), `balance` (offre et demande, comparer), `oeufs` (diversification), `escalier` (progresser, remonter), `ville` (grandes et petites entreprises), `glace` (pièce dans la glace : inflation, argent bloqué), `courbe` (hausse), `dominos` (krach, contagion), `bulle` (bulle, prix gonflé), `coffre` (épargne, trésorerie), `documents` (comptes, résultats), `loupe` (analyser), `echecs` (stratégie), `cible` (objectif), `cadenas` (sécurité, blocage), `anneaux` (lien, corrélation), `engrenages` (mécanisme). Un objet principal différent pour chaque vidéo de la série, et 1 ou 2 autres objets dans des scènes `texte`.
 - **Icônes** (`icone`) : noms anglais de lucide.dev, par exemple `banknote`, `coins`, `piggy-bank`, `landmark`, `building-2`, `factory`, `trending-up`, `trending-down`, `chart-column`, `chart-line`, `triangle-alert`, `shield`, `clock`, `calendar`, `calculator`, `tag`, `globe`, `scale`, `rocket`, `file-text`. Le vérificateur refuse un nom inconnu.
 - `courbe` : 8 à 14 points irréguliers font plus vrai que 5. `barres` : toutes négatives, elles pendent sous la ligne.
-- Ajouter un objet 3D : le décrire dans `studio.py` (Blender, `pip install bpy`), le rendre, puis poser le MP4 dans `objets/`. Pas pendant la série de nuit.
+- Ajouter un objet 3D : le décrire dans `studio.py` (Blender, `pip install bpy`), le rendre, puis poser le MP4 dans `objets/`. Pas pendant la fabrication d’une série.
 
 ## Écriture
 - 95 à 175 mots dits. Phrases courtes, tutoiement, une image de la vie courante (pizza, boulangerie, glaces). Pas de jargon non expliqué.
-- Au moins 6 types de scènes, et des accroches différentes d'une vidéo à l'autre. Pas plus de 5 quiz par nuit.
+- Au moins 6 types de scènes, et des accroches différentes d'une vidéo à l'autre. Pas plus de 5 quiz par série.
 - Prononciation : `{S&P 500|esse and pi cinq cents}` affiche la gauche et dit la droite. Utile pour les mots anglais et les sigles. PER, ETF, PEA, CTO, PIB, BCE, AMF, CAC, %, € et tous les nombres sont gérés (dits en toutes lettres). La voix (Pocket TTS, « estelle ») dit toutes les phrases d'une scène d'un seul élan : écris-les pour qu'elles s'enchaînent comme à l'oral (« Et si… », « Mais attention… »), avec une vraie ponctuation.
 - Écris « 7 600 € » avec des espaces simples.
+
+## Apprendre des résultats
+Mesures disponibles par vidéo : vues, personnes touchées, durée moyenne regardée, likes, commentaires, partages.
+- **Rétention** = durée moyenne regardée ÷ durée de la vidéo. C'est la mesure principale, avec les vues. Compare la durée moyenne regardée au script : dans quelle scène les gens partent-ils ?
+- Compare aussi likes, commentaires et partages pour 100 vues. Un partage ou un commentaire vaut plus qu'un like.
+- Ne compare que des vidéos publiées depuis au moins 48 h, et signale l'effet possible de l'heure, du jour ou de l'ancienneté. Avec peu de vues (moins de 200 environ par vidéo) ou un écart faible, dis « trop tôt pour conclure » : le hasard domine.
+- Explique la meilleure et la moins bonne en comparant ce qui change : première phrase, titre de l'accroche, sujet, durée, objet 3D, types de scènes, légende, question finale. C'est une hypothèse, pas une preuve.
+- Améliore pour de vrai : choisis 1 ou 2 changements, applique-les à 5 vidéos de la nouvelle série et garde les 5 autres comme avant, pour pouvoir comparer au bilan suivant. Note lesquelles dans le bilan. Un changement confirmé deux fois devient la règle ; un changement qui échoue est abandonné.
+- Leviers permis : accroche, rythme, durée (28 à 75 secondes), ordre des scènes, sujets, titres, légendes, hashtags, question finale. Jamais : exagérer, faire peur, promettre un gain, tromper pour obtenir des vues. Exactitude d'abord.
+- `bilan.txt` (2 500 caractères maximum, français simple, tutoiement, sans Markdown) : les chiffres de la série, la meilleure et pourquoi, la moins bonne et pourquoi, les leçons confirmées ou abandonnées depuis le début (recopie-les d'un bilan à l'autre), ce qui change et sur quelles vidéos. Ce texte sert de mémoire à la série suivante, et il est lisible publiquement : rien de personnel.
 
 ## Règles
 - Aucun conseil d'achat ou de vente, aucune promesse, aucun « gains garantis », aucun courtier recommandé, aucun lien commercial. Toujours montrer le risque.
