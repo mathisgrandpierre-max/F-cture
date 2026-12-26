@@ -1,5 +1,5 @@
 # Fabriquer une série de 10 vidéos
-**Depuis le 26/12, TOUTES les nouvelles vidéos sont au format « histoire » (section du bas).** Les étapes 2 à 6 ci-dessous, « Un script » et « Image » décrivent l'ancien format, gardé pour mémoire : ne l'utilise plus. Restent valables : l'écriture, « Apprendre des résultats » et les règles.
+**Depuis le 26/12, TOUTES les nouvelles vidéos sont au format « histoire » (section du bas).** Les étapes 2 à 6 ci-dessous, « Un script » et « Image » décrivent l'ancien format, gardé pour mémoire : ne l'utilise plus. Rythme : une vidéo par jour à 19 h (Paris), séries de 7 épisodes soignés. Restent valables : l'écriture, « Apprendre des résultats » et les règles.
 Une nouvelle série se fabrique seulement quand les 10 vidéos précédentes sont toutes publiées. Avant d'écrire, on lit les statistiques et on en tire des leçons (voir « Apprendre des résultats »).
 Public : débutants francophones sur TikTok. But : une idée par vidéo, comprise en 40 à 60 secondes. Contenu éducatif, jamais un conseil.
 
