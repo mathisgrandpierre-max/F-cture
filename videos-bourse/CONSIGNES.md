@@ -1,4 +1,5 @@
 # Fabriquer une série de 10 vidéos
+**Depuis le 26/12, TOUTES les nouvelles vidéos sont au format « histoire » (section du bas).** Les étapes 2 à 6 ci-dessous, « Un script » et « Image » décrivent l'ancien format, gardé pour mémoire : ne l'utilise plus. Restent valables : l'écriture, « Apprendre des résultats » et les règles.
 Une nouvelle série se fabrique seulement quand les 10 vidéos précédentes sont toutes publiées. Avant d'écrire, on lit les statistiques et on en tire des leçons (voir « Apprendre des résultats »).
 Public : débutants francophones sur TikTok. But : une idée par vidéo, comprise en 40 à 60 secondes. Contenu éducatif, jamais un conseil.
 
@@ -43,7 +44,7 @@ Mesures disponibles par vidéo : vues, personnes touchées, durée moyenne regar
 - Ne compare que des vidéos publiées depuis au moins 48 h, et signale l'effet possible de l'heure, du jour ou de l'ancienneté. Avec peu de vues (moins de 200 environ par vidéo) ou un écart faible, dis « trop tôt pour conclure » : le hasard domine.
 - Explique la meilleure et la moins bonne en comparant ce qui change : première phrase, titre de l'accroche, sujet, durée, objet 3D, types de scènes, légende, question finale. C'est une hypothèse, pas une preuve.
 - Améliore pour de vrai : choisis 1 ou 2 changements, applique-les à 5 vidéos de la nouvelle série et garde les 5 autres comme avant, pour pouvoir comparer au bilan suivant. Note lesquelles dans le bilan. Un changement confirmé deux fois devient la règle ; un changement qui échoue est abandonné.
-- Leviers permis : accroche, rythme, durée (28 à 75 secondes), ordre des scènes, sujets, titres, légendes, hashtags, question finale. Jamais : exagérer, faire peur, promettre un gain, tromper pour obtenir des vues. Exactitude d'abord.
+- Leviers permis : accroche, rythme, durée (75 à 150 secondes), ordre des scènes, sujets, titres, légendes, hashtags, question finale. Jamais : exagérer, faire peur, promettre un gain, tromper pour obtenir des vues. Exactitude d'abord.
 - `bilan.txt` (2 500 caractères maximum, français simple, tutoiement, sans Markdown) : les chiffres de la série, la meilleure et pourquoi, la moins bonne et pourquoi, les leçons confirmées ou abandonnées depuis le début (recopie-les d'un bilan à l'autre), ce qui change et sur quelles vidéos. Ce texte sert de mémoire à la série suivante, et il est lisible publiquement : rien de personnel.
 
 ## Règles
@@ -52,12 +53,15 @@ Mesures disponibles par vidéo : vues, personnes touchées, durée moyenne regar
 - Pas de logo de marque, pas de photo trouvée sur internet, pas de personne réelle imitée, pas de musique du commerce (la musique est fabriquée par `son.py`).
 - Ne mets aucune information personnelle dans les scripts : ce dépôt est public.
 
-## Format « histoire » (mini-documentaire, 90 à 120 secondes)
-Essai lancé le 26/12 après les premières vidéos à 0 vue. Modèle : `histoires/01-premiere-action.json`. Une histoire vraie, un personnage, une seule notion à retenir, un épisode d'une série.
-- Fabriquer : `bash installer.sh`, puis `bash fabriquer-histoire.sh histoires/NN-nom.json <dossier> [ouest est sud nord ...]` (rectangles de carte à montrer de très près ; `PLANCHES=1` pour s'arrêter à l'image de contrôle). Compte environ 10 minutes, en arrière-plan.
+## Format « histoire » (mini-documentaire, 75 à 150 secondes)
+Format unique depuis le 26/12. Modèles : `histoires/01-premiere-action.json` à `07-fonds-indiciel.json`. Sujets et ordre : « Histoires » dans `PROGRAMME.md`. Le premier mot de la vidéo doit déjà intriguer : pas d'introduction. Une histoire vraie, un personnage, une seule notion à retenir, un épisode d'une série.
+- Fabriquer : `bash installer.sh`, puis `bash fabriquer-histoire.sh histoires/NN-nom.json <dossier> [ouest est sud nord ...]` (rectangles de carte à montrer de très près ; `PLANCHES=1` pour s'arrêter à l'image de contrôle). Compte 10 à 20 minutes par épisode, un seul à la fois, en arrière-plan : programme chaque épisode dès qu'il est prêt.
+- Contrôles avant de publier : regarder `planche.jpg` en entier, lire les alertes de fidélité de la voix, `ffprobe` (1080x1920, du son), et regarder 6 images de la vidéo finie.
+- Hologrammes prêts dans `objets/*.points.json` : navire, tulipe, pomme, arbre, billets, dominos, panier. En ajouter dans `dessine()` de `hologramme.py` (quelques lignes et courbes), puis `python3 hologramme.py nom objets/nom.points.json`. Une histoire = un objet qui la résume.
+- Un `nombre` posé sur un hologramme prend `"bas": 1`. Un titre de scène tient sur une ligne (22 signes environ) si un panneau s'affiche dessous.
 - Habillage « réacteur », propre à la chaîne : bleu nuit et traits lumineux, globe en hologramme, année au centre du réacteur (l'anneau extérieur montre l'avancement), or réservé à ce qui compte. Ne pas revenir aux titres dorés et aux notes manuscrites, trop proches d'une autre chaîne.
 - Une scène : `annee` (affichée dans le réacteur), `tension` (0 à 1, force de la musique), `chapitre`, `titre`, `say`, `at`, `items`, et soit `camera` (survol 3D : `p` phrase de départ, `d` durée, `v` = [longitude, latitude, distance, inclinaison, cap] ; distance 2,5 = globe, 0,08 = ville), soit `holo` (objet 3D en hologramme, fait par `hologramme.py`). `lieux` et `routes` se posent sur la carte.
-- `items` (`k`) : `lieu`, `nombre`, `alerte` (bandeau court), `jours` et `foule` (1 carré ou 1 point = 1 unité), `partage`, `definition`, `frise`, `registre`, `tampon`, `graphe`, `suite`. `fin` = numéro de la dernière phrase où l'élément reste affiché. Deux éléments au même endroit ne doivent jamais se suivre sans `fin`.
+- `items` (`k`) : `lieu`, `nombre`, `alerte` (bandeau court), `jours` et `foule` (1 carré ou 1 point = 1 unité), `partage`, `definition`, `frise`, `registre`, `tampon`, `graphe` (`p` valeurs, `a` et `b` étiquettes, `s` « tracé inventé » ou « tracé simplifié », `m` = [rang, texte] pour un repère), `barres` (`r` = [texte, longueur 0 à 1, couleur]), `suite`. `fin` = numéro de la dernière phrase où l'élément reste affiché. Deux éléments au même endroit ne doivent jamais se suivre sans `fin`.
 - Débit : `"debit": 1.12` accélère la voix de 12 % sans la rendre aiguë.
 - Voix : `"voix": "voix/conteur"`, narrateur inventé avec Qwen3-TTS (Apache 2.0) à partir d'une description, pas la copie d'une personne. Garder le même pour toute la série. Écrire comme on raconte : phrases courtes, une question, une pause, un suspense à la fin de chaque scène.
 - Musique : `"musique"` = un fichier de `musiques/`, créé avec ACE-Step 1.5 (MIT). Alterner d'un épisode à l'autre.
