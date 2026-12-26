@@ -104,7 +104,7 @@ def piste(nom,D,S):
     f=os.path.join(os.path.dirname(os.path.abspath(__file__)),"musiques",nom);y=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-f","f32le","-ac","2","-ar",str(HR),"-"],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).T.astype(np.float64)
     n=int(D*HR);q=3*HR;h=np.linspace(0,1,q)**.5
     while y.shape[1]<n:y=np.concatenate([y[:,:-q],y[:,-q:]*h[::-1]+y[:,:q]*h,y[:,q:]],1)
-    y=y[:,:n];y=y*(.10/np.sqrt(np.mean(y**2)));x=[0];g=[S[0][1]]
+    y=y[:,:n];y=y*(.036/np.sqrt(np.mean(y**2)));x=[0];g=[S[0][1]]
     for a,b in S[1:]:x+=[a-.6,a+1.2];g+=[g[-1],b]
     return y*(.55+.75*np.interp(np.arange(n)/HR,x,g))
 def bruit(nom):
