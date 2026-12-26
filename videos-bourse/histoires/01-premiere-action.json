@@ -42,7 +42,7 @@
   {"type": "histoire", "annee": 1602, "tension": 0.65, "chapitre": "Les associés", "titre": "1 143 personnes",
    "say": ["À Amsterdam, 1143 personnes s'inscrivent, dont notre servante.", "Ensemble, elles promettent environ 3,7 millions de florins.", "Chacune possède un morceau de l'entreprise. Les gains se partagent. Les pertes aussi.", "Ce petit morceau porte un nom : une action."],
    "camera": [{"d": 6, "v": [4.6, 52.3, 0.24, 18, 0]}],
-   "at": [0, 1, 2, 3], "items": [{"k": "foule", "n": 1143, "t": "1 143 associés", "s": "1 point = 1 personne", "fin": 1}, {"k": "nombre", "v": "3,7 millions", "u": "de florins promis", "bas": 1, "fin": 1}, {"k": "partage", "a": "gains", "b": "pertes", "fin": 2}, {"k": "definition", "a": "Une action", "b": "un morceau d'entreprise : ses gains et ses risques"}]},
+   "at": [0, 1, 2, 3], "items": [{"k": "foule", "n": 1143, "t": "1 143 associés", "s": "1 point = 1 personne", "moi": "notre servante", "fin": 1}, {"k": "nombre", "v": "3,7 millions", "u": "de florins promis", "bas": 1, "fin": 1}, {"k": "partage", "a": "gains", "b": "pertes", "fin": 2}, {"k": "definition", "a": "Une action", "b": "un morceau d'entreprise : ses gains et ses risques"}]},
   {"type": "histoire", "annee": 1603, "tension": 0.7, "chapitre": "La règle qui change tout", "titre": "Bloqué dix ans ?",
    "say": ["Mais il y a un piège : l'argent est engagé pour dix ans.", "Dix ans, c'est long. Alors, dans le registre, on ajoute une règle toute simple.", "Tu peux vendre ta part à quelqu'un d'autre.", "Et le 3 mars 1603, un premier associé le fait.", "Ce jour-là, une part trouve un acheteur, et un prix. C'est ça, la bourse."],
    "camera": [{"d": 9, "v": [4.95, 52.38, 0.09, 40, -20]}],

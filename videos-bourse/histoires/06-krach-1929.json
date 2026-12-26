@@ -1,0 +1,355 @@
+{
+ "id": "histoire-06-krach-1929",
+ "titre": "1929 : tout s'écroule",
+ "format": "histoire",
+ "serie": "L'histoire de la bourse",
+ "episode": 6,
+ "voix": "voix/conteur",
+ "musique": "enquete.mp3",
+ "debit": 1.12,
+ "legende": "1929. Pour gagner plus, ils ont acheté avec l'argent des autres. Voici ce qui s'est passé. Épisode 6.",
+ "hashtags": [
+  "bourse",
+  "histoire",
+  "investir",
+  "economie",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "Emprunter pour investir multiplie les gains, mais aussi les pertes : une petite baisse peut tout effacer.",
+  "question": "Avec 10 dollars à toi et 90 empruntés, que se passe-t-il si le prix baisse de 10 % ?",
+  "reponse": "Tes 100 dollars d'actions valent 90. Tu dois rembourser 90. Il ne te reste rien."
+ },
+ "chiffres_reels": true,
+ "sources": [
+  "Federal Reserve History — https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+  "Library of Congress, July 8 — https://www.loc.gov/item/today-in-history/july-08",
+  "History.com — https://www.history.com/topics/great-depression/1929-stock-market-crash"
+ ],
+ "scenes": [
+  {
+   "type": "ouverture",
+   "annee": 1929,
+   "tension": 0.6,
+   "chapitre": "New York",
+   "titre": "Dix dollars pour en jouer cent",
+   "say": [
+    "En 1929, avec 10 dollars en poche, tu pouvais acheter 100 dollars d'actions.",
+    "Ça semblait génial. Ça a tout fait exploser."
+   ],
+   "at": [
+    0
+   ],
+   "items": [
+    {
+     "k": "lieu",
+     "n": 0
+    }
+   ],
+   "camera": [
+    {
+     "v": [
+      -60,
+      36,
+      1.7,
+      8,
+      0
+     ]
+    },
+    {
+     "r": 0.2,
+     "d": 5,
+     "v": [
+      -74,
+      40.55,
+      0.13,
+      30,
+      8
+     ]
+    }
+   ],
+   "lieux": [
+    {
+     "v": [
+      -74.01,
+      40.71
+     ],
+     "t": "Wall Street",
+     "s": "1929"
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1928,
+   "tension": 0.5,
+   "chapitre": "Les années folles",
+   "titre": "Tout le monde achète",
+   "say": [
+    "Pendant des années, la bourse américaine ne fait presque que monter.",
+    "On achète sans réfléchir, et surtout, on achète à crédit.",
+    "Tu mets souvent 10 %. Le reste, on te le prête."
+   ],
+   "at": [
+    2
+   ],
+   "items": [
+    {
+     "k": "barres",
+     "t": "100 dollars d'actions",
+     "s": "exemple",
+     "r": [
+      [
+       "à toi : 10",
+       0.1,
+       "or"
+      ],
+      [
+       "prêtés : 90",
+       0.9,
+       "rouge"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "d": 10,
+     "v": [
+      -74.1,
+      40.75,
+      0.1,
+      38,
+      -14
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1929,
+   "tension": 0.7,
+   "chapitre": "L'effet de levier",
+   "titre": "Le calcul qui fait rêver",
+   "say": [
+    "Si l'action monte de 10 %, tes 100 dollars deviennent 110. Tu rembourses 90. Il te reste 20 : tu as doublé.",
+    "Mais si elle baisse de 10 % ? Tes 100 dollars deviennent 90. Tu rembourses 90.",
+    "Il te reste zéro."
+   ],
+   "at": [
+    0,
+    1,
+    2
+   ],
+   "items": [
+    {
+     "k": "nombre",
+     "v": "10 → 20",
+     "u": "si l'action monte de 10 %"
+    },
+    {
+     "k": "nombre",
+     "v": "10 → 0",
+     "u": "si l'action baisse de 10 %",
+     "c": "rouge"
+    },
+    {
+     "k": "alerte",
+     "t": "Une petite baisse suffit",
+     "c": "rouge"
+    }
+   ],
+   "camera": [
+    {
+     "d": 10,
+     "v": [
+      -74.01,
+      40.7,
+      0.08,
+      40,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1929,
+   "tension": 0.95,
+   "chapitre": "Octobre 1929",
+   "titre": "La chaîne",
+   "say": [
+    "Le 24 octobre 1929, c'est la panique. Le 29, 16 millions d'actions changent de main en un seul jour.",
+    "Chaque baisse oblige des gens à vendre. Et chaque vente fait baisser encore."
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "items": [
+    {
+     "k": "alerte",
+     "t": "16 millions d'actions en un jour",
+     "c": "rouge"
+    }
+   ],
+   "holo": "dominos"
+  },
+  {
+   "type": "histoire",
+   "annee": 1932,
+   "tension": 0.8,
+   "chapitre": "La descente",
+   "titre": "Presque trois ans de chute",
+   "say": [
+    "Le pire, c'est que ça ne s'arrête pas là.",
+    "Au sommet, l'indice Dow Jones est à 381 points. En juillet 1932, il n'en reste que 41.",
+    "89 % de baisse."
+   ],
+   "at": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "k": "graphe",
+     "t": "Indice Dow Jones",
+     "s": "tracé simplifié",
+     "p": [
+      381,
+      230,
+      198,
+      290,
+      220,
+      185,
+      140,
+      90,
+      75,
+      60,
+      41
+     ],
+     "a": "381",
+     "b": "41",
+     "q": 1,
+     "fin": 1
+    },
+    {
+     "k": "nombre",
+     "v": "−89 %",
+     "u": "de 1929 à 1932",
+     "c": "rouge"
+    }
+   ],
+   "camera": [
+    {
+     "d": 10,
+     "v": [
+      -75,
+      41,
+      0.45,
+      20,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1954,
+   "tension": 0.35,
+   "chapitre": "La remontée",
+   "titre": "25 ans plus tard",
+   "say": [
+    "Pour revenir à son sommet, l'indice a dû être multiplié par 9.",
+    "Il a fallu attendre novembre 1954. 25 ans, sans compter les dividendes."
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "items": [
+    {
+     "k": "nombre",
+     "v": "× 9",
+     "u": "pour effacer une baisse de 89 %"
+    },
+    {
+     "k": "frise",
+     "de": "1929",
+     "a": "1954",
+     "t": "Le temps du retour",
+     "n": 25,
+     "c": "or"
+    }
+   ],
+   "camera": [
+    {
+     "d": 8,
+     "v": [
+      -85,
+      40,
+      1.1,
+      12,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 2026,
+   "tension": 0.6,
+   "chapitre": "Aujourd'hui",
+   "titre": "La leçon de 1929",
+   "say": [
+    "Celui qui avait acheté avec son propre argent pouvait attendre.",
+    "Celui qui avait emprunté, lui, n'avait plus le choix.",
+    "Ça s'appelle l'effet de levier. Il multiplie tout. Même les erreurs."
+   ],
+   "at": [
+    2
+   ],
+   "items": [
+    {
+     "k": "definition",
+     "a": "L'effet de levier",
+     "b": "il multiplie les gains, et les pertes"
+    }
+   ],
+   "camera": [
+    {
+     "d": 7,
+     "v": [
+      -50,
+      30,
+      2.6,
+      8,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cloture",
+   "annee": 1976,
+   "tension": 0.5,
+   "chapitre": "À suivre",
+   "titre": "Tu aurais emprunté ?",
+   "say": [
+    "Alors, sois honnête : toi, tu aurais emprunté ?",
+    "Prochain épisode : l'idée la plus moquée de Wall Street."
+   ],
+   "at": [
+    1
+   ],
+   "items": [
+    {
+     "k": "suite",
+     "t": "Épisode 7",
+     "s": "L'idée la plus moquée"
+    }
+   ],
+   "holo": "dominos"
+  }
+ ]
+}

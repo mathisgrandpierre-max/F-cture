@@ -1,0 +1,364 @@
+{
+ "id": "histoire-02-folie-tulipes",
+ "titre": "La folie des tulipes",
+ "format": "histoire",
+ "serie": "L'histoire de la bourse",
+ "episode": 2,
+ "voix": "voix/conteur",
+ "musique": "enquete.mp3",
+ "debit": 1.12,
+ "legende": "1637. Une fleur au prix d'une maison… et un matin, plus personne n'achète. Épisode 2.",
+ "hashtags": [
+  "bourse",
+  "histoire",
+  "investir",
+  "economie",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "Dans une bulle, on n'achète plus pour ce que vaut la chose, mais parce qu'on espère la revendre plus cher.",
+  "question": "Pourquoi le prix des tulipes s'est-il effondré si vite ?",
+  "reponse": "Parce que les acheteurs comptaient surtout revendre. Le jour où personne n'a voulu racheter, le prix n'avait plus de soutien."
+ },
+ "chiffres_reels": true,
+ "sources": [
+  "History Today, Tulipmania: An Overblown Crisis? — https://www.historytoday.com/miscellanies/tulipmania-overblown-crisis",
+  "Smithsonian Magazine — https://www.smithsonianmag.com/history/there-never-was-a-real-tulip-fever-180964915/",
+  "Encyclopaedia Romana, Tulipomania — https://penelope.uchicago.edu/~grout/encyclopaedia_romana/aconite/tulipomania.html"
+ ],
+ "scenes": [
+  {
+   "type": "ouverture",
+   "annee": 1637,
+   "tension": 0.55,
+   "chapitre": "Haarlem",
+   "titre": "Une fleur au prix d'une maison",
+   "say": [
+    "En 1637, on raconte qu'une seule fleur valait le prix d'une maison.",
+    "Et un matin, plus personne n'en voulait."
+   ],
+   "at": [
+    0
+   ],
+   "items": [
+    {
+     "k": "lieu",
+     "n": 0
+    }
+   ],
+   "camera": [
+    {
+     "v": [
+      2,
+      46,
+      1.4,
+      8,
+      0
+     ]
+    },
+    {
+     "r": 0.2,
+     "d": 5,
+     "v": [
+      4.7,
+      52.2,
+      0.13,
+      30,
+      8
+     ]
+    }
+   ],
+   "lieux": [
+    {
+     "v": [
+      4.64,
+      52.38
+     ],
+     "t": "Haarlem",
+     "s": "février 1637"
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1636,
+   "tension": 0.4,
+   "chapitre": "La mode",
+   "titre": "Une fleur venue de loin",
+   "say": [
+    "La tulipe est rare, et les plus belles ont des pétales rayés.",
+    "Alors, les riches marchands hollandais se les arrachent.",
+    "Pour le bulbe le plus célèbre, on parle de 10 000 florins : le prix d'une grande maison d'Amsterdam."
+   ],
+   "at": [
+    2
+   ],
+   "items": [
+    {
+     "k": "nombre",
+     "v": "10 000",
+     "u": "florins : un prix rapporté",
+     "bas": 1
+    }
+   ],
+   "holo": "tulipe"
+  },
+  {
+   "type": "histoire",
+   "annee": 1636,
+   "tension": 0.6,
+   "chapitre": "Le commerce du vent",
+   "titre": "Vendre sans la fleur",
+   "say": [
+    "Mais en hiver, les bulbes dorment sous la terre.",
+    "Alors, on ne vend plus la fleur. On vend une promesse, sur un bout de papier.",
+    "Le papier passe de main en main. Parfois cinq fois, sans que personne ne voie la tulipe.",
+    "Les Hollandais ont un mot pour ça : le commerce du vent."
+   ],
+   "at": [
+    1,
+    2,
+    3
+   ],
+   "items": [
+    {
+     "k": "registre",
+     "t": "Promesse de vente",
+     "s": "exemple",
+     "l": "Je te vendrai ce bulbe au printemps.",
+     "p": 1,
+     "fin": 1
+    },
+    {
+     "k": "nombre",
+     "v": "5 fois",
+     "u": "le même papier revendu"
+    },
+    {
+     "k": "alerte",
+     "t": "Le commerce du vent"
+    }
+   ],
+   "camera": [
+    {
+     "d": 10,
+     "v": [
+      4.7,
+      52.4,
+      0.1,
+      38,
+      -12
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1637,
+   "tension": 0.8,
+   "chapitre": "La bulle",
+   "titre": "Pourquoi ça monte ?",
+   "say": [
+    "Pourquoi le prix monte ? Parce qu'il monte.",
+    "On n'achète plus une fleur. On achète l'espoir de la revendre plus cher à quelqu'un d'autre.",
+    "Ça porte un nom : une bulle."
+   ],
+   "at": [
+    0,
+    2
+   ],
+   "items": [
+    {
+     "k": "graphe",
+     "t": "Le prix d'un bulbe",
+     "s": "tracé inventé",
+     "p": [
+      10,
+      12,
+      11,
+      15,
+      19,
+      18,
+      27,
+      38,
+      52,
+      74,
+      100
+     ],
+     "a": "décembre",
+     "b": "février",
+     "q": 1,
+     "fin": 1,
+     "c": "or"
+    },
+    {
+     "k": "definition",
+     "a": "Une bulle",
+     "b": "un prix qui monte surtout parce qu'il monte"
+    }
+   ],
+   "camera": [
+    {
+     "d": 8,
+     "v": [
+      5,
+      52.2,
+      0.3,
+      24,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1637,
+   "tension": 0.9,
+   "chapitre": "3 février 1637",
+   "titre": "Le silence",
+   "say": [
+    "Le 3 février 1637, dans une auberge de Haarlem, une vente commence.",
+    "Le vendeur annonce son prix. Personne ne répond.",
+    "Il baisse. Toujours rien. Il baisse encore.",
+    "Silence.",
+    "En quelques jours, tout le marché s'écroule."
+   ],
+   "at": [
+    0,
+    4
+   ],
+   "items": [
+    {
+     "k": "lieu",
+     "n": 0
+    },
+    {
+     "k": "alerte",
+     "t": "Plus aucun acheteur",
+     "c": "rouge"
+    }
+   ],
+   "camera": [
+    {
+     "d": 12,
+     "v": [
+      4.64,
+      52.4,
+      0.07,
+      40,
+      22
+     ]
+    }
+   ],
+   "lieux": [
+    {
+     "v": [
+      4.64,
+      52.38
+     ],
+     "t": "Haarlem",
+     "s": "l'auberge"
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1637,
+   "tension": 0.35,
+   "chapitre": "La légende",
+   "titre": "Un pays ruiné ? Non.",
+   "say": [
+    "On t'a peut-être raconté que tout le pays a été ruiné. C'est faux.",
+    "L'historienne Anne Goldgar a fouillé les archives. Elle n'a trouvé que 37 personnes ayant payé plus de 300 florins, une année de salaire d'artisan.",
+    "Et pas une seule faillite causée par les tulipes. La plupart des promesses n'ont simplement jamais été payées."
+   ],
+   "at": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "k": "foule",
+     "n": 37,
+     "co": 10,
+     "t": "37 acheteurs",
+     "s": "plus de 300 florins",
+     "fin": 1
+    },
+    {
+     "k": "nombre",
+     "v": "0 faillite",
+     "u": "retrouvée dans les archives"
+    }
+   ],
+   "camera": [
+    {
+     "d": 9,
+     "v": [
+      5.2,
+      52.3,
+      0.5,
+      18,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 2026,
+   "tension": 0.6,
+   "chapitre": "Aujourd'hui",
+   "titre": "La bonne question",
+   "say": [
+    "Alors, retiens la question que personne ne s'est posée dans cette auberge.",
+    "Si demain, plus personne ne veut me racheter ce que j'ai, qu'est-ce qu'il me reste ?",
+    "Avec une action, il reste un morceau d'entreprise. Il peut perdre de la valeur, mais il a une activité derrière lui."
+   ],
+   "at": [
+    1
+   ],
+   "items": [
+    {
+     "k": "definition",
+     "a": "La question",
+     "b": "si personne ne me rachète, il me reste quoi ?"
+    }
+   ],
+   "camera": [
+    {
+     "d": 7,
+     "v": [
+      10,
+      30,
+      2.6,
+      8,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cloture",
+   "annee": 1720,
+   "tension": 0.5,
+   "chapitre": "À suivre",
+   "titre": "Tu aurais acheté ?",
+   "say": [
+    "Alors, dis-moi : toi, tu aurais acheté la fleur ?",
+    "Prochain épisode : l'homme qui a imprimé trop d'argent."
+   ],
+   "at": [
+    1
+   ],
+   "items": [
+    {
+     "k": "suite",
+     "t": "Épisode 3",
+     "s": "L'homme qui imprimait l'argent"
+    }
+   ],
+   "holo": "tulipe"
+  }
+ ]
+}

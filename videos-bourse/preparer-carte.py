@@ -11,4 +11,4 @@ def un(q):
     if os.path.exists(f):return 0
     b=urllib.request.urlopen("https://s3.amazonaws.com/elevation-tiles-prod/terrarium/%d/%d/%d.png"%q,timeout=30).read();open(f,"wb").write(b);return 1
 n=sum(ThreadPoolExecutor(16).map(un,L));print("relief : %d tuiles, %d nouvelles"%(len(L),n))
-if n and os.path.exists(D+"/../relief.npz"):os.remove(D+"/../relief.npz")
+if n and os.path.exists(D+"/../relief2.npz"):os.remove(D+"/../relief2.npz")

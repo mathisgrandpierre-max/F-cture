@@ -1,0 +1,409 @@
+{
+ "id": "histoire-04-newton",
+ "titre": "Newton perd une fortune",
+ "format": "histoire",
+ "serie": "L'histoire de la bourse",
+ "episode": 4,
+ "voix": "voix/conteur",
+ "musique": "enquete.mp3",
+ "debit": 1.12,
+ "legende": "1720. L'un des plus grands génies de l'histoire vend trop tôt… puis fait l'erreur que tout le monde fait. Épisode 4.",
+ "hashtags": [
+  "bourse",
+  "histoire",
+  "investir",
+  "economie",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "Être intelligent ne protège pas de la peur de rater une occasion. Racheter parce que les autres gagnent est un piège classique.",
+  "question": "Quelle erreur Newton a-t-il faite en 1720 ?",
+  "reponse": "Il avait vendu avec un gain. En voyant le prix continuer de monter, il a racheté beaucoup plus cher, juste avant la chute."
+ },
+ "chiffres_reels": true,
+ "sources": [
+  "A. Odlyzko, Physics Today — https://physicstoday.aip.org/features/isaac-newton-and-the-perils-of-the-financial-south-sea",
+  "Université d'Oxford, Newton and the Mint — https://newtonandthemint.history.ox.ac.uk/global-financial-world/newton-and-the-south-sea-bubble",
+  "National Archives (Royaume-Uni) — https://blog.nationalarchives.gov.uk/the-south-sea-bubble-of-1720"
+ ],
+ "scenes": [
+  {
+   "type": "ouverture",
+   "annee": 1720,
+   "tension": 0.55,
+   "chapitre": "Londres",
+   "titre": "Le génie qui a tout raté",
+   "say": [
+    "Il a compris la gravité, la lumière et le mouvement des planètes.",
+    "Et en 1720, il perd une fortune en bourse. Il s'appelle Isaac Newton."
+   ],
+   "at": [
+    1
+   ],
+   "items": [
+    {
+     "k": "alerte",
+     "t": "Isaac Newton"
+    }
+   ],
+   "holo": "pomme"
+  },
+  {
+   "type": "histoire",
+   "annee": 1720,
+   "tension": 0.4,
+   "chapitre": "La compagnie",
+   "titre": "Les mers du Sud",
+   "say": [
+    "À Londres, tout le monde parle de la Compagnie des mers du Sud.",
+    "Elle promet un commerce fabuleux avec l'Amérique du Sud. En réalité, ce commerce est minuscule.",
+    "Mais l'histoire est belle. Alors le prix monte."
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "items": [
+    {
+     "k": "lieu",
+     "n": 0
+    },
+    {
+     "k": "lieu",
+     "n": 1
+    }
+   ],
+   "camera": [
+    {
+     "d": 5,
+     "v": [
+      -32,
+      16,
+      2.7,
+      6,
+      0
+     ]
+    }
+   ],
+   "routes": [
+    {
+     "p": 1,
+     "r": 0,
+     "d": 5,
+     "pts": [
+      [
+       -1,
+       50.5
+      ],
+      [
+       -12,
+       44
+      ],
+      [
+       -24,
+       28
+      ],
+      [
+       -30,
+       8
+      ],
+      [
+       -33,
+       -8
+      ],
+      [
+       -42,
+       -25
+      ],
+      [
+       -55,
+       -35.5
+      ]
+     ]
+    }
+   ],
+   "lieux": [
+    {
+     "v": [
+      -0.12,
+      51.5
+     ],
+     "t": "Londres"
+    },
+    {
+     "v": [
+      -58,
+      -34.6
+     ],
+     "t": "Amérique du Sud",
+     "s": "la promesse"
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1720,
+   "tension": 0.55,
+   "chapitre": "Le bon choix",
+   "titre": "Newton vend",
+   "say": [
+    "Newton a des actions. Au printemps, il se méfie, et il vend.",
+    "Avec un très beau gain. Bravo.",
+    "L'histoire aurait pu s'arrêter là."
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "items": [
+    {
+     "k": "graphe",
+     "t": "L'action en 1720",
+     "s": "tracé simplifié",
+     "p": [
+      128,
+      130,
+      150,
+      175,
+      190,
+      300,
+      340
+     ],
+     "a": "janvier",
+     "b": "Newton vend",
+     "q": 0,
+     "fin": 1,
+     "c": "or"
+    },
+    {
+     "k": "alerte",
+     "t": "Il gagne"
+    }
+   ],
+   "camera": [
+    {
+     "d": 8,
+     "v": [
+      -0.2,
+      51.5,
+      0.12,
+      36,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1720,
+   "tension": 0.9,
+   "chapitre": "Le piège",
+   "titre": "Les autres gagnent",
+   "say": [
+    "Sauf que le prix continue de monter.",
+    "Autour de lui, des gens s'enrichissent. Lui, il regarde. Chaque jour, ça fait un peu plus mal.",
+    "Alors il craque. Il rachète, beaucoup plus cher, avec presque tout ce qu'il possède."
+   ],
+   "at": [
+    0,
+    2
+   ],
+   "items": [
+    {
+     "k": "graphe",
+     "t": "L'action en 1720",
+     "s": "tracé simplifié",
+     "p": [
+      128,
+      130,
+      150,
+      175,
+      190,
+      300,
+      340,
+      400,
+      550,
+      750,
+      950
+     ],
+     "a": "janvier",
+     "b": "il rachète",
+     "q": 2,
+     "c": "or",
+     "m": [
+      6,
+      "il a vendu"
+     ]
+    },
+    {
+     "k": "alerte",
+     "t": "La peur de rater",
+     "c": "rouge"
+    }
+   ],
+   "camera": [
+    {
+     "d": 10,
+     "v": [
+      -0.1,
+      51.55,
+      0.1,
+      40,
+      -20
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1720,
+   "tension": 0.95,
+   "chapitre": "L'été 1720",
+   "titre": "La chute",
+   "say": [
+    "Pendant l'été, l'action dépasse 1 000 livres.",
+    "Puis elle s'effondre. En décembre, il n'en reste que 124."
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "items": [
+    {
+     "k": "nombre",
+     "v": "1 000",
+     "u": "livres au sommet"
+    },
+    {
+     "k": "graphe",
+     "t": "L'action en 1720, en livres",
+     "s": "tracé simplifié",
+     "p": [
+      128,
+      150,
+      190,
+      340,
+      550,
+      950,
+      1050,
+      900,
+      600,
+      190,
+      160,
+      124
+     ],
+     "a": "janvier",
+     "b": "124",
+     "q": 1
+    }
+   ],
+   "camera": [
+    {
+     "d": 7,
+     "v": [
+      -0.5,
+      51.4,
+      0.3,
+      26,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1721,
+   "tension": 0.35,
+   "chapitre": "Vrai ou faux ?",
+   "titre": "Ce qui est sûr",
+   "say": [
+    "On répète partout qu'il a perdu 20 000 livres. Ce chiffre n'est pas certain.",
+    "On lui prête aussi une phrase célèbre sur la folie des hommes. Rien ne prouve qu'il l'ait dite.",
+    "Ce que montrent les travaux d'un chercheur, c'est qu'il a reperdu tous ses premiers gains. Et bien plus."
+   ],
+   "at": [
+    0,
+    2
+   ],
+   "items": [
+    {
+     "k": "nombre",
+     "v": "20 000 ?",
+     "u": "livres : un chiffre discuté",
+     "c": "rouge",
+     "bas": 1,
+     "fin": 1
+    },
+    {
+     "k": "alerte",
+     "t": "Ses gains, et bien plus",
+     "c": "rouge"
+    }
+   ],
+   "holo": "pomme"
+  },
+  {
+   "type": "histoire",
+   "annee": 2026,
+   "tension": 0.6,
+   "chapitre": "Aujourd'hui",
+   "titre": "Le vrai piège",
+   "say": [
+    "Aujourd'hui, ce piège a un nom anglais : le {FOMO|fomo}. La peur de rater quelque chose.",
+    "Il ne vise pas les idiots. Il a eu Newton.",
+    "Avant d'acheter, pose-toi une seule question : est-ce que je comprends, ou est-ce que je suis les autres ?"
+   ],
+   "at": [
+    0,
+    2
+   ],
+   "items": [
+    {
+     "k": "definition",
+     "a": "Le FOMO",
+     "b": "la peur de rater ce que les autres gagnent",
+     "fin": 1
+    },
+    {
+     "k": "definition",
+     "a": "La question",
+     "b": "je comprends, ou je suis les autres ?"
+    }
+   ],
+   "camera": [
+    {
+     "d": 7,
+     "v": [
+      0,
+      28,
+      2.6,
+      8,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cloture",
+   "annee": 1792,
+   "tension": 0.5,
+   "chapitre": "À suivre",
+   "titre": "Tu aurais racheté ?",
+   "say": [
+    "Alors, toi, tu aurais tenu, ou tu aurais racheté ?",
+    "Prochain épisode : 24 hommes, un arbre, et la naissance de Wall Street."
+   ],
+   "at": [
+    1
+   ],
+   "items": [
+    {
+     "k": "suite",
+     "t": "Épisode 5",
+     "s": "L'arbre de Wall Street"
+    }
+   ],
+   "holo": "pomme"
+  }
+ ]
+}

@@ -1,0 +1,337 @@
+{
+ "id": "histoire-07-fonds-indiciel",
+ "titre": "L'idée la plus moquée de Wall Street",
+ "format": "histoire",
+ "serie": "L'histoire de la bourse",
+ "episode": 7,
+ "voix": "voix/conteur",
+ "musique": "mystere.mp3",
+ "debit": 1.12,
+ "legende": "1976. On se moque de son idée : tout acheter, sans choisir. Voilà ce qu'elle est devenue. Épisode 7.",
+ "hashtags": [
+  "bourse",
+  "histoire",
+  "investir",
+  "economie",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "Un fonds indiciel achète une petite part de toutes les entreprises d'un indice, au lieu d'essayer de choisir les gagnantes. Il baisse quand le marché baisse.",
+  "question": "Que fait un fonds indiciel ?",
+  "reponse": "Il suit un indice en achetant ses entreprises, sans chercher à deviner lesquelles vont gagner. Il ne protège pas des baisses."
+ },
+ "chiffres_reels": true,
+ "sources": [
+  "Vanguard, communiqué du 31/08/2026 — https://corporate.vanguard.com/content/corporatesite/us/en/corp/who-we-are/pressroom/press-release-50th-anniversary-vanguard-500-index-fund-083126.html",
+  "Morningstar — https://www.morningstar.com/funds/index-fund-turns-50-how-jack-bogle-changed-investing-forever",
+  "Jason Zweig — https://jasonzweig.com/?p=5486"
+ ],
+ "scenes": [
+  {
+   "type": "ouverture",
+   "annee": 1976,
+   "tension": 0.55,
+   "chapitre": "États-Unis",
+   "titre": "On a ri de lui",
+   "say": [
+    "En 1976, un homme propose l'idée la plus bête de Wall Street.",
+    "Tellement bête qu'on lui donne un surnom : la folie de Bogle."
+   ],
+   "at": [
+    1
+   ],
+   "items": [
+    {
+     "k": "alerte",
+     "t": "La folie de Bogle"
+    }
+   ],
+   "camera": [
+    {
+     "v": [
+      -60,
+      36,
+      1.8,
+      8,
+      0
+     ]
+    },
+    {
+     "r": 0.2,
+     "d": 5,
+     "v": [
+      -75.3,
+      40,
+      0.25,
+      26,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1976,
+   "tension": 0.45,
+   "chapitre": "L'idée",
+   "titre": "Ne pas choisir",
+   "say": [
+    "John Bogle regarde les professionnels qui choisissent les meilleures actions.",
+    "Et il pose une question gênante : et si on arrêtait de choisir ?",
+    "Son idée : acheter un petit morceau des 500 grandes entreprises d'un indice. Toutes. Sans deviner."
+   ],
+   "at": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "k": "alerte",
+     "t": "Et si on ne choisissait pas ?"
+    },
+    {
+     "k": "foule",
+     "n": 500,
+     "co": 34,
+     "t": "500 entreprises",
+     "s": "1 point = 1 entreprise"
+    }
+   ],
+   "camera": [
+    {
+     "d": 10,
+     "v": [
+      -75.5,
+      40.1,
+      0.3,
+      24,
+      -10
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1976,
+   "tension": 0.8,
+   "chapitre": "31 août 1976",
+   "titre": "Le flop",
+   "say": [
+    "Il espère réunir 150 millions de dollars.",
+    "Le jour du lancement, il en obtient 11.",
+    "Il n'a même pas assez pour acheter les 500 entreprises. Il commence avec 280."
+   ],
+   "at": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "k": "barres",
+     "t": "En millions de dollars",
+     "s": "à l'échelle",
+     "r": [
+      [
+       "espérés : 150",
+       1,
+       "cyan"
+      ],
+      [
+       "obtenus : 11,3",
+       0.0753,
+       "rouge"
+      ]
+     ]
+    },
+    {
+     "k": "nombre",
+     "v": "280 / 500",
+     "u": "entreprises achetées au départ"
+    }
+   ],
+   "camera": [
+    {
+     "d": 9,
+     "v": [
+      -74.6,
+      40.4,
+      0.2,
+      30,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1976,
+   "tension": 0.55,
+   "chapitre": "Le panier",
+   "titre": "Une part de tout",
+   "say": [
+    "Imagine un panier. Si une entreprise se casse la figure, il en reste 499.",
+    "Tu ne trouveras jamais le gros lot tout seul. Mais tu ne mises pas tout sur le mauvais cheval."
+   ],
+   "at": [
+    0
+   ],
+   "items": [
+    {
+     "k": "alerte",
+     "t": "Une part de chaque entreprise"
+    }
+   ],
+   "holo": "panier"
+  },
+  {
+   "type": "histoire",
+   "annee": 1985,
+   "tension": 0.5,
+   "chapitre": "La patience",
+   "titre": "Dix ans dans le désert",
+   "say": [
+    "Le succès n'arrive pas tout de suite.",
+    "En 1985, presque dix ans plus tard, tous les fonds de ce type réunis pèsent à peine 511 millions de dollars.",
+    "Bogle continue."
+   ],
+   "at": [
+    1
+   ],
+   "items": [
+    {
+     "k": "nombre",
+     "v": "511 millions",
+     "u": "de dollars en 1985"
+    }
+   ],
+   "camera": [
+    {
+     "d": 8,
+     "v": [
+      -90,
+      38,
+      1.2,
+      10,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 2026,
+   "tension": 0.85,
+   "chapitre": "50 ans plus tard",
+   "titre": "Plus personne ne rit",
+   "say": [
+    "Aujourd'hui, ce seul fonds pèse plus de 1 000 milliards de dollars.",
+    "Et l'idée est partout. Tu la connais peut-être sous un autre nom : l'{ETF|E T F} indiciel."
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "items": [
+    {
+     "k": "nombre",
+     "v": "1 000",
+     "u": "milliards de dollars, et plus",
+     "fin": 0
+    },
+    {
+     "k": "definition",
+     "a": "Fonds indiciel",
+     "b": "il achète tout l'indice, sans choisir"
+    }
+   ],
+   "camera": [
+    {
+     "d": 8,
+     "v": [
+      -30,
+      32,
+      2.6,
+      8,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 2026,
+   "tension": 0.4,
+   "chapitre": "Attention",
+   "titre": "Ce que ça ne fait pas",
+   "say": [
+    "Mais ce n'est pas magique. Si tout le marché tombe, ton panier tombe avec.",
+    "Et rien ne garantit que les 50 prochaines années ressembleront aux 50 dernières."
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "items": [
+    {
+     "k": "graphe",
+     "t": "Quand le marché baisse",
+     "s": "tracé inventé",
+     "p": [
+      80,
+      84,
+      82,
+      88,
+      90,
+      76,
+      60,
+      54,
+      50
+     ],
+     "a": "ton panier",
+     "b": "il baisse aussi",
+     "q": 0,
+     "fin": 0
+    },
+    {
+     "k": "alerte",
+     "t": "Le risque reste là",
+     "c": "rouge"
+    }
+   ],
+   "camera": [
+    {
+     "d": 7,
+     "v": [
+      5,
+      34,
+      2,
+      8,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cloture",
+   "annee": 2026,
+   "tension": 0.55,
+   "chapitre": "Fin de la saison",
+   "titre": "Et toi ?",
+   "say": [
+    "Alors, toi : tu choisis, ou tu achètes tout le panier ?",
+    "Dis-le en commentaire. Et abonne-toi, la suite arrive."
+   ],
+   "at": [
+    1
+   ],
+   "items": [
+    {
+     "k": "suite",
+     "t": "Saison 2",
+     "s": "La suite arrive"
+    }
+   ],
+   "holo": "panier"
+  }
+ ]
+}

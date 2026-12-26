@@ -1,0 +1,459 @@
+{
+ "id": "histoire-03-john-law",
+ "titre": "L'homme qui imprimait l'argent",
+ "format": "histoire",
+ "serie": "L'histoire de la bourse",
+ "episode": 3,
+ "voix": "voix/conteur",
+ "musique": "mystere.mp3",
+ "debit": 1.12,
+ "legende": "1719. À Paris, une action passe de 500 à 10 000 livres en un an. Puis la machine s'emballe. Épisode 3.",
+ "hashtags": [
+  "bourse",
+  "histoire",
+  "investir",
+  "economie",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "Imprimer plus d'argent ne crée pas plus de richesse : si les billets se multiplient sans rien derrière, ils perdent leur valeur.",
+  "question": "Pourquoi les actions de John Law se sont-elles effondrées ?",
+  "reponse": "Leur prix était soutenu par des billets imprimés en masse, pas par les bénéfices réels de la Compagnie. Quand les gens ont voulu de l'or, il n'y en avait pas assez."
+ },
+ "chiffres_reels": true,
+ "sources": [
+  "Mississippi History Now — https://mshistory.mdah.ms.gov/issue/john-law-and-the-mississippi-bubble-1718-1720",
+  "Winton, The Mississippi Bubble — https://www.winton.com/longer-view/the-mississippi-bubble",
+  "The Historic New Orleans Collection — https://hnoc.org/publishing/first-draft/the-rise-and-fall-of-john-law",
+  "F. Velde, Chicago Fed, 2003 — https://www.chicagofed.org/-/media/publications/working-papers/2003/wp2003-31-pdf.pdf"
+ ],
+ "scenes": [
+  {
+   "type": "ouverture",
+   "annee": 1719,
+   "tension": 0.6,
+   "chapitre": "Paris",
+   "titre": "De 500 à 10 000 en un an",
+   "say": [
+    "En 1719, à Paris, une action passe de 500 à 10 000 livres, en moins d'un an.",
+    "Derrière ce miracle, il y a un seul homme. Et une machine à imprimer l'argent."
+   ],
+   "at": [
+    0
+   ],
+   "items": [
+    {
+     "k": "lieu",
+     "n": 0
+    }
+   ],
+   "camera": [
+    {
+     "v": [
+      -8,
+      40,
+      1.5,
+      8,
+      0
+     ]
+    },
+    {
+     "r": 0.2,
+     "d": 5,
+     "v": [
+      2.3,
+      48.7,
+      0.15,
+      30,
+      8
+     ]
+    }
+   ],
+   "lieux": [
+    {
+     "v": [
+      2.35,
+      48.86
+     ],
+     "t": "Paris",
+     "s": "1719"
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1716,
+   "tension": 0.35,
+   "chapitre": "L'inconnu",
+   "titre": "John Law",
+   "say": [
+    "Il s'appelle John Law. Il est écossais, joueur, et très doué avec les chiffres.",
+    "La France, elle, est couverte de dettes après les guerres de Louis XIV.",
+    "Law propose une idée folle : remplacer l'or par du papier."
+   ],
+   "at": [
+    0,
+    2
+   ],
+   "items": [
+    {
+     "k": "lieu",
+     "n": 0
+    },
+    {
+     "k": "alerte",
+     "t": "Du papier à la place de l'or"
+    }
+   ],
+   "camera": [
+    {
+     "d": 9,
+     "v": [
+      -1.5,
+      52.3,
+      0.55,
+      16,
+      0
+     ]
+    }
+   ],
+   "lieux": [
+    {
+     "v": [
+      -3.19,
+      55.95
+     ],
+     "t": "Édimbourg",
+     "s": "il est né ici"
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1717,
+   "tension": 0.55,
+   "chapitre": "La promesse",
+   "titre": "Un trésor très loin",
+   "say": [
+    "Il crée une banque qui imprime des billets. Puis une compagnie, qui promet les richesses de la Louisiane.",
+    "De l'or, là-bas, il n'y en a presque pas. Mais à Paris, personne ne va vérifier."
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "items": [
+    {
+     "k": "lieu",
+     "n": 0
+    },
+    {
+     "k": "lieu",
+     "n": 1
+    }
+   ],
+   "camera": [
+    {
+     "d": 6,
+     "v": [
+      -45,
+      38,
+      2.4,
+      6,
+      0
+     ]
+    }
+   ],
+   "routes": [
+    {
+     "p": 0,
+     "r": 1,
+     "d": 6,
+     "pts": [
+      [
+       -1.2,
+       46.1
+      ],
+      [
+       -12,
+       43
+      ],
+      [
+       -30,
+       34
+      ],
+      [
+       -50,
+       27
+      ],
+      [
+       -68,
+       24
+      ],
+      [
+       -80,
+       24.5
+      ],
+      [
+       -88,
+       28
+      ],
+      [
+       -90,
+       29.6
+      ]
+     ]
+    }
+   ],
+   "lieux": [
+    {
+     "v": [
+      2.35,
+      48.86
+     ],
+     "t": "Paris"
+    },
+    {
+     "v": [
+      -90.07,
+      29.95
+     ],
+     "t": "Louisiane",
+     "s": "La Nouvelle-Orléans"
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1719,
+   "tension": 0.85,
+   "chapitre": "La folie",
+   "titre": "Rue Quincampoix",
+   "say": [
+    "Tout Paris veut des actions. La foule est si dense, rue Quincampoix, qu'on interdit les chevaux et les voitures.",
+    "Et pour que ça continue de monter, la banque imprime encore des billets.",
+    "Les billets font monter les actions. Les actions font imprimer des billets."
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "items": [
+    {
+     "k": "graphe",
+     "t": "Prix d'une action, en livres",
+     "s": "tracé simplifié",
+     "p": [
+      500,
+      520,
+      600,
+      900,
+      1500,
+      2600,
+      5000,
+      7800,
+      10000
+     ],
+     "a": "500",
+     "b": "10 000",
+     "q": 0,
+     "fin": 0,
+     "c": "or"
+    },
+    {
+     "k": "partage",
+     "a": "billets",
+     "b": "actions",
+     "sa": "↻",
+     "sb": "↻",
+     "t": "l'un fait monter l'autre",
+     "c": "or"
+    }
+   ],
+   "camera": [
+    {
+     "d": 10,
+     "v": [
+      2.36,
+      48.87,
+      0.1,
+      40,
+      -18
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1720,
+   "tension": 0.95,
+   "chapitre": "La panique",
+   "titre": "Rendez-nous l'or",
+   "say": [
+    "En janvier 1720, certains veulent échanger leur papier contre de l'or.",
+    "Sauf qu'il y a bien plus de papier que d'or.",
+    "La confiance casse. En décembre, l'action ne vaut plus que 1 000 livres."
+   ],
+   "at": [
+    0,
+    2
+   ],
+   "items": [
+    {
+     "k": "barres",
+     "t": "Dans les coffres",
+     "s": "image, pas à l'échelle",
+     "r": [
+      [
+       "papier",
+       1,
+       "rouge"
+      ],
+      [
+       "or",
+       0.18,
+       "or"
+      ]
+     ],
+     "fin": 1
+    },
+    {
+     "k": "graphe",
+     "t": "Prix d'une action, en livres",
+     "s": "tracé simplifié",
+     "p": [
+      10000,
+      9600,
+      9000,
+      8000,
+      6000,
+      4500,
+      3300,
+      2000,
+      1500,
+      1000
+     ],
+     "a": "10 000",
+     "b": "1 000",
+     "q": 2
+    }
+   ],
+   "camera": [
+    {
+     "d": 9,
+     "v": [
+      2.3,
+      48.85,
+      0.12,
+      36,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 1720,
+   "tension": 0.3,
+   "chapitre": "La fuite",
+   "titre": "La fin du magicien",
+   "say": [
+    "John Law s'enfuit de France, fin décembre 1720. Il meurt à Venise, neuf ans plus tard.",
+    "Et les Français, eux, se méfieront longtemps du papier."
+   ],
+   "at": [
+    0
+   ],
+   "items": [
+    {
+     "k": "lieu",
+     "n": 0
+    }
+   ],
+   "camera": [
+    {
+     "d": 7,
+     "v": [
+      8.5,
+      46.8,
+      0.4,
+      24,
+      10
+     ]
+    }
+   ],
+   "lieux": [
+    {
+     "v": [
+      12.33,
+      45.44
+     ],
+     "t": "Venise",
+     "s": "1729"
+    }
+   ]
+  },
+  {
+   "type": "histoire",
+   "annee": 2026,
+   "tension": 0.6,
+   "chapitre": "Aujourd'hui",
+   "titre": "Ce qu'il faut garder",
+   "say": [
+    "Imprimer des billets, ça ne crée pas de richesse. Ça change juste l'étiquette des prix.",
+    "Et quand un prix s'envole, demande-toi toujours ce qu'il y a derrière : des bénéfices, ou seulement une promesse ?"
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "items": [
+    {
+     "k": "definition",
+     "a": "La richesse",
+     "b": "ce qu'on produit, pas ce qu'on imprime",
+     "fin": 0
+    },
+    {
+     "k": "definition",
+     "a": "La question",
+     "b": "des bénéfices, ou une promesse ?"
+    }
+   ],
+   "camera": [
+    {
+     "d": 7,
+     "v": [
+      5,
+      30,
+      2.6,
+      8,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cloture",
+   "annee": 1720,
+   "tension": 0.5,
+   "chapitre": "À suivre",
+   "titre": "Tu lui aurais fait confiance ?",
+   "say": [
+    "Alors, toi, tu lui aurais fait confiance ?",
+    "Prochain épisode : le jour où Isaac Newton a perdu une fortune en bourse."
+   ],
+   "at": [
+    1
+   ],
+   "items": [
+    {
+     "k": "suite",
+     "t": "Épisode 4",
+     "s": "Newton perd une fortune"
+    }
+   ],
+   "holo": "billets"
+  }
+ ]
+}
