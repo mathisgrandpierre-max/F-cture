@@ -180,6 +180,13 @@ def melanger(d,gr,dst,P,S,fx,t,bilan):
 def pose2(y,s,t):
     i=max(0,int(t*HR));m=min(s.shape[1],y.shape[1]-i)
     if m>0:y[:,i:i+m]+=s[:,:m]
+def presser(V,k):
+    """accélère la voix de k (1.1 = 10 %) sans changer sa hauteur, et recale tous les temps"""
+    import subprocess
+    P,S,fx,t,bilan=V;q=lambda v:[q(x) for x in v] if isinstance(v,list) else round(v/k,3) if isinstance(v,(int,float)) else v
+    P=[(a/k,np.frombuffer(subprocess.run(["ffmpeg","-v","error","-f","f32le","-ar",str(SR),"-ac","1","-i","-","-af","atempo=%.3f"%k,"-f","f32le","-"],input=y.astype(np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32).astype(np.float64)) for a,y in P]
+    S=[{**s,"t":s["t"]/k,"items":q(s["items"]),"phrases":[{"t":p["t"]/k,"d":p["d"]/k,"mots":[[m,q(a),q(b)] for m,a,b in p["mots"]]} for p in s["phrases"]]} for s in S]
+    return P,S,[(a/k,b) for a,b in fx],t/k,bilan
 def main(src,dst):
     d=json.load(open(src,encoding="utf8"));os.makedirs(dst,exist_ok=True);gr=int(hashlib.sha256(d["id"].encode()).hexdigest()[:6],16);nomv=d.get("voix") or os.environ.get("VOIX") or "estelle"
     # la voix, longue à faire, est gardée tant que le texte dit ne change pas
@@ -187,5 +194,6 @@ def main(src,dst):
     try:c,V=pickle.load(open(F,"rb"))
     except Exception:c=V=None
     if c!=cle:V=parler(d,gr,nomv);pickle.dump((cle,V),open(F,"wb"))
+    if d.get("debit"):V=presser(V,d["debit"])
     melanger(d,gr,dst,*V)
 main(*sys.argv[1:3])
