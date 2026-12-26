@@ -16,7 +16,7 @@ function lignes(t,z,p,w){F(z,p);const R=[];let l='';for(const m of nb(t).split('
 const ombre=(b=26,a=.75)=>{c.shadowColor=`rgba(3,6,9,${a})`;c.shadowBlur=b};
 const lueur=(f,b=22)=>{c.shadowColor=f;c.shadowBlur=b};
 // texte qui se décode : les lettres défilent puis se fixent de gauche à droite
-const SG='ABCDEFGHKLMNPRSTUVXZ0123456789<>/+';
+const SG='0<7/3+9>1458<2/6+3>7/0<9+1>';
 const decode=(t,k,g)=>{const n=[...t],v=k*(n.length+5);return n.map((x,i)=>x===' '||x==='\u00a0'||i<v-5?x:i<v?SG[(i*31+g*17)%SG.length]:'').join('')};
 const coins=(x,y,w,h,f=EM,l=34,e=5)=>{c.strokeStyle=f;c.lineWidth=e;c.lineCap='butt';c.lineJoin='miter';for(const[a,b,p,q]of[[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){c.beginPath();c.moveTo(a+p*l,b);c.lineTo(a,b);c.lineTo(a,b+q*l);c.stroke()}};
 // cadre qui s'ouvre depuis le centre
