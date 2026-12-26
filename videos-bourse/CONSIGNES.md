@@ -51,3 +51,11 @@ Mesures disponibles par vidéo : vues, personnes touchées, durée moyenne regar
 - Les exemples chiffrés sont inventés et présentés ainsi. Tout fait réel (fiscalité, histoire, entreprise, statistique) est vérifié la nuit même sur une source fiable (AMF, service-public.gouv.fr, INSEE, Banque de France, rapport officiel), sinon retiré.
 - Pas de logo de marque, pas de photo trouvée sur internet, pas de personne réelle imitée, pas de musique du commerce (la musique est fabriquée par `son.py`).
 - Ne mets aucune information personnelle dans les scripts : ce dépôt est public.
+
+## Format « histoire » (mini-documentaire, 90 à 120 secondes)
+Essai lancé le 26/12 après les premières vidéos à 0 vue. Modèle : `histoires/01-premiere-action.json`. Une histoire vraie, un personnage, une seule notion à retenir, un épisode d'une série.
+- Fabriquer : `bash installer.sh`, puis `bash fabriquer-histoire.sh histoires/NN-nom.json <dossier> [ouest est sud nord ...]` (rectangles de carte à montrer de très près ; `PLANCHES=1` pour s'arrêter à l'image de contrôle). Compte environ 10 minutes, en arrière-plan.
+- Une scène : `chapitre`, `titre`, `or` (2e ligne colorée), `say`, `at`, `items`, et soit `camera` (survol 3D : `p` phrase de départ, `d` durée, `v` = [longitude, latitude, distance, inclinaison, cap] ; distance 2,5 = globe, 0,08 = ville), soit `objet` (film 3D). `lieux` et `routes` se posent sur la carte.
+- `items` (`k`) : `lieu`, `nombre`, `note` (écriture à la main), `jours` et `foule` (1 carré ou 1 point = 1 unité), `definition`, `frise`, `registre`, `tampon`, `graphe`, `suite`. `fin` = numéro de la dernière phrase où l'élément reste affiché. Deux éléments au même endroit ne doivent jamais se suivre sans `fin`.
+- Chaque date, nom et chiffre est confirmé par deux sources sérieuses. Ce qui est contesté est retiré ou présenté comme tel. Un tracé inventé est signalé à l'image. Les faits sombres ne sont pas effacés.
+- Légende : ajouter « Relief : Terrain Tiles (Mapzen), Natural Earth ».

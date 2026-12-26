@@ -21,14 +21,14 @@
  ],
  "scenes": [
   {
-   "type": "ouverture", "chapitre": "Amsterdam, 1602", "titre": "La servante", "or": "et la bourse",
+   "type": "ouverture", "chapitre": "Amsterdam, 1602", "titre": "200 jours de salaire", "or": "sur des bateaux",
    "say": ["En 1602, une servante d'Amsterdam signe pour 100 florins.", "Elle ne le sait pas, mais elle participe à la naissance de la bourse."],
    "camera": [{"v": [-4, 40, 1.15, 10, 0]}, {"p": 0, "r": 0.1, "d": 4.6, "v": [4.9, 52.36, 0.085, 36, -8]}],
    "lieux": [{"v": [4.9, 52.37], "t": "AMSTERDAM", "s": "août 1602"}],
    "at": [0], "items": [{"k": "lieu", "n": 0}]
   },
   {
-   "type": "histoire", "chapitre": "La servante", "titre": "200 jours", "or": "de salaire",
+   "type": "histoire", "chapitre": "La servante", "titre": "Neeltgen,", "or": "la servante",
    "say": ["Elle s'appelle {Neeltgen|Nèltguène} Cornelis.", "Elle gagne moins d'un demi-florin par jour.", "100 florins, c'est donc plus de 200 jours de salaire.", "Pourquoi prendre un risque pareil ?"],
    "camera": [{"d": 11, "v": [5.2, 52.5, 0.075, 40, 14]}],
    "at": [1, 2, 3], "items": [{"k": "nombre", "v": "< 0,50", "u": "florin par jour", "fin": 1}, {"k": "jours", "n": 200, "t": "1 carré = 1 jour de travail"}, {"k": "note", "t": "pourquoi un tel risque ?"}]
@@ -50,13 +50,13 @@
    "type": "histoire", "chapitre": "Les associés", "titre": "1 143 personnes", "or": "à Amsterdam",
    "say": ["À Amsterdam, 1143 personnes s'inscrivent.", "Ensemble, elles promettent environ 3,7 millions de florins.", "Chacune possède un petit morceau de l'entreprise.", "Si les bateaux reviennent, on partage les gains. S'ils coulent, on partage la perte.", "Voilà ce qu'est une action."],
    "camera": [{"d": 6, "v": [4.6, 52.3, 0.2, 20, 0]}],
-   "at": [0, 1, 4], "items": [{"k": "foule", "n": 1143, "t": "1 point = 1 personne"}, {"k": "nombre", "v": "3,7 millions", "u": "de florins promis", "bas": 1, "fin": 2}, {"k": "definition", "a": "Une action", "b": "un morceau d'entreprise : ses gains et ses risques"}]
+   "at": [0, 1, 3], "items": [{"k": "foule", "n": 1143, "t": "1 point = 1 personne"}, {"k": "nombre", "v": "3,7 millions", "u": "de florins promis", "bas": 1, "fin": 2}, {"k": "definition", "a": "Une action", "b": "un morceau d'entreprise : ses gains et ses risques"}]
   },
   {
    "type": "histoire", "chapitre": "La phrase qui change tout", "titre": "Bloqué", "or": "pendant 10 ans ?",
    "say": ["Mais il y a un problème : l'argent est engagé pour dix ans.", "Alors, sur la première page du registre, on ajoute une règle.", "Tu peux vendre ta part à quelqu'un d'autre.", "Le 3 mars 1603, un premier associé le fait.", "Dès qu'on peut revendre, il y a un marché. Et donc un prix."],
    "camera": [{"d": 9, "v": [4.95, 52.38, 0.07, 42, -20]}],
-   "at": [0, 1, 2, 3], "items": [{"k": "frise", "de": "1602", "a": "1612", "t": "10 ans", "fin": 1}, {"k": "registre", "t": "Registre d'Amsterdam", "s": "résumé de la règle", "l": "On peut vendre sa part à quelqu'un d'autre.", "fin": 3}, {"k": "tampon"}, {"k": "nombre", "v": "3 mars 1603", "u": "la première revente"}]
+   "at": [0, 1, 2, 3], "items": [{"k": "frise", "de": "1602", "a": "1612", "t": "10 ans", "fin": 1}, {"k": "registre", "t": "Registre d'Amsterdam", "s": "résumé de la règle", "l": "On peut vendre sa part à quelqu'un d'autre.", "fin": 2}, {"k": "tampon"}, {"k": "nombre", "v": "3 mars 1603", "u": "la première revente"}]
   },
   {
    "type": "histoire", "chapitre": "Le premier pari", "titre": "Vendre", "or": "ce qu'on n'a pas",
