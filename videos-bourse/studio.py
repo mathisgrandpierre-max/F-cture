@@ -163,10 +163,41 @@ def engrenages():
         L=[cyl(0,0,0,r,.42,m,.03)]
         for k in range(n):a=2*pi*k/n+p;o=cube(math.cos(a)*(r+.06),math.sin(a)*(r+.06),0,.24,.2,.42,m,.03,rz=a);L.append(o)
         L.append(cyl(0,0,.05,r*.42,.42,EN,.03));groupe(L,(x,0,z),(pi/2,0,0))
-OBJ={k:v for k,v in dict(pieces=pieces,part=part,panier=panier,sablier=sablier,courbe=courbe,barres=barres,balance=balance,dominos=dominos,cadenas=cadenas,ville=ville,oeufs=oeufs,bulle=bulle,glace=glace,loupe=loupe,echecs=echecs,documents=documents,etiquette=etiquette,cible=cible_,escalier=escalier,anneaux=anneaux,coffre=coffre,engrenages=engrenages).items()}
+def navire():
+    """voilier marchand du XVIIe siècle, sur une mer sombre"""
+    n=22;m=9;V=[];Fa=[]
+    for i in range(n+1):
+        u=i/n;x=-2.0+4.0*u;l=.62*(1-abs(2*u-1.0)**3.2)**.6+.02+(.16 if u<.12 else 0);h=.62+.62*(1-u)**3+.34*u**4
+        for j in range(m+1):
+            a=pi*j/m;V.append((x+(.25*u**6)*abs(math.cos(a)),-l*math.cos(a)*(1-.12*(1-math.sin(a))),.25+h*abs(math.cos(a))**1.5-.35*math.sin(a)))
+    for i in range(n):
+        for j in range(m):k=i*(m+1)+j;Fa.append((k,k+1,k+m+2,k+m+1))
+    d=bpy.data.meshes.new("coque");d.from_pydata(V,[],Fa);o=bpy.data.objects.new("coque",d);S.collection.objects.link(o);BO=mat("bois","#5B3A22",0,.45,coat=.3);bpy.context.view_layer.objects.active=o;pose(o,BO);q=o.modifiers.new("e","SOLIDIFY");q.thickness=.05
+    cube(-.1,0,.55,3.3,.95,.05,BO,.01);cube(-1.62,0,1.12,.62,.8,.42,BO,.04);cube(-1.95,0,1.2,.05,.62,.3,OR,.02)
+    for s in(-1,1):
+        for x in(-.95,-.45,.05,.55,1.05):cyl(x,s*.6,.52,.045,.16,OR,.01,24,rot=(pi/2,0,0))
+    def voile(x,z,l,h,g):
+        P=[];Q=[];a=14
+        for i in range(a+1):
+            for j in range(a+1):
+                y=i/a*2-1;w=j/a;P.append((x+.08+g*(1-y*y)*math.sin(pi*min(1,w*.9+.1)),y*l*(1-.14*w)/2,z+w*h-.05*(1-y*y)*(1-w)*-1))
+        for i in range(a):
+            for j in range(a):k=i*(a+1)+j;Q.append((k,k+1,k+a+2,k+a+1))
+        d=bpy.data.meshes.new("v");d.from_pydata(P,[],Q);o=bpy.data.objects.new("v",d);S.collection.objects.link(o);bpy.context.view_layer.objects.active=o;pose(o,IV);o.modifiers.new("e","SOLIDIFY").thickness=.015;cyl(x+.05,0,z+h,.028,l*.95,BO,0,24,rot=(pi/2,0,0))
+    for x,H,L in((-1.15,2.5,1.25),(0,3.25,1.75),(1.15,2.7,1.45)):
+        cyl(x,0,.5+H/2,.045,H,BO,0,32);voile(x,1.05 if x else 1.0,L,H*.36,.3);voile(x,1.12+H*.38,L*.74,H*.27,.22)
+        fl=cube(x-.2,0,.56+H,.4,.015,.13,EM if x==0 else IV,.004)
+        for s in(-1,1):tube([(x,0,.4+H*.95),(x-.12,s*.52,.75)],.008,EN,bez=False)
+    b=cyl(2.25,0,1.15,.035,1.1,BO,0,32,rot=(0,1.12,0))
+    # la mer
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=420,y_subdivisions=420,size=46,location=(0,8,0));me=bpy.context.object;w=[(R.uniform(1.6,7.5),R.uniform(0,6.28),R.uniform(0,6.28)) for _ in range(26)]
+    for v in me.data.vertices:v.co.z=.36+sum(.05/f*math.sin(f*(v.co.x*math.cos(a)+v.co.y*math.sin(a))*1.6+p) for f,a,p in w)
+    for p in me.data.polygons:p.use_smooth=True
+    me.data.materials.append(mat("mer","#06141A",0,.3))
+OBJ={k:v for k,v in dict(navire=navire,pieces=pieces,part=part,panier=panier,sablier=sablier,courbe=courbe,barres=barres,balance=balance,dominos=dominos,cadenas=cadenas,ville=ville,oeufs=oeufs,bulle=bulle,glace=glace,loupe=loupe,echecs=echecs,documents=documents,etiquette=etiquette,cible=cible_,escalier=escalier,anneaux=anneaux,coffre=coffre,engrenages=engrenages).items()}
 if NOM=="liste":print(*OBJ);sys.exit()
 OBJ[NOM]()
-cam_d=dict(courbe=16.6,escalier=15.8,balance=16,dominos=19.5,sablier=16.4,etiquette=17,coffre=16.2,bulle=15.8,documents=15,loupe=14.6,ville=15.5,part=14.6,echecs=14.2,panier=14.2,barres=15).get(NOM,cam_d)
+cam_d=dict(navire=17.5,courbe=16.6,escalier=15.8,balance=16,dominos=19.5,sablier=16.4,etiquette=17,coffre=16.2,bulle=15.8,documents=15,loupe=14.6,ville=15.5,part=14.6,echecs=14.2,panier=14.2,barres=15).get(NOM,cam_d)
 # sol, fond, lumières
 bpy.ops.mesh.primitive_plane_add(size=80);sol=mat("sol","#0B1017",0,.36);b=sol.node_tree.nodes["Principled BSDF"].inputs;b["Specular IOR Level"].default_value=.2;pose(bpy.context.object,sol,False)
 W=bpy.data.worlds.new("w");S.world=W;W.use_nodes=True;W.node_tree.nodes["Background"].inputs[0].default_value=hexa("#0A0F16");W.node_tree.nodes["Background"].inputs[1].default_value=.55
@@ -179,4 +210,7 @@ def camera(u):
 S.render.engine="CYCLES";S.cycles.device="CPU";S.cycles.samples=SPP;S.cycles.use_denoising=True;S.cycles.denoiser="OPENIMAGEDENOISE";S.cycles.max_bounces=10;S.cycles.transmission_bounces=8;S.cycles.caustics_reflective=False;S.cycles.caustics_refractive=NOM in("sablier","glace","bulle","panier","barres");S.cycles.sample_clamp_indirect=4;S.render.use_persistent_data=True
 S.render.resolution_x=LW;S.render.resolution_y=LW*16//9;S.view_settings.view_transform="AgX";S.view_settings.look="AgX - Medium High Contrast";S.view_settings.exposure=.35;S.render.image_settings.file_format="JPEG";S.render.image_settings.quality=94
 for i in range(F0,F1):
-    camera(i/(NF-1) if NF>1 else .5);S.render.filepath=OUT+("%03d.jpg"%i if NF>1 else ".jpg");bpy.ops.render.render(write_still=True)
+    camera(i/(NF-1) if NF>1 else .5)
+    if NOM=="navire":  # léger roulis : c'est la caméra qui bouge
+        z=i/30;cam.rotation_euler.y+=.022*math.sin(z*1.5);cam.location.z+=.10*math.sin(z*1.15)
+    S.render.filepath=OUT+("%03d.jpg"%i if NF>1 else ".jpg");bpy.ops.render.render(write_still=True)

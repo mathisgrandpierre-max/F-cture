@@ -99,9 +99,15 @@ def bruit(nom):
     if nom=="pop":n=int(.12*HR);x=np.arange(n)/HR;return np.array([np.sin(2*np.pi*(190*x+3*(1-np.exp(-x/.01))))*env(n,.001,.022)*.13+filtre(np.random.default_rng(2).standard_normal(n)*env(n,.0005,.004),2500,9000)*.10]*2)
     if nom=="ding":
         n=int(1.6*HR);x=np.arange(n)/HR;y=sum(np.pad(sum(a*np.sin(2*np.pi*f*h*x)*np.exp(-x/(.42/h)) for h,a in((1,1),(2.01,.3),(3.98,.12)))*np.minimum(1,x/.003),(int(z*HR),0))[:n] for f,z in((659.3,0),(987.8,.09)))*.06;return np.array([y,y])+salle(np.array([y,y]),1.4)*.5
+    if nom=="grave":n=int(2.6*HR);x=np.arange(n)/HR;y=np.sin(2*np.pi*(41*x+5*(1-np.exp(-x/.07))))*env(n,.004,.62)*.34;return np.array([y,y])+salle(np.array([y,y])*.6+filtre(np.random.default_rng(5).standard_normal(n)*env(n,.002,.05),120,900)*.16,2.2)*.8
     if nom=="tic":n=int(.06*HR);x=np.arange(n)/HR;return np.array([(np.sin(2*np.pi*820*x)+.4*np.sin(2*np.pi*2150*x))*env(n,.0008,.009)*.12]*2)
     # souffle de transition : bruit filtré qui traverse de gauche à droite
     n=int(.62*HR);x=np.linspace(0,1,n);z=np.random.default_rng(1).standard_normal(n);y=(filtre(z,180,700)*(1-x)*2.2+filtre(z,900,3800)*x)*np.where(x<.62,(x/.62)**2.4,((1-x)/.38)**1.6)*.12;return np.array([y*np.sqrt(1-x*.8),y*np.sqrt(.2+x*.8)])
+def pulsation(D):
+    n=int(D*HR);y=np.zeros((2,n));m=int(.5*HR);x=np.arange(m)/HR;c=np.sin(2*np.pi*(46*x+2.2*(1-np.exp(-x/.03))))*env(m,.004,.11)
+    t=1.2
+    while t<D-2:pose(y,c*.15,t);pose(y,c*.09,t+.34);t+=2.5
+    return y
 def monter(y):
     """voix 24 kHz -> 48 kHz, nettoyée et tenue comme en studio"""
     n=len(y);Y=np.fft.rfft(y);z=np.fft.irfft(np.concatenate([Y,np.zeros(n+1-len(Y))]),2*n)*2;z=filtre(z,75);z=z+filtre(z,2600,7500,1)*.28
@@ -138,7 +144,10 @@ def parler(d,gr,nomv):
 def melanger(d,gr,dst,P,S,fx,t,bilan):
     fin=t+1.1;N=int(fin*HR);v=np.zeros(N)
     for a,y in P:y=monter(y*(.10/max(.01,np.sqrt(np.mean(y[np.abs(y)>.02]**2)))));i=int(a*HR);v[i:i+len(y)]+=y[:N-i]
-    nf=int(fin*FPS);e=np.sqrt(np.maximum(0,filtre(v*v,0,12,1)));m=.42*musique(fin,gr,S[1]["t"]+.12,S[-1]["t"]+.12)
+    nf=int(fin*FPS);e=np.sqrt(np.maximum(0,filtre(v*v,0,12,1)));his=d.get("format")=="histoire";m=(.62*musique(fin,gr,fin+9,fin) if his else .42*musique(fin,gr,S[1]["t"]+.12,S[-1]["t"]+.12))
+    if his:
+        # ton documentaire : pas de batterie, un coup grave à chaque chapitre et une pulsation lointaine
+        m+=pulsation(fin);[pose2(m,bruit("grave"),s["t"]) for s in S]
     # la musique s'efface sous la voix, la voix garde sa place au centre
     duck=1-.64*np.clip(filtre(np.minimum(1,e*14),0,3,1),0,1);z=np.linspace(0,1,HR);m[:,:HR//2]*=z[::2];m[:,-HR:]*=z[::-1]
     mix=np.array([v,v])+m*duck+salle(np.array([v,v]),.5)*.035
