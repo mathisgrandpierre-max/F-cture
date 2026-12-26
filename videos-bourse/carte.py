@@ -23,6 +23,11 @@ def texture(z,x0,x1,y0,y1,terre):
     for x in range(x0,x1+1):
         for y in range(y0,y1+1):
             i=cv2.imread(f"{OUT}/tuiles/{z}_{x}_{y}.png")
+            if i is None and z==8:  # tuile précise absente : on agrandit le relief général, sinon un bloc plus clair apparaît
+                g=cv2.imread(f"{OUT}/tuiles/5_{x//8}_{y//8}.png")
+                if g is not None:
+                    g=g.astype(np.float32);g=g[:,:,2]*256+g[:,:,1]+g[:,:,0]/256-32768;u,v=x%8*32,y%8*32
+                    E[(y-y0)*n:(y-y0+1)*n,(x-x0)*n:(x-x0+1)*n]=cv2.resize(cv2.copyMakeBorder(g,2,2,2,2,cv2.BORDER_REPLICATE)[v:v+36,u:u+36],(288,288),interpolation=cv2.INTER_CUBIC)[16:272,16:272];continue
             if i is not None:i=i.astype(np.float32);E[(y-y0)*n:(y-y0+1)*n,(x-x0)*n:(x-x0+1)*n]=i[:,:,2]*256+i[:,:,1]+i[:,:,0]/256-32768
     N=2**z*n;M=np.zeros(E.shape,np.uint8)
     for poly in terre:
