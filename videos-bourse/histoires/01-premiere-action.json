@@ -4,8 +4,9 @@
  "format": "histoire",
  "serie": "L'histoire de la bourse",
  "episode": 1,
- "objet": "navire",
- "legende": "En 1602, une servante d'Amsterdam signe pour 100 florins… et participe à la naissance de la bourse. Épisode 1 de l'histoire de la bourse.",
+ "voix": "voix/conteur",
+ "musique": "enquete.mp3",
+ "legende": "1602. Une servante parie 200 jours de salaire sur des bateaux… et participe à la naissance de la bourse. Épisode 1.",
  "hashtags": ["bourse", "histoire", "investir", "apprendresurtiktok", "economie"],
  "fiche": {
   "retenir": "Une action est une part d'entreprise : on partage les gains et les risques, et on peut revendre sa part.",
@@ -20,67 +21,46 @@
   "Euronews, 13/04/2025 — https://www.euronews.com/2025/04/13/how-a-dutch-trading-company-started-the-worlds-first-stock-exchange"
  ],
  "scenes": [
-  {
-   "type": "ouverture", "chapitre": "Amsterdam, 1602", "titre": "200 jours de salaire", "or": "sur des bateaux",
-   "say": ["En 1602, une servante d'Amsterdam signe pour 100 florins.", "Elle ne le sait pas, mais elle participe à la naissance de la bourse."],
-   "camera": [{"v": [-4, 40, 1.15, 10, 0]}, {"p": 0, "r": 0.1, "d": 4.6, "v": [4.9, 52.36, 0.085, 36, -8]}],
-   "lieux": [{"v": [4.9, 52.37], "t": "AMSTERDAM", "s": "août 1602"}],
-   "at": [0], "items": [{"k": "lieu", "n": 0}]
-  },
-  {
-   "type": "histoire", "chapitre": "La servante", "titre": "Neeltgen,", "or": "la servante",
-   "say": ["Elle s'appelle {Neeltgen|Nèltguène} Cornelis.", "Elle gagne moins d'un demi-florin par jour.", "100 florins, c'est donc plus de 200 jours de salaire.", "Pourquoi prendre un risque pareil ?"],
-   "camera": [{"d": 11, "v": [5.2, 52.5, 0.075, 40, 14]}],
-   "at": [1, 2, 3], "items": [{"k": "nombre", "v": "< 0,50", "u": "florin par jour", "fin": 1}, {"k": "jours", "n": 200, "t": "1 carré = 1 jour de travail"}, {"k": "note", "t": "pourquoi un tel risque ?"}]
-  },
-  {
-   "type": "histoire", "chapitre": "La route des épices", "titre": "Des bateaux", "or": "vers l'autre bout du monde",
-   "say": ["Son argent doit servir à envoyer des bateaux en Asie, pour rapporter des épices.", "Il faut contourner toute l'Afrique.", "Le voyage est long, il coûte cher, et certains bateaux ne reviennent jamais."],
-   "camera": [{"d": 5.5, "v": [48, 6, 2.5, 6, 0]}, {"p": 2, "d": 6, "v": [100, -3, 1.0, 26, 6]}],
-   "routes": [{"p": 0, "r": 1.6, "d": 7.5, "pts": [[4.9, 52.4], [-5, 48.5], [-16, 34], [-24, 12], [-22, -10], [-8, -30], [18, -36.5], [40, -36], [68, -30], [92, -18], [104, -7.5], [106.8, -6]]}],
-   "lieux": [{"v": [4.9, 52.4], "t": "AMSTERDAM"}, {"v": [18.4, -34.4], "t": "CAP", "s": "de Bonne-Espérance"}, {"v": [106.8, -6.1], "t": "JAVA", "s": "poivre"}],
-   "at": [0, 1, 2], "items": [{"k": "lieu", "n": 0}, {"k": "lieu", "n": 1}, {"k": "lieu", "n": 2}]
-  },
-  {
-   "type": "histoire", "chapitre": "L'idée", "titre": "Partager", "or": "le risque", "objet": "navire",
-   "say": ["Un seul marchand ne peut pas tout payer. S'il perd un bateau, il peut être ruiné.", "Alors la Compagnie des Indes orientales a une idée : laisser tout le monde participer."],
-   "at": [1], "items": [{"k": "note", "t": "tout le monde peut participer"}]
-  },
-  {
-   "type": "histoire", "chapitre": "Les associés", "titre": "1 143 personnes", "or": "à Amsterdam",
-   "say": ["À Amsterdam, 1143 personnes s'inscrivent.", "Ensemble, elles promettent environ 3,7 millions de florins.", "Chacune possède un petit morceau de l'entreprise.", "Si les bateaux reviennent, on partage les gains. S'ils coulent, on partage la perte.", "Voilà ce qu'est une action."],
-   "camera": [{"d": 6, "v": [4.6, 52.3, 0.2, 20, 0]}],
-   "at": [0, 1, 3], "items": [{"k": "foule", "n": 1143, "t": "1 point = 1 personne"}, {"k": "nombre", "v": "3,7 millions", "u": "de florins promis", "bas": 1, "fin": 2}, {"k": "definition", "a": "Une action", "b": "un morceau d'entreprise : ses gains et ses risques"}]
-  },
-  {
-   "type": "histoire", "chapitre": "La phrase qui change tout", "titre": "Bloqué", "or": "pendant 10 ans ?",
-   "say": ["Mais il y a un problème : l'argent est engagé pour dix ans.", "Alors, sur la première page du registre, on ajoute une règle.", "Tu peux vendre ta part à quelqu'un d'autre.", "Le 3 mars 1603, un premier associé le fait.", "Dès qu'on peut revendre, il y a un marché. Et donc un prix."],
-   "camera": [{"d": 9, "v": [4.95, 52.38, 0.07, 42, -20]}],
-   "at": [0, 1, 2, 3], "items": [{"k": "frise", "de": "1602", "a": "1612", "t": "10 ans", "fin": 1}, {"k": "registre", "t": "Registre d'Amsterdam", "s": "résumé de la règle", "l": "On peut vendre sa part à quelqu'un d'autre.", "fin": 2}, {"k": "tampon"}, {"k": "nombre", "v": "3 mars 1603", "u": "la première revente"}]
-  },
-  {
-   "type": "histoire", "chapitre": "Le premier pari", "titre": "Vendre", "or": "ce qu'on n'a pas",
-   "say": ["Et quand il y a un prix, certains parient dessus.", "En 1609, Isaac Le Maire et ses associés vendent des actions qu'ils ne possèdent pas.", "Ils espèrent les racheter moins cher plus tard.", "En 1610, les autorités l'interdisent. C'est l'une des premières lois sur la bourse."],
-   "camera": [{"d": 8, "v": [6.5, 51.6, 0.42, 30, 10]}],
-   "at": [1, 2, 3], "items": [{"k": "graphe", "t": "Parier sur la baisse", "s": "tracé inventé", "p": [66, 62, 64, 59, 61, 52, 55, 46, 41, 44, 35, 30], "a": "je vends", "b": "je rachète", "fin": 2}, {"k": "rien"}, {"k": "nombre", "v": "1610", "u": "vente à découvert interdite", "c": "rouge"}]
-  },
-  {
-   "type": "histoire", "chapitre": "La face sombre", "titre": "Le prix", "or": "des épices", "c": "rouge",
-   "say": ["Mais cette histoire a une face sombre.", "En 1621, la Compagnie s'empare des îles Banda pour contrôler la muscade.", "La population est presque anéantie.", "Un bénéfice ne dit jamais, à lui seul, comment il a été gagné."],
-   "camera": [{"d": 5.5, "v": [129.9, -4.45, 0.2, 30, 0]}],
-   "lieux": [{"v": [129.9, -4.53], "t": "ÎLES BANDA", "s": "1621"}],
-   "at": [1, 3], "items": [{"k": "lieu", "n": 0}, {"k": "note", "t": "un chiffre ne dit pas tout"}]
-  },
-  {
-   "type": "histoire", "chapitre": "Aujourd'hui", "titre": "La même idée", "or": "400 ans plus tard",
-   "say": ["La Compagnie disparaît en 1799. Mais son idée est restée.", "Quand tu achètes une action aujourd'hui, tu fais comme {Neeltgen|Nèltguène}.", "Tu achètes un morceau d'entreprise, avec ses gains et ses risques."],
-   "camera": [{"d": 8, "v": [10, 30, 2.7, 8, 0]}],
-   "at": [1, 2], "items": [{"k": "rien"}, {"k": "definition", "a": "Une action", "b": "un morceau d'entreprise : ses gains et ses risques"}]
-  },
-  {
-   "type": "cloture", "chapitre": "À suivre", "titre": "Tu aurais signé ?", "or": "", "objet": "navire",
-   "say": ["Et toi, tu aurais mis 200 jours de salaire sur ces bateaux ?", "Prochain épisode : la folie des tulipes."],
-   "at": [1], "items": [{"k": "suite", "t": "Épisode 2", "s": "La folie des tulipes"}]
-  }
+  {"type": "ouverture", "annee": 1602, "tension": 0.55, "chapitre": "Amsterdam", "titre": "200 jours de salaire sur des bateaux",
+   "say": ["En 1602, une servante parie 200 jours de salaire sur des bateaux.", "Sans le savoir, elle participe à la naissance de la bourse."],
+   "camera": [{"v": [-4, 38, 1.7, 8, 0]}, {"r": 0.2, "d": 5, "v": [4.9, 52.3, 0.13, 30, -8]}],
+   "lieux": [{"v": [4.9, 52.37], "t": "Amsterdam", "s": "août 1602"}], "at": [0], "items": [{"k": "lieu", "n": 0}]},
+  {"type": "histoire", "annee": 1602, "tension": 0.35, "chapitre": "La servante", "titre": "Neeltgen Cornelis",
+   "say": ["Elle s'appelle {Neeltgen|Nèltguène} Cornelis. Elle gagne moins d'un demi-florin par jour.", "Ce jour-là, elle s'engage pour 100 florins.", "Alors, pourquoi prendre un risque pareil ?"],
+   "camera": [{"d": 11, "v": [5.2, 52.5, 0.1, 38, 14]}],
+   "at": [0, 1, 2], "items": [{"k": "nombre", "v": "< 0,50", "u": "florin par jour"}, {"k": "jours", "n": 200, "t": "100 florins = plus de 200 jours", "s": "1 case = 1 jour"}, {"k": "alerte", "t": "Pourquoi un tel risque ?"}]},
+  {"type": "histoire", "annee": 1602, "tension": 0.6, "chapitre": "La route des épices", "titre": "Au bout du monde",
+   "say": ["Pour comprendre, il faut suivre les bateaux.", "Ils quittent Amsterdam, contournent toute l'Afrique, et filent vers l'Asie, là où poussent les épices.", "S'ils reviennent, c'est la fortune. Mais certains ne reviennent jamais."],
+   "camera": [{"d": 5, "v": [48, 4, 2.6, 6, 0]}, {"p": 2, "d": 6, "v": [98, -4, 1.1, 24, 6]}],
+   "routes": [{"p": 1, "r": 0, "d": 6.5, "pts": [[4.9, 52.4], [-5, 48.5], [-16, 34], [-24, 12], [-22, -10], [-8, -30], [18, -36.5], [40, -36], [68, -30], [92, -18], [104, -7.5], [106.8, -6]]}],
+   "lieux": [{"v": [4.9, 52.4], "t": "Amsterdam"}, {"v": [18.4, -34.4], "t": "Le Cap", "s": "Bonne-Espérance"}, {"v": [106.8, -6.1], "t": "Java", "s": "poivre"}],
+   "at": [1, 1, 2], "items": [{"k": "lieu", "n": 0}, {"k": "lieu", "n": 1}, {"k": "lieu", "n": 2}]},
+  {"type": "histoire", "annee": 1602, "tension": 0.5, "chapitre": "L'idée", "titre": "Partager le risque", "holo": "navire",
+   "say": ["Un marchand, seul, peut tout perdre en une seule tempête.", "Alors la Compagnie des Indes orientales a une idée : partager le risque avec tout le monde."],
+   "at": [1], "items": [{"k": "alerte", "t": "Tout le monde peut participer"}]},
+  {"type": "histoire", "annee": 1602, "tension": 0.65, "chapitre": "Les associés", "titre": "1 143 personnes",
+   "say": ["À Amsterdam, 1143 personnes s'inscrivent, dont notre servante.", "Ensemble, elles promettent environ 3,7 millions de florins.", "Chacune possède un morceau de l'entreprise. Les gains se partagent. Les pertes aussi.", "Ce petit morceau porte un nom : une action."],
+   "camera": [{"d": 6, "v": [4.6, 52.3, 0.24, 18, 0]}],
+   "at": [0, 1, 2, 3], "items": [{"k": "foule", "n": 1143, "t": "1 143 associés", "s": "1 point = 1 personne", "fin": 1}, {"k": "nombre", "v": "3,7 millions", "u": "de florins promis", "bas": 1, "fin": 1}, {"k": "partage", "a": "gains", "b": "pertes", "fin": 2}, {"k": "definition", "a": "Une action", "b": "un morceau d'entreprise : ses gains et ses risques"}]},
+  {"type": "histoire", "annee": 1603, "tension": 0.7, "chapitre": "La règle qui change tout", "titre": "Bloqué dix ans ?",
+   "say": ["Mais il y a un piège : l'argent est engagé pour dix ans.", "Dix ans, c'est long. Alors, dans le registre, on ajoute une règle toute simple.", "Tu peux vendre ta part à quelqu'un d'autre.", "Et le 3 mars 1603, un premier associé le fait.", "Ce jour-là, une part trouve un acheteur, et un prix. C'est ça, la bourse."],
+   "camera": [{"d": 9, "v": [4.95, 52.38, 0.09, 40, -20]}],
+   "at": [0, 1, 2, 3], "items": [{"k": "frise", "de": "1602", "a": "1612", "t": "Argent bloqué", "fin": 0}, {"k": "registre", "t": "Registre d'Amsterdam", "s": "règle résumée", "l": "Tu peux vendre ta part à quelqu'un d'autre.", "p": 2, "fin": 2}, {"k": "tampon", "t": "Revendable", "fin": 2}, {"k": "nombre", "v": "3 mars 1603", "u": "la première revente"}]},
+  {"type": "histoire", "annee": 1609, "tension": 0.85, "chapitre": "Le premier pari", "titre": "Vendre ce qu'on n'a pas",
+   "say": ["Et dès qu'il y a un prix, certains parient contre.", "En 1609, Isaac Le Maire et ses associés vendent des actions qu'ils n'ont même pas.", "Leur plan : les racheter moins cher, plus tard.", "En 1610, les autorités l'interdisent. C'est l'une des toutes premières lois sur la bourse."],
+   "camera": [{"d": 8, "v": [6.5, 51.6, 0.42, 28, 10]}],
+   "at": [1, 3], "items": [{"k": "graphe", "t": "Parier sur la baisse", "s": "tracé inventé", "p": [66, 62, 64, 59, 61, 52, 55, 46, 41, 44, 35, 30], "a": "je vends", "b": "je rachète", "q": 2, "fin": 2}, {"k": "nombre", "v": "Interdit", "u": "1610 : l'une des premières lois sur la bourse", "c": "rouge"}]},
+  {"type": "histoire", "annee": 1621, "tension": 0.15, "chapitre": "La face sombre", "titre": "Le prix des épices", "c": "rouge",
+   "say": ["Mais cette histoire a aussi une face sombre.", "En 1621, pour contrôler la muscade, la Compagnie s'empare des îles Banda. La population est presque anéantie.", "Un bénéfice ne dit jamais, à lui seul, comment il a été gagné."],
+   "camera": [{"d": 5, "v": [129.9, -4.45, 0.22, 28, 0]}],
+   "lieux": [{"v": [129.9, -4.53], "t": "Îles Banda", "s": "1621"}],
+   "at": [1, 2], "items": [{"k": "lieu", "n": 0}, {"k": "alerte", "t": "Un chiffre ne dit pas tout", "c": "rouge"}]},
+  {"type": "histoire", "annee": 2026, "tension": 0.8, "chapitre": "Aujourd'hui", "titre": "La même idée",
+   "say": ["La Compagnie disparaît en 1799. Son idée, elle, est restée.", "Aujourd'hui, quand tu achètes une action, tu fais le même geste que {Neeltgen|Nèltguène}.", "Tu achètes un morceau d'entreprise. Avec ses gains, et avec ses risques."],
+   "camera": [{"d": 7, "v": [10, 28, 2.7, 8, 0]}],
+   "at": [2], "items": [{"k": "definition", "a": "Une action", "b": "un morceau d'entreprise : ses gains et ses risques"}]},
+  {"type": "cloture", "annee": 1637, "tension": 0.5, "chapitre": "À suivre", "titre": "Tu aurais signé ?", "holo": "navire",
+   "say": ["Alors, dis-moi : toi, tu aurais signé ?", "Prochain épisode : la folie des tulipes."],
+   "at": [1], "items": [{"k": "suite", "t": "Épisode 2", "s": "La folie des tulipes"}]}
  ]
 }

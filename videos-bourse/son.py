@@ -13,7 +13,7 @@ def oral(t):
     t=re.sub(r"(million|milliard)(s?) euros",r"\1\2 d'euros",t)
     return re.sub(r"\s+"," ",t).strip()
 def vu(t):return re.sub(r"\{([^|{}]*)\|([^{}]*)\}",r"\1",t)
-MODELE=OREILLE=None
+MODELE=OREILLE=None;MOTEUR='pocket'
 def lettres(t):
     """texte réduit à ses lettres, nombres écrits en mots : sert à comparer le script et ce qui est vraiment dit"""
     t=t.lower().replace("%"," pour cent ").replace("€"," euros ").replace("$"," dollars ");t=re.sub(r"(\d)[ \u202f\u00a0](?=\d{3}(?!\d))",r"\1",t)
@@ -22,11 +22,14 @@ def lettres(t):
 def ecouter(y):
     m=int(len(y)*16000/SR);z=np.interp(np.arange(m)*SR/16000,np.arange(len(y)),y).astype(np.float32)
     s,_=OREILLE.transcribe(z,language="fr",beam_size=3,word_timestamps=True,condition_on_previous_text=False);return [w for x in s for w in x.words]
+def synthese(voix,tout):
+    if MOTEUR!="qwen":return MODELE.generate_audio(voix,tout).numpy().astype(np.float64)
+    w,sr=MODELE.generate_voice_clone(text=tout,language="French",voice_clone_prompt=voix,max_new_tokens=int(80+len(tout)*1.4));assert sr==SR;return np.asarray(w[0],np.float64)
 def dire(phrases,voix,graine):
     """dit plusieurs phrases d'un seul élan, réécoute, recommence si besoin -> son, début et fin de chaque mot, fidélité"""
     parle=[oral(x) for x in phrases];tout=" ".join(parle);mieux=None
     for essai in range(4):
-        torch.manual_seed(graine+essai*101);y=MODELE.generate_audio(voix,tout).numpy().astype(np.float64);y=y*(.8/max(.05,np.abs(y).max()))
+        torch.manual_seed(graine+essai*101);y=synthese(voix,tout);y=y*(.8/max(.05,np.abs(y).max()))
         on=np.where(np.abs(y)>.015)[0];y=y[max(0,on[0]-500):on[-1]+1800];E=ecouter(y);H="";T=[]
         for w in E:
             k=lettres(w.word);H+=k;T+=[(w.start+(w.end-w.start)*i/len(k),w.start+(w.end-w.start)*(i+1)/len(k)) for i in range(len(k))]
@@ -95,6 +98,15 @@ def musique(D,g,deb,fin):
         i=int(z*HR);m=min(int(.3*HR),n-i)
         if i>=0 and m>0:pompe[i:i+m]=np.minimum(pompe[i:i+m],.55+.45*np.arange(m)/(.3*HR))
     y=(nap+bas)*pompe+pin+bat+salle(nap*.5+pin,2.4,g%99)*.5;return y[:,:int(D*HR)]
+def piste(nom,D,S):
+    """musique enregistrée (dossier musiques/), bouclée en fondu si besoin ; « tension » (0 à 1) de chaque scène règle sa force"""
+    import subprocess
+    f=os.path.join(os.path.dirname(os.path.abspath(__file__)),"musiques",nom);y=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-f","f32le","-ac","2","-ar",str(HR),"-"],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).T.astype(np.float64)
+    n=int(D*HR);q=3*HR;h=np.linspace(0,1,q)**.5
+    while y.shape[1]<n:y=np.concatenate([y[:,:-q],y[:,-q:]*h[::-1]+y[:,:q]*h,y[:,q:]],1)
+    y=y[:,:n];y=y*(.10/np.sqrt(np.mean(y**2)));x=[0];g=[S[0][1]]
+    for a,b in S[1:]:x+=[a-.6,a+1.2];g+=[g[-1],b]
+    return y*(.55+.75*np.interp(np.arange(n)/HR,x,g))
 def bruit(nom):
     if nom=="pop":n=int(.12*HR);x=np.arange(n)/HR;return np.array([np.sin(2*np.pi*(190*x+3*(1-np.exp(-x/.01))))*env(n,.001,.022)*.13+filtre(np.random.default_rng(2).standard_normal(n)*env(n,.0005,.004),2500,9000)*.10]*2)
     if nom=="ding":
@@ -113,10 +125,17 @@ def monter(y):
     n=len(y);Y=np.fft.rfft(y);z=np.fft.irfft(np.concatenate([Y,np.zeros(n+1-len(Y))]),2*n)*2;z=filtre(z,75);z=z+filtre(z,2600,7500,1)*.28
     e=np.sqrt(np.maximum(1e-9,np.convolve(z*z,np.ones(1200)/1200,"same")));return z*np.clip((.11/np.maximum(e,.012))**.38,.6,1.7)
 def parler(d,gr,nomv):
-    global MODELE,OREILLE
-    from pocket_tts import TTSModel
+    global MODELE,OREILLE,MOTEUR
     from faster_whisper import WhisperModel
-    torch.set_num_threads(1);O=os.environ.get("OUTILS","/tmp/outils-video");MODELE=TTSModel.load_model(language="french");OREILLE=WhisperModel(O+"/oreille",device="cpu",compute_type="int8",cpu_threads=1);voix=MODELE.get_state_for_audio_prompt(nomv);bilan=[]
+    O=os.environ.get("OUTILS","/tmp/outils-video")
+    if "/" in nomv:
+        # narrateur inventé (Qwen3-TTS, Apache 2.0) : voix/<nom>.wav est l'échantillon, voix/<nom>.txt ce qu'il dit
+        from qwen_tts import Qwen3TTSModel
+        torch.set_num_threads(int(os.environ.get("FILS","4")));MOTEUR="qwen";MODELE=Qwen3TTSModel.from_pretrained(O+"/qwen-Base",device_map="cpu",dtype=torch.bfloat16);R=os.path.join(os.path.dirname(os.path.abspath(__file__)),nomv);voix=MODELE.create_voice_clone_prompt(ref_audio=R+".wav",ref_text=open(R+".txt",encoding="utf8").read().strip())
+    else:
+        from pocket_tts import TTSModel
+        torch.set_num_threads(1);MODELE=TTSModel.load_model(language="french");voix=MODELE.get_state_for_audio_prompt(nomv)
+    OREILLE=WhisperModel(O+"/oreille",device="cpu",compute_type="int8",cpu_threads=1);bilan=[]
     P=[];S=[];t=.12;fx=[]
     for si,s in enumerate(d["scenes"]):
         deb=t;say=s["say"] if isinstance(s["say"],list) else [s["say"]];ph=[]
@@ -144,10 +163,10 @@ def parler(d,gr,nomv):
 def melanger(d,gr,dst,P,S,fx,t,bilan):
     fin=t+1.1;N=int(fin*HR);v=np.zeros(N)
     for a,y in P:y=monter(y*(.10/max(.01,np.sqrt(np.mean(y[np.abs(y)>.02]**2)))));i=int(a*HR);v[i:i+len(y)]+=y[:N-i]
-    nf=int(fin*FPS);e=np.sqrt(np.maximum(0,filtre(v*v,0,12,1)));his=d.get("format")=="histoire";m=(.62*musique(fin,gr,fin+9,fin) if his else .42*musique(fin,gr,S[1]["t"]+.12,S[-1]["t"]+.12))
+    nf=int(fin*FPS);e=np.sqrt(np.maximum(0,filtre(v*v,0,12,1)));his=d.get("format")=="histoire";m=piste(d["musique"],fin,[(s["t"],q.get("tension",.5)) for s,q in zip(S,d["scenes"])]) if d.get("musique") else (.62*musique(fin,gr,fin+9,fin) if his else .42*musique(fin,gr,S[1]["t"]+.12,S[-1]["t"]+.12))
     if his:
         # ton documentaire : pas de batterie, un coup grave à chaque chapitre et une pulsation lointaine
-        m+=pulsation(fin);[pose2(m,bruit("grave"),s["t"]) for s in S]
+        m=m if d.get("musique") else m+pulsation(fin);[pose2(m,bruit("grave"),s["t"]) for s in S]
     # la musique s'efface sous la voix, la voix garde sa place au centre
     duck=1-.64*np.clip(filtre(np.minimum(1,e*14),0,3,1),0,1);z=np.linspace(0,1,HR);m[:,:HR//2]*=z[::2];m[:,-HR:]*=z[::-1]
     mix=np.array([v,v])+m*duck+salle(np.array([v,v]),.5)*.035

@@ -36,13 +36,21 @@ def texture(z,x0,x1,y0,y1,terre):
     m=M.astype(np.float32)/255;S=cv2.GaussianBlur(E,(0,0),.8);k=3.2 if z<7 else .42
     gx=cv2.Sobel(S,cv2.CV_32F,1,0,ksize=3)/8;gy=cv2.Sobel(S,cv2.CV_32F,0,1,ksize=3)/8
     pente=40000000/N;f=k*(26 if z<7 else 60)/pente;om=(gx+gy)*f;om=om/np.sqrt(1+(gx*gx+gy*gy)*f*f+.0)
+    global ISO
+    ISO=courbes(S,m,z)
     sol=.30+.25*np.clip(om,-1,1)+.15*np.clip(E/4200,0,1);mer=.105+.055*np.clip(om*.6,-1,1)+.05*np.clip(1+E/4500,0,1)
     return np.clip((sol*m+mer*(1-m))*255,0,255).astype(np.uint8),M
+def courbes(S,m,z):
+    """courbes de niveau fines, déjà lissées"""
+    o=np.zeros(S.shape,np.float32);gx=cv2.Sobel(S,cv2.CV_32F,1,0,ksize=3)/8;gy=cv2.Sobel(S,cv2.CV_32F,0,1,ksize=3)/8;g=np.sqrt(gx*gx+gy*gy)+1e-3
+    for pas,f in((500 if z<7 else 100,1.),):
+        d=np.abs((S/pas+.5)%1-.5)*pas/g;o+=np.clip(1.25-d,0,1)*f*np.clip(pas/g/4,0,1)
+    return np.clip(o*(.35+.65*m)*255,0,255).astype(np.uint8)
 def preparer():
-    f=OUT+"/relief.npz"
+    f=OUT+"/relief2.npz"
     if os.path.exists(f):return np.load(f)
     P=cotes("10m");o={}
-    o["t0"],o["m0"]=texture(5,0,31,0,31,P);o["b0"]=np.array([0,0,1,1.])
+    o["t0"],o["m0"]=texture(5,0,31,0,31,P);o["i0"]=ISO;o["b0"]=np.array([0,0,1,1.])
     G=[tuple(map(int,os.path.basename(p)[2:-4].split("_"))) for p in glob.glob(OUT+"/tuiles/8_*.png")];G=[g for g in G if g[0]<9999]
     k=0;reste=set(G)
     while reste:  # une région = un pavé de tuiles qui se touchent
@@ -51,9 +59,9 @@ def preparer():
             a=pile.pop();bloc.append(a)
             for b in((a[0]+1,a[1]),(a[0]-1,a[1]),(a[0],a[1]+1),(a[0],a[1]-1)):
                 if b in reste:reste.remove(b);pile.append(b)
-        X=[b[0] for b in bloc];Y=[b[1] for b in bloc];k+=1;o[f"t{k}"],o[f"m{k}"]=texture(8,min(X),max(X),min(Y),max(Y),P);o[f"b{k}"]=np.array([min(X),min(Y),max(X)+1,max(Y)+1])/256
+        X=[b[0] for b in bloc];Y=[b[1] for b in bloc];k+=1;o[f"t{k}"],o[f"m{k}"]=texture(8,min(X),max(X),min(Y),max(Y),P);o[f"i{k}"]=ISO;o[f"b{k}"]=np.array([min(X),min(Y),max(X)+1,max(Y)+1])/256
     np.savez(f,**o);return np.load(f)
-R=preparer();NR=sum(1 for k in R.files if k[0]=="t");TX=[(R[f"t{i}"],R[f"m{i}"],R[f"b{i}"]) for i in range(NR)]
+R=preparer();NR=sum(1 for k in R.files if k[0]=="t");TX=[(np.dstack([R[f"t{i}"],R[f"m{i}"],R[f"i{i}"]]),0,R[f"b{i}"]) for i in range(NR)]
 def traits(n,pas):
     L=[]
     for poly in cotes(n):
@@ -84,12 +92,20 @@ def fond(cam,d,t):
         if k<=0:continue
         bord=np.minimum(np.minimum(x,T.shape[1]-x)/160,np.minimum(y,T.shape[0]-y)/160);a=np.clip(bord,0,1)*k
         if a.max()<=0:continue
-        J=cv2.remap(T,x,y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)/255;I=I*(1-a)+J*a
-    # lumière rasante, brume vers l'horizon, halo de l'atmosphère
-    inc=np.clip(-(D*P).sum(-1),0,1);cible=f*0+(p+f*d);dist=np.linalg.norm(P-cible,axis=-1)/max(d,.05);foyer=np.exp(-(dist/1.15)**2)
-    I=I*(.34+.86*foyer)*np.clip(inc*1.7,.25,1);A=np.exp(-np.maximum(0,-q)*26/(1+0*d))*(~hit)*.34
-    rgb=np.zeros(I.shape+(3,),np.float32);g=np.where(hit,I,0)
-    rgb[...,0]=g*1.02+A*.62;rgb[...,1]=g*1.0+A*.72;rgb[...,2]=g*.93+A*.40  # BGR, léger voile vert d'eau
+        J=cv2.remap(T,x,y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)/255;I=I*(1-a[...,None])+J*a[...,None]
+    # hologramme : continents en points lumineux, courbes de niveau, balayage radar
+    rel,ter,iso=I[...,0],I[...,1],I[...,2];inc=np.clip(-(D*P).sum(-1),0,1);cible=p+f*d;dist=np.linalg.norm(P-cible,axis=-1)/max(d,.05);foyer=np.exp(-(dist/1.25)**2)
+    niv=np.log2(max(d,.03)*1.15);n0=math.floor(niv);fr=doux((niv-n0-.34)/.32);pts=np.zeros(rel.shape,np.float32)
+    px=s*ech/FOC*57.3  # taille d'un pixel calculé, en degrés
+    for n,w in((n0,1-fr),(n0+1,fr)):
+        c=.62*2.**n;j=np.floor(lat/c);la=(j+.5)*c;cl=c/np.maximum(.08,np.cos(np.radians(la)));i=np.floor(lon/cl+.5*(j%2));lo=(i+.5-.5*(j%2))*cl
+        r=np.hypot((lon-lo)*np.cos(np.radians(lat)),(lat-la)/np.clip(inc,.3,1)**0);R0=c*(.17+.17*np.clip(rel*1.5,0,1));pts+=w*np.clip((R0-r)/np.maximum(px,1e-5)+.5,0,1)*np.clip(c/px/3.2,0,1)
+    bal=np.exp(-np.maximum(0,((t*.16-dist/3.2)%1))*7)*.5  # onde qui s'éloigne du centre
+    lum=(.42+.75*foyer)*np.clip(inc*1.9,.12,1);A=np.exp(-np.maximum(0,-q)*22)*(~hit);bord=np.clip(1-inc*1.6,0,1)**2*hit
+    T=np.where(hit,ter,0);P1=T*pts*lum*(.62+.55*bal);F1=np.where(hit,(.035+.10*T*(.35+rel))*lum+bord*.10,0);C1=np.where(hit,iso*lum*(.10+.12*np.clip((.8-d)/.5,0,1)),0)
+    haut=np.linspace(0,1,rel.shape[0],dtype=np.float32)[:,None]
+    rgb=np.zeros(rel.shape+(3,),np.float32)  # B,G,R
+    rgb[...,0]=.075+.045*haut+F1*1.55+P1*1.0+C1*1.0+A*.62;rgb[...,1]=.030+.022*haut+F1*.85+P1*.87+C1*.72+A*.42;rgb[...,2]=.012+F1*.22+P1*.46+C1*.25+A*.12
     return cv2.resize(rgb,(W,H),interpolation=cv2.INTER_CUBIC)
 def lignes(M,V,cam,c,ep):
     P,vis=projeter(V,cam)
@@ -125,7 +141,7 @@ def image(D,T,K,t):
     L,c,r=C10 if d<.7 else C50;proche=np.arccos(np.clip(c@n,-1,1))-r<vue
     for i in np.flatnonzero(proche):lignes(M,L[i][0],cam,255,2 if d<.7 else 1)
     m=M.astype(np.float32)/255;h=cv2.resize(cv2.GaussianBlur(cv2.resize(m,(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),3),(W,H))
-    I+=(m*(.42 if d<.7 else .30)+h*.32)[...,None]*np.array([.86,1,.80],np.float32);I+=(G.astype(np.float32)/255*.13)[...,None]
+    I+=(m*(.62 if d<.7 else .42)+h*.32)[...,None]*np.array([1,.84,.40],np.float32);I+=(G.astype(np.float32)/255*.16)[...,None]*np.array([1,.75,.3],np.float32)
     pts={};R2=np.zeros((H,W),np.uint8);tete=None
     for si,(s,q) in enumerate(zip(D["scenes"],T["scenes"])):
         if not(q["t"]-.05<=t<q["fin"]+.05):continue
@@ -137,7 +153,7 @@ def image(D,T,K,t):
         for j,pt in enumerate(s.get("lieux",[])):
             z,vi=projeter(vec(np.array([pt["v"][0]]),np.array([pt["v"][1]])),cam);pts[j]=[round(float(z[0][0]),1),round(float(z[0][1]),1),bool(vi[0])]
     if R2.any():
-        r=R2.astype(np.float32)/255;h=cv2.resize(cv2.GaussianBlur(cv2.resize(r,(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),5),(W,H));I=I*(1-r[...,None])+r[...,None]*np.array([.59,.86,.24],np.float32);I+=h[...,None]*np.array([.5,.8,.2],np.float32)
+        r=R2.astype(np.float32)/255;h=cv2.resize(cv2.GaussianBlur(cv2.resize(r,(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),5),(W,H));I=I*(1-r[...,None])+r[...,None]*np.array([.42,.80,1.],np.float32);I+=h[...,None]*np.array([.15,.55,.9],np.float32)
         if tete is not None:
             hal=np.zeros((H,W),np.uint8);cv2.circle(hal,tuple(np.round(tete*16).astype(int)),11*16,255,-1,cv2.LINE_AA,4);a=(hal/255.)[...,None].astype(np.float32);I=I*(1-a)+a
     # grain fin : pas de bandes dans les noirs
