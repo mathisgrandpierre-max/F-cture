@@ -108,13 +108,13 @@ def musique(D,g,deb,fin):
         i=int(z*HR);m=min(int(.3*HR),n-i)
         if i>=0 and m>0:pompe[i:i+m]=np.minimum(pompe[i:i+m],.55+.45*np.arange(m)/(.3*HR))
     y=(nap+bas)*pompe+pin+bat+salle(nap*.5+pin,2.4,g%99)*.5;return y[:,:int(D*HR)]
-def piste(nom,D,S):
+def piste(nom,D,S,force=1):
     """musique enregistrée (dossier musiques/), bouclée en fondu si besoin ; « tension » (0 à 1) de chaque scène règle sa force"""
     import subprocess
     f=os.path.join(os.path.dirname(os.path.abspath(__file__)),"musiques",nom);y=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-f","f32le","-ac","2","-ar",str(HR),"-"],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).T.astype(np.float64)
     n=int(D*HR);q=3*HR;h=np.linspace(0,1,q)**.5
     while y.shape[1]<n:y=np.concatenate([y[:,:-q],y[:,-q:]*h[::-1]+y[:,:q]*h,y[:,q:]],1)
-    y=y[:,:n];y=y*(.036/np.sqrt(np.mean(y**2)));x=[0];g=[S[0][1]]
+    y=y[:,:n];y=y*(.036*force/np.sqrt(np.mean(y**2)));x=[0];g=[S[0][1]]
     for a,b in S[1:]:x+=[a-.6,a+1.2];g+=[g[-1],b]
     return y*(.55+.75*np.interp(np.arange(n)/HR,x,g))
 def bruit(nom):
@@ -193,7 +193,7 @@ def melanger(d,gr,dst,P,S,fx,t,bilan):
     # une émotion = un volume : on se penche pour le mystère, on lâche tout pour la révélation
     J=[k for q in d["scenes"] for i,k in enumerate(q.get("ton",[])) if i==0 or q["ton"][i-1]!=k];J=J if len(J)==len(P) else [None]*len(P)
     for (a,y),k in zip(P,J):y=monter(y*(.10/max(.01,np.sqrt(np.mean(y[np.abs(y)>.02]**2)))));y=eclat(y) if d.get("eclat") else y;y=y*{"mystere":.74,"complice":.9,"accroche":1.06,"choc":1.28}.get(k,1);i=int(a*HR);v[i:i+len(y)]+=y[:N-i]
-    nf=int(fin*FPS);e=np.sqrt(np.maximum(0,filtre(v*v,0,12,1)));his=d.get("format")=="histoire";m=piste(d["musique"],fin,[(s["t"],q.get("tension",.5)) for s,q in zip(S,d["scenes"])]) if d.get("musique") else (.62*musique(fin,gr,fin+9,fin) if his else .42*musique(fin,gr,S[1]["t"]+.12,S[-1]["t"]+.12))
+    nf=int(fin*FPS);e=np.sqrt(np.maximum(0,filtre(v*v,0,12,1)));his=d.get("format")=="histoire";m=piste(d["musique"],fin,[(s["t"],q.get("tension",.5)) for s,q in zip(S,d["scenes"])],d.get("musique_force",1)) if d.get("musique") else (.62*musique(fin,gr,fin+9,fin) if his else .42*musique(fin,gr,S[1]["t"]+.12,S[-1]["t"]+.12))
     if his:
         # ton documentaire : pas de batterie, un coup grave à chaque chapitre et une pulsation lointaine
         m=m if d.get("musique") else m+pulsation(fin);[pose2(m,bruit("grave"),s["t"]) for s in S]
@@ -202,7 +202,7 @@ def melanger(d,gr,dst,P,S,fx,t,bilan):
     for a,b in fx:
         # la musique se coupe juste avant une révélation, puis un coup grave tombe avec la voix
         if b=="choc":i=int(max(0,a-.5)*HR);j=int(a*HR);vide[i:j]=.06;pose2(m,bruit("grave")*.8,a)
-    vide=np.clip(filtre(vide-1,0,9,1)+1,0,1);duck=vide*(1-.64*np.clip(filtre(np.minimum(1,e*14),0,3,1),0,1));z=np.linspace(0,1,HR);m[:,:HR//2]*=z[::2];m[:,-HR:]*=z[::-1]
+    vide=np.clip(filtre(vide-1,0,9,1)+1,0,1);duck=vide*(1-d.get("musique_retrait",.64)*np.clip(filtre(np.minimum(1,e*14),0,3,1),0,1));z=np.linspace(0,1,HR);m[:,:HR//2]*=z[::2];m[:,-HR:]*=z[::-1]
     mix=np.array([v,v])+m*duck+salle(np.array([v,v]),.5)*.035
     for a,b in fx:
         if b=="choc":continue
