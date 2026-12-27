@@ -35,8 +35,8 @@
    "chapitre": "Londres",
    "titre": "Le génie qui a tout raté",
    "say": [
-    "Il a compris la gravité, la lumière et le mouvement des planètes.",
-    "Et en 1720, il perd une fortune en bourse. Il s'appelle Isaac Newton."
+    "Il a compris la gravité, la lumière, le mouvement des planètes. Un génie absolu !",
+    "Et pourtant, en 1720, il perd une fortune en bourse… Son nom ? Isaac Newton."
    ],
    "at": [
     1
@@ -47,7 +47,11 @@
      "t": "Isaac Newton"
     }
    ],
-   "holo": "pomme"
+   "holo": "pomme",
+   "ton": [
+    "accroche",
+    "mystere"
+   ]
   },
   {
    "type": "histoire",
@@ -56,9 +60,9 @@
    "chapitre": "La compagnie",
    "titre": "Les mers du Sud",
    "say": [
-    "À Londres, tout le monde parle de la Compagnie des mers du Sud.",
-    "Elle promet un commerce fabuleux avec l'Amérique du Sud. En réalité, ce commerce est minuscule.",
-    "Mais l'histoire est belle. Alors le prix monte."
+    "À Londres, tout le monde ne parle que d'une chose : la Compagnie des mers du Sud !",
+    "Elle promet un commerce fabuleux avec l'Amérique du Sud. Sauf qu'en réalité… ce commerce est minuscule.",
+    "Mais l'histoire est tellement belle. Alors, le prix monte."
    ],
    "at": [
     0,
@@ -139,6 +143,11 @@
      "t": "Amérique du Sud",
      "s": "la promesse"
     }
+   ],
+   "ton": [
+    "accroche",
+    "mystere",
+    "mystere"
    ]
   },
   {
@@ -148,9 +157,9 @@
    "chapitre": "Le bon choix",
    "titre": "Newton vend",
    "say": [
-    "Newton a des actions. Au printemps, il se méfie, et il vend.",
-    "Avec un très beau gain. Bravo.",
-    "L'histoire aurait pu s'arrêter là."
+    "Newton, lui, a des actions. Au printemps, il se méfie, et il vend.",
+    "Avec un très beau gain. Bravo, franchement !",
+    "L'histoire aurait pu s'arrêter là…"
    ],
    "at": [
     0,
@@ -192,6 +201,11 @@
       10
      ]
     }
+   ],
+   "ton": [
+    "complice",
+    "complice",
+    "mystere"
    ]
   },
   {
@@ -201,9 +215,9 @@
    "chapitre": "Le piège",
    "titre": "Les autres gagnent",
    "say": [
-    "Sauf que le prix continue de monter.",
-    "Autour de lui, des gens s'enrichissent. Lui, il regarde. Chaque jour, ça fait un peu plus mal.",
-    "Alors il craque. Il rachète, beaucoup plus cher, avec presque tout ce qu'il possède."
+    "Sauf que le prix continue de monter. Encore, et encore !",
+    "Autour de lui, les gens s'enrichissent. Lui, il regarde. Et chaque jour, ça fait un peu plus mal…",
+    "Alors il craque ! Il rachète, beaucoup plus cher, avec presque tout ce qu'il possède."
    ],
    "at": [
     0,
@@ -253,6 +267,11 @@
       -20
      ]
     }
+   ],
+   "ton": [
+    "accroche",
+    "mystere",
+    "choc"
    ]
   },
   {
@@ -262,8 +281,8 @@
    "chapitre": "L'été 1720",
    "titre": "La chute",
    "say": [
-    "Pendant l'été, l'action dépasse 1 000 livres.",
-    "Puis elle s'effondre. En décembre, il n'en reste que 124."
+    "Pendant l'été, l'action dépasse 1 000 livres !",
+    "Et là, tout s'effondre ! En décembre, il n'en reste que 124."
    ],
    "at": [
     0,
@@ -309,6 +328,10 @@
       0
      ]
     }
+   ],
+   "ton": [
+    "accroche",
+    "choc"
    ]
   },
   {
@@ -318,9 +341,9 @@
    "chapitre": "Vrai ou faux ?",
    "titre": "Ce qui est sûr",
    "say": [
-    "On répète partout qu'il a perdu 20 000 livres. Ce chiffre n'est pas certain.",
+    "Attention, on répète partout qu'il a perdu 20 000 livres. Entre nous, ce chiffre n'est pas certain.",
     "On lui prête aussi une phrase célèbre sur la folie des hommes. Rien ne prouve qu'il l'ait dite.",
-    "Ce que montrent les travaux d'un chercheur, c'est qu'il a reperdu tous ses premiers gains. Et bien plus."
+    "Ce qui est sûr, d'après les travaux d'un chercheur ? Il a reperdu tous ses premiers gains. Et bien plus !"
    ],
    "at": [
     0,
@@ -341,7 +364,12 @@
      "c": "rouge"
     }
    ],
-   "holo": "pomme"
+   "holo": "pomme",
+   "ton": [
+    "complice",
+    "complice",
+    "accroche"
+   ]
   },
   {
    "type": "histoire",
@@ -351,8 +379,8 @@
    "titre": "Le vrai piège",
    "say": [
     "Aujourd'hui, ce piège a un nom anglais : le {FOMO|fomo}. La peur de rater quelque chose.",
-    "Il ne vise pas les idiots. Il a eu Newton.",
-    "Avant d'acheter, pose-toi une seule question : est-ce que je comprends, ou est-ce que je suis les autres ?"
+    "Et il ne vise pas les idiots. Il a eu Newton !",
+    "Alors, avant d'acheter, pose-toi une seule question : est-ce que je comprends… ou est-ce que je suis les autres ?"
    ],
    "at": [
     0,
@@ -382,6 +410,11 @@
       0
      ]
     }
+   ],
+   "ton": [
+    "complice",
+    "complice",
+    "complice"
    ]
   },
   {
@@ -391,8 +424,8 @@
    "chapitre": "À suivre",
    "titre": "Tu aurais racheté ?",
    "say": [
-    "Alors, toi, tu aurais tenu, ou tu aurais racheté ?",
-    "Prochain épisode : 24 hommes, un arbre, et la naissance de Wall Street."
+    "Et toi, honnêtement ? Tu aurais tenu, ou tu aurais racheté ?",
+    "Prochain épisode : 24 hommes, un arbre, et la naissance de Wall Street !"
    ],
    "at": [
     1
@@ -404,7 +437,11 @@
      "s": "L'arbre de Wall Street"
     }
    ],
-   "holo": "pomme"
+   "holo": "pomme",
+   "ton": [
+    "complice",
+    "accroche"
+   ]
   }
  ]
 }

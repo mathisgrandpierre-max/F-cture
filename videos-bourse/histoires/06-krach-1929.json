@@ -35,8 +35,8 @@
    "chapitre": "New York",
    "titre": "Dix dollars pour en jouer cent",
    "say": [
-    "En 1929, avec 10 dollars en poche, tu pouvais acheter 100 dollars d'actions.",
-    "Ça semblait génial. Ça a tout fait exploser."
+    "1929. Tu as 10 dollars en poche, et tu peux acheter 100 dollars d'actions !",
+    "Ça semblait génial… Ça a tout fait exploser."
    ],
    "at": [
     0
@@ -78,6 +78,10 @@
      "t": "Wall Street",
      "s": "1929"
     }
+   ],
+   "ton": [
+    "accroche",
+    "mystere"
    ]
   },
   {
@@ -87,9 +91,9 @@
    "chapitre": "Les années folles",
    "titre": "Tout le monde achète",
    "say": [
-    "Pendant des années, la bourse américaine ne fait presque que monter.",
-    "On achète sans réfléchir, et surtout, on achète à crédit.",
-    "Tu mets souvent 10 %. Le reste, on te le prête."
+    "Pendant des années, la bourse américaine ne fait presque que monter !",
+    "On achète sans réfléchir. Et surtout… on achète à crédit.",
+    "Tu mets souvent 10 %. Et le reste ? On te le prête."
    ],
    "at": [
     2
@@ -124,6 +128,11 @@
       -14
      ]
     }
+   ],
+   "ton": [
+    "accroche",
+    "mystere",
+    "complice"
    ]
   },
   {
@@ -133,9 +142,9 @@
    "chapitre": "L'effet de levier",
    "titre": "Le calcul qui fait rêver",
    "say": [
-    "Si l'action monte de 10 %, tes 100 dollars deviennent 110. Tu rembourses 90. Il te reste 20 : tu as doublé.",
-    "Mais si elle baisse de 10 % ? Tes 100 dollars deviennent 90. Tu rembourses 90.",
-    "Il te reste zéro."
+    "Si l'action monte de 10 %, tes 100 dollars deviennent 110. Tu rembourses 90. Il te reste 20 : tu as doublé !",
+    "Mais si elle baisse de 10 % ? Tes 100 dollars deviennent 90. Et tu dois rembourser… 90.",
+    "Il te reste zéro !"
    ],
    "at": [
     0,
@@ -171,6 +180,11 @@
       18
      ]
     }
+   ],
+   "ton": [
+    "accroche",
+    "mystere",
+    "choc"
    ]
   },
   {
@@ -180,8 +194,8 @@
    "chapitre": "Octobre 1929",
    "titre": "La chaîne",
    "say": [
-    "Le 24 octobre 1929, c'est la panique. Le 29, 16 millions d'actions changent de main en un seul jour.",
-    "Chaque baisse oblige des gens à vendre. Et chaque vente fait baisser encore."
+    "Le 24 octobre 1929, c'est la panique ! Le 29, 16 millions d'actions changent de main, en un seul jour !",
+    "Chaque baisse oblige des gens à vendre. Et chaque vente… fait baisser encore."
    ],
    "at": [
     0,
@@ -194,7 +208,11 @@
      "c": "rouge"
     }
    ],
-   "holo": "dominos"
+   "holo": "dominos",
+   "ton": [
+    "choc",
+    "mystere"
+   ]
   },
   {
    "type": "histoire",
@@ -203,9 +221,9 @@
    "chapitre": "La descente",
    "titre": "Presque trois ans de chute",
    "say": [
-    "Le pire, c'est que ça ne s'arrête pas là.",
-    "Au sommet, l'indice Dow Jones est à 381 points. En juillet 1932, il n'en reste que 41.",
-    "89 % de baisse."
+    "Et le pire ? C'est que ça ne s'arrête pas là.",
+    "Au sommet, l'indice Dow Jones est à 381 points. En juillet 1932, il n'en reste que 41 !",
+    "89 % de baisse !"
    ],
    "at": [
     1,
@@ -252,6 +270,11 @@
       0
      ]
     }
+   ],
+   "ton": [
+    "mystere",
+    "choc",
+    "choc"
    ]
   },
   {
@@ -262,7 +285,7 @@
    "titre": "25 ans plus tard",
    "say": [
     "Pour revenir à son sommet, l'indice a dû être multiplié par 9.",
-    "Il a fallu attendre novembre 1954. 25 ans, sans compter les dividendes."
+    "Il a fallu attendre novembre 1954. 25 ans ! Et encore, sans compter les dividendes."
    ],
    "at": [
     0,
@@ -294,6 +317,10 @@
       0
      ]
     }
+   ],
+   "ton": [
+    "mystere",
+    "accroche"
    ]
   },
   {
@@ -303,9 +330,9 @@
    "chapitre": "Aujourd'hui",
    "titre": "La leçon de 1929",
    "say": [
-    "Celui qui avait acheté avec son propre argent pouvait attendre.",
-    "Celui qui avait emprunté, lui, n'avait plus le choix.",
-    "Ça s'appelle l'effet de levier. Il multiplie tout. Même les erreurs."
+    "Tu vois, celui qui avait acheté avec son propre argent, lui, pouvait attendre.",
+    "Celui qui avait emprunté… n'avait plus le choix.",
+    "Ça s'appelle l'effet de levier. Il multiplie tout. Même les erreurs !"
    ],
    "at": [
     2
@@ -328,6 +355,11 @@
       0
      ]
     }
+   ],
+   "ton": [
+    "complice",
+    "complice",
+    "complice"
    ]
   },
   {
@@ -337,8 +369,8 @@
    "chapitre": "À suivre",
    "titre": "Tu aurais emprunté ?",
    "say": [
-    "Alors, sois honnête : toi, tu aurais emprunté ?",
-    "Prochain épisode : l'idée la plus moquée de Wall Street."
+    "Et toi, sois honnête : tu aurais emprunté ?",
+    "Prochain épisode : l'idée la plus moquée de Wall Street !"
    ],
    "at": [
     1
@@ -350,7 +382,11 @@
      "s": "L'idée la plus moquée"
     }
    ],
-   "holo": "dominos"
+   "holo": "dominos",
+   "ton": [
+    "complice",
+    "accroche"
+   ]
   }
  ]
 }

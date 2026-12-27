@@ -13,7 +13,7 @@ def oral(t):
     t=re.sub(r"(million|milliard)(s?) euros",r"\1\2 d'euros",t)
     return re.sub(r"\s+"," ",t).strip()
 def vu(t):return re.sub(r"\{([^|{}]*)\|([^{}]*)\}",r"\1",t)
-MODELE=OREILLE=None;MOTEUR='pocket'
+MODELE=OREILLE=None;MOTEUR='pocket';TONS={}
 def lettres(t):
     """texte réduit à ses lettres, nombres écrits en mots : sert à comparer le script et ce qui est vraiment dit"""
     t=t.lower().replace("%"," pour cent ").replace("€"," euros ").replace("$"," dollars ");t=re.sub(r"(\d)[ \u202f\u00a0](?=\d{3}(?!\d))",r"\1",t)
@@ -25,18 +25,28 @@ def ecouter(y):
 def synthese(voix,tout):
     if MOTEUR!="qwen":return MODELE.generate_audio(voix,tout).numpy().astype(np.float64)
     w,sr=MODELE.generate_voice_clone(text=tout,language="French",voice_clone_prompt=voix,max_new_tokens=int(80+len(tout)*1.4));assert sr==SR;return np.asarray(w[0],np.float64)
-def dire(phrases,voix,graine):
+def vie(y):
+    """ampleur de la mélodie de la voix, en demi-tons : sert à garder la prise la plus vivante"""
+    n=1200;Z=[];e=np.array([np.sum(y[i:i+n]**2) for i in range(0,len(y)-n,480)]);s=np.percentile(e,55)
+    for k,i in enumerate(range(0,len(y)-n,480)):
+        if e[k]>s:
+            r=np.fft.irfft(np.abs(np.fft.rfft(y[i:i+n]*np.hanning(n),4096))**2)[:n];r=r/r[0]/(1-np.arange(n)/n*.95);j=70+int(np.argmax(r[70:320]))
+            if r[j]>.55:Z.append(12*np.log2(SR/j))
+    return float(np.subtract(*np.percentile(Z,[92,8]))) if len(Z)>8 else 0.
+def dire(phrases,voix,graine,prises=1):
     """dit plusieurs phrases d'un seul élan, réécoute, recommence si besoin -> son, début et fin de chaque mot, fidélité"""
-    parle=[oral(x) for x in phrases];tout=" ".join(parle);mieux=None
-    for essai in range(4):
+    parle=[oral(x) for x in phrases];tout=" ".join(parle);mieux=None;bons=0
+    for essai in range(5 if prises>1 else 4):
         torch.manual_seed(graine+essai*101);y=synthese(voix,tout);y=y*(.8/max(.05,np.abs(y).max()))
         on=np.where(np.abs(y)>.015)[0];y=y[max(0,on[0]-500):on[-1]+1800];E=ecouter(y);H="";T=[]
         for w in E:
             k=lettres(w.word);H+=k;T+=[(w.start+(w.end-w.start)*i/len(k),w.start+(w.end-w.start)*(i+1)/len(k)) for i in range(len(k))]
         R=lettres(tout);sm=difflib.SequenceMatcher(None,R,H,autojunk=False);q=sm.ratio()
-        if mieux is None or q>mieux[0]:mieux=(q,y,R,T,sm.get_matching_blocks(),"".join(w.word for w in E))
-        if q>=.93:break
-    q,y,R,T,B,entendu=mieux;L=len(y)/SR;X=[0.];Y=[0.]
+        note=(min(q,.95),vie(y)) if prises>1 else (q,0)
+        if mieux is None or note>mieux[0]:mieux=(note,y,R,T,sm.get_matching_blocks(),"".join(w.word for w in E),q)
+        bons+=q>=.93
+        if bons>=prises:break
+    _,y,R,T,B,entendu,q=mieux;L=len(y)/SR;X=[0.];Y=[0.]
     for a,b,n in B:
         if n>=2:
             for i in range(n):X+=[a+i,a+i+.98];Y+=[T[b+i][0],T[b+i][1]]
@@ -138,6 +148,9 @@ def parler(d,gr,nomv):
         # narrateur inventé (Qwen3-TTS, Apache 2.0) : voix/<nom>.wav est l'échantillon, voix/<nom>.txt ce qu'il dit
         from qwen_tts import Qwen3TTSModel
         torch.set_num_threads(int(os.environ.get("FILS","4")));MOTEUR="qwen";MODELE=Qwen3TTSModel.from_pretrained(O+"/qwen-Base",device_map="cpu",dtype=torch.bfloat16);R=os.path.join(os.path.dirname(os.path.abspath(__file__)),nomv);voix=MODELE.create_voice_clone_prompt(ref_audio=R+".wav",ref_text=open(R+".txt",encoding="utf8").read().strip())
+        # tons joués : même voix, un échantillon par émotion (voix/<nom>-<ton>.wav)
+        for tn in sorted({x for s in d["scenes"] for x in s.get("ton",[])}):
+            TONS[tn]=MODELE.create_voice_clone_prompt(ref_audio=R+"-"+tn+".wav",ref_text=open(R+"-"+tn+".txt",encoding="utf8").read().strip());TONS[tn][0].ref_spk_embedding=voix[0].ref_spk_embedding
     else:
         from pocket_tts import TTSModel
         torch.set_num_threads(1);MODELE=TTSModel.load_model(language="french");voix=MODELE.get_state_for_audio_prompt(nomv)
@@ -147,8 +160,17 @@ def parler(d,gr,nomv):
         deb=t;say=s["say"] if isinstance(s["say"],list) else [s["say"]];ph=[]
         if si:fx.append((deb-.12,"souffle"))
         blocs=[say[:-1],say[-1:]] if s["type"]=="quiz" and len(say)>1 else [say]
+        tons=[None]*len(blocs)
+        if s.get("ton"):
+            blocs=[];tons=[]
+            for x,k in zip(say,s["ton"]):
+                if tons and tons[-1]==k:blocs[-1].append(x)
+                else:blocs.append([x]);tons.append(k)
         for bi,bl in enumerate(blocs):
-            y,M,q,ent=dire(bl,voix,gr+si*10+bi);P.append((t,y));L=len(y)/SR
+            tn=tons[bi]
+            if tn and bi:t+={"choc":.42,"mystere":.3}.get(tn,.14)
+            if tn=="choc":fx.append((t,"choc"))
+            y,M,q,ent=dire(bl,TONS.get(tn,voix),gr+si*10+bi,2 if tn else 1);P.append((t,y));L=len(y)/SR
             if q<.93:bilan.append("  %s scène %d : %.0f %% fidèle, entendu « %s »"%(d["id"],si+1,q*100,ent.strip()))
             for i,m in enumerate(M):ph.append({"t":t+m[0][1],"d":m[-1][2]-m[0][1],"mots":[[k,round(t+u,3),round(t+max(v,u+.05),3)] for k,u,v in m]})
             t+=L+.12
@@ -168,15 +190,23 @@ def parler(d,gr,nomv):
     return P,S,fx,t,bilan
 def melanger(d,gr,dst,P,S,fx,t,bilan):
     fin=t+1.1;N=int(fin*HR);v=np.zeros(N)
-    for a,y in P:y=monter(y*(.10/max(.01,np.sqrt(np.mean(y[np.abs(y)>.02]**2)))));y=eclat(y) if d.get("eclat") else y;i=int(a*HR);v[i:i+len(y)]+=y[:N-i]
+    # une émotion = un volume : on se penche pour le mystère, on lâche tout pour la révélation
+    J=[k for q in d["scenes"] for i,k in enumerate(q.get("ton",[])) if i==0 or q["ton"][i-1]!=k];J=J if len(J)==len(P) else [None]*len(P)
+    for (a,y),k in zip(P,J):y=monter(y*(.10/max(.01,np.sqrt(np.mean(y[np.abs(y)>.02]**2)))));y=eclat(y) if d.get("eclat") else y;y=y*{"mystere":.74,"complice":.9,"accroche":1.06,"choc":1.28}.get(k,1);i=int(a*HR);v[i:i+len(y)]+=y[:N-i]
     nf=int(fin*FPS);e=np.sqrt(np.maximum(0,filtre(v*v,0,12,1)));his=d.get("format")=="histoire";m=piste(d["musique"],fin,[(s["t"],q.get("tension",.5)) for s,q in zip(S,d["scenes"])]) if d.get("musique") else (.62*musique(fin,gr,fin+9,fin) if his else .42*musique(fin,gr,S[1]["t"]+.12,S[-1]["t"]+.12))
     if his:
         # ton documentaire : pas de batterie, un coup grave à chaque chapitre et une pulsation lointaine
         m=m if d.get("musique") else m+pulsation(fin);[pose2(m,bruit("grave"),s["t"]) for s in S]
     # la musique s'efface sous la voix, la voix garde sa place au centre
-    duck=1-.64*np.clip(filtre(np.minimum(1,e*14),0,3,1),0,1);z=np.linspace(0,1,HR);m[:,:HR//2]*=z[::2];m[:,-HR:]*=z[::-1]
+    vide=np.ones(N)
+    for a,b in fx:
+        # la musique se coupe juste avant une révélation, puis un coup grave tombe avec la voix
+        if b=="choc":i=int(max(0,a-.5)*HR);j=int(a*HR);vide[i:j]=.06;pose2(m,bruit("grave")*.8,a)
+    vide=np.clip(filtre(vide-1,0,9,1)+1,0,1);duck=vide*(1-.64*np.clip(filtre(np.minimum(1,e*14),0,3,1),0,1));z=np.linspace(0,1,HR);m[:,:HR//2]*=z[::2];m[:,-HR:]*=z[::-1]
     mix=np.array([v,v])+m*duck+salle(np.array([v,v]),.5)*.035
-    for a,b in fx:pose2(mix,bruit(b),a-(.26 if b=="souffle" else 0))
+    for a,b in fx:
+        if b=="choc":continue
+        pose2(mix,bruit(b),a-(.26 if b=="souffle" else 0))
     pic=np.abs(mix).max();mix=np.tanh(mix/pic*1.35)/np.tanh(1.35)*.89
     with wave.open(dst+"/son.wav","wb") as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(HR);w.writeframes((mix.T*32767).astype("<i2").tobytes())
     for i,s in enumerate(S):s["fin"]=S[i+1]["t"] if i+1<len(S) else fin
@@ -196,7 +226,7 @@ def presser(V,k):
 def main(src,dst):
     d=json.load(open(src,encoding="utf8"));os.makedirs(dst,exist_ok=True);gr=int(hashlib.sha256(d["id"].encode()).hexdigest()[:6],16);nomv=d.get("voix") or os.environ.get("VOIX") or "estelle"
     # la voix, longue à faire, est gardée tant que le texte dit ne change pas
-    cle=hashlib.sha256(json.dumps([d["id"],nomv,[[s["type"],s["say"],s.get("at"),len(s.get("items",[]))] for s in d["scenes"]]]).encode()).hexdigest();F=dst+"/voix.pkl"
+    cle=hashlib.sha256(json.dumps([d["id"],nomv,[[s["type"],s["say"],s.get("at"),len(s.get("items",[]))]+([s["ton"]] if s.get("ton") else []) for s in d["scenes"]]]).encode()).hexdigest();F=dst+"/voix.pkl"
     try:c,V=pickle.load(open(F,"rb"))
     except Exception:c=V=None
     if c!=cle:V=parler(d,gr,nomv);pickle.dump((cle,V),open(F,"wb"))

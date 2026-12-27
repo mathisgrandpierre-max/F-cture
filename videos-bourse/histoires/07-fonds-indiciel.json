@@ -35,8 +35,8 @@
    "chapitre": "États-Unis",
    "titre": "On a ri de lui",
    "say": [
-    "En 1976, un homme propose l'idée la plus bête de Wall Street.",
-    "Tellement bête qu'on lui donne un surnom : la folie de Bogle."
+    "1976. Un homme propose l'idée la plus bête de Wall Street !",
+    "Tellement bête qu'on lui donne un surnom… la folie de Bogle."
    ],
    "at": [
     1
@@ -68,6 +68,10 @@
       8
      ]
     }
+   ],
+   "ton": [
+    "accroche",
+    "mystere"
    ]
   },
   {
@@ -77,9 +81,9 @@
    "chapitre": "L'idée",
    "titre": "Ne pas choisir",
    "say": [
-    "John Bogle regarde les professionnels qui choisissent les meilleures actions.",
-    "Et il pose une question gênante : et si on arrêtait de choisir ?",
-    "Son idée : acheter un petit morceau des 500 grandes entreprises d'un indice. Toutes. Sans deviner."
+    "John Bogle regarde les professionnels, qui choisissent les meilleures actions.",
+    "Et il pose une question très gênante : et si on arrêtait de choisir ?",
+    "Son idée : acheter un petit morceau des 500 grandes entreprises d'un indice. Toutes ! Sans deviner."
    ],
    "at": [
     1,
@@ -109,6 +113,11 @@
       -10
      ]
     }
+   ],
+   "ton": [
+    "mystere",
+    "mystere",
+    "accroche"
    ]
   },
   {
@@ -118,8 +127,8 @@
    "chapitre": "31 août 1976",
    "titre": "Le flop",
    "say": [
-    "Il espère réunir 150 millions de dollars.",
-    "Le jour du lancement, il en obtient 11.",
+    "Il espère réunir 150 millions de dollars !",
+    "Le jour du lancement ? Il en obtient 11. C'est un échec total !",
     "Il n'a même pas assez pour acheter les 500 entreprises. Il commence avec 280."
    ],
    "at": [
@@ -161,6 +170,11 @@
       12
      ]
     }
+   ],
+   "ton": [
+    "accroche",
+    "choc",
+    "mystere"
    ]
   },
   {
@@ -170,7 +184,7 @@
    "chapitre": "Le panier",
    "titre": "Une part de tout",
    "say": [
-    "Imagine un panier. Si une entreprise se casse la figure, il en reste 499.",
+    "Imagine un panier. Si une entreprise se casse la figure, il en reste 499 !",
     "Tu ne trouveras jamais le gros lot tout seul. Mais tu ne mises pas tout sur le mauvais cheval."
    ],
    "at": [
@@ -182,7 +196,11 @@
      "t": "Une part de chaque entreprise"
     }
    ],
-   "holo": "panier"
+   "holo": "panier",
+   "ton": [
+    "complice",
+    "complice"
+   ]
   },
   {
    "type": "histoire",
@@ -191,9 +209,9 @@
    "chapitre": "La patience",
    "titre": "Dix ans dans le désert",
    "say": [
-    "Le succès n'arrive pas tout de suite.",
+    "Et le succès… n'arrive pas.",
     "En 1985, presque dix ans plus tard, tous les fonds de ce type réunis pèsent à peine 511 millions de dollars.",
-    "Bogle continue."
+    "Mais Bogle continue."
    ],
    "at": [
     1
@@ -216,6 +234,11 @@
       0
      ]
     }
+   ],
+   "ton": [
+    "mystere",
+    "mystere",
+    "mystere"
    ]
   },
   {
@@ -225,8 +248,8 @@
    "chapitre": "50 ans plus tard",
    "titre": "Plus personne ne rit",
    "say": [
-    "Aujourd'hui, ce seul fonds pèse plus de 1 000 milliards de dollars.",
-    "Et l'idée est partout. Tu la connais peut-être sous un autre nom : l'{ETF|E T F} indiciel."
+    "Et aujourd'hui ? Ce seul fonds pèse plus de 1 000 milliards de dollars !",
+    "L'idée est partout. Tu la connais peut-être sous un autre nom : l'{ETF|E T F} indiciel."
    ],
    "at": [
     0,
@@ -256,6 +279,10 @@
       0
      ]
     }
+   ],
+   "ton": [
+    "choc",
+    "complice"
    ]
   },
   {
@@ -265,7 +292,7 @@
    "chapitre": "Attention",
    "titre": "Ce que ça ne fait pas",
    "say": [
-    "Mais ce n'est pas magique. Si tout le marché tombe, ton panier tombe avec.",
+    "Attention, ce n'est pas magique. Si tout le marché tombe, ton panier tombe avec.",
     "Et rien ne garantit que les 50 prochaines années ressembleront aux 50 dernières."
    ],
    "at": [
@@ -310,6 +337,10 @@
       0
      ]
     }
+   ],
+   "ton": [
+    "complice",
+    "complice"
    ]
   },
   {
@@ -319,8 +350,8 @@
    "chapitre": "Fin de la saison",
    "titre": "Et toi ?",
    "say": [
-    "Alors, toi : tu choisis, ou tu achètes tout le panier ?",
-    "Dis-le en commentaire. Et abonne-toi, la suite arrive."
+    "Et toi ? Tu choisis, ou tu achètes tout le panier ?",
+    "Dis-le en commentaire. Et abonne-toi, la suite arrive !"
    ],
    "at": [
     1
@@ -332,7 +363,11 @@
      "s": "La suite arrive"
     }
    ],
-   "holo": "panier"
+   "holo": "panier",
+   "ton": [
+    "complice",
+    "accroche"
+   ]
   }
  ]
 }
