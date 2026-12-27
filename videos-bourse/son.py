@@ -124,6 +124,12 @@ def monter(y):
     """voix 24 kHz -> 48 kHz, nettoyée et tenue comme en studio"""
     n=len(y);Y=np.fft.rfft(y);z=np.fft.irfft(np.concatenate([Y,np.zeros(n+1-len(Y))]),2*n)*2;z=filtre(z,75);z=z+filtre(z,2600,7500,1)*.28
     e=np.sqrt(np.maximum(1e-9,np.convolve(z*z,np.ones(1200)/1200,"same")));return z*np.clip((.11/np.maximum(e,.012))**.38,.6,1.7)
+def eclat(y,cible=-13.5,maxi=6):
+    """remonte la bande 2-5 kHz (celle qui fait ressortir les mots) jusqu'à la cible, et marque les attaques"""
+    b=filtre(y,2000,5200,2);r=lambda a,z:(lambda F,f:np.sum(F[(f>a)&(f<z)]))(np.abs(np.fft.rfft(y))**2,np.fft.rfftfreq(len(y),1/HR))
+    g=np.clip(cible-10*np.log10(r(2000,5000)/max(1e-9,r(150,1000))),0,maxi);y=y+b*(10**(g/20)-1)
+    v=np.sqrt(np.maximum(1e-9,np.convolve(y*y,np.ones(384)/384,"same")));l=np.sqrt(np.maximum(1e-9,np.convolve(y*y,np.ones(5760)/5760,"same")))
+    return y*filtre(np.clip((v/l)**.25,.85,1.22),0,40,1)
 def parler(d,gr,nomv):
     global MODELE,OREILLE,MOTEUR
     from faster_whisper import WhisperModel
@@ -162,7 +168,7 @@ def parler(d,gr,nomv):
     return P,S,fx,t,bilan
 def melanger(d,gr,dst,P,S,fx,t,bilan):
     fin=t+1.1;N=int(fin*HR);v=np.zeros(N)
-    for a,y in P:y=monter(y*(.10/max(.01,np.sqrt(np.mean(y[np.abs(y)>.02]**2)))));i=int(a*HR);v[i:i+len(y)]+=y[:N-i]
+    for a,y in P:y=monter(y*(.10/max(.01,np.sqrt(np.mean(y[np.abs(y)>.02]**2)))));y=eclat(y) if d.get("eclat") else y;i=int(a*HR);v[i:i+len(y)]+=y[:N-i]
     nf=int(fin*FPS);e=np.sqrt(np.maximum(0,filtre(v*v,0,12,1)));his=d.get("format")=="histoire";m=piste(d["musique"],fin,[(s["t"],q.get("tension",.5)) for s,q in zip(S,d["scenes"])]) if d.get("musique") else (.62*musique(fin,gr,fin+9,fin) if his else .42*musique(fin,gr,S[1]["t"]+.12,S[-1]["t"]+.12))
     if his:
         # ton documentaire : pas de batterie, un coup grave à chaque chapitre et une pulsation lointaine

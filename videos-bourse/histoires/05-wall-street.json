@@ -4,9 +4,10 @@
  "format": "histoire",
  "serie": "L'histoire de la bourse",
  "episode": 5,
- "voix": "voix/intrigue",
+ "voix": "voix/impact",
  "musique": "mystere.mp3",
- "debit": 1.12,
+ "debit": 1.06,
+ "eclat": true,
  "legende": "1792. Un krach, un homme en prison, et 24 courtiers qui signent deux phrases. Wall Street commence là. Épisode 5.",
  "hashtags": [
   "bourse",

@@ -4,9 +4,10 @@
  "format": "histoire",
  "serie": "L'histoire de la bourse",
  "episode": 4,
- "voix": "voix/intrigue",
+ "voix": "voix/impact",
  "musique": "enquete.mp3",
- "debit": 1.12,
+ "debit": 1.06,
+ "eclat": true,
  "legende": "1720. L'un des plus grands génies de l'histoire vend trop tôt… puis fait l'erreur que tout le monde fait. Épisode 4.",
  "hashtags": [
   "bourse",

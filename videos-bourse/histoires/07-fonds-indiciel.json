@@ -4,9 +4,10 @@
  "format": "histoire",
  "serie": "L'histoire de la bourse",
  "episode": 7,
- "voix": "voix/intrigue",
+ "voix": "voix/impact",
  "musique": "mystere.mp3",
- "debit": 1.12,
+ "debit": 1.06,
+ "eclat": true,
  "legende": "1976. On se moque de son idée : tout acheter, sans choisir. Voilà ce qu'elle est devenue. Épisode 7.",
  "hashtags": [
   "bourse",
