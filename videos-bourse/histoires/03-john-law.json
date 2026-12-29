@@ -4,11 +4,11 @@
  "format": "histoire",
  "serie": "L'histoire de la bourse",
  "episode": 3,
- "voix": "voix/impact",
+ "voix": "voix/conteur",
  "musique": "revelation.mp3",
- "musique_force": 2.1,
+ "musique_force": 1.35,
  "musique_retrait": 0.5,
- "debit": 1.06,
+ "debit": 1.12,
  "eclat": true,
  "legende": "1719. À Paris, une action passe de 500 à 10 000 livres en un an. Puis la machine s'emballe. Épisode 3.",
  "hashtags": [
@@ -40,7 +40,7 @@
    "titre": "De 500 à 10 000 en un an",
    "say": [
     "Paris, 1719. Tu achètes une action 500 livres. Moins d'un an plus tard, elle en vaut 10 000 !",
-    "Comment c'est possible ? Un seul homme… et une machine à imprimer l'argent."
+    "Comment c'est possible ? Un seul homme, et une machine à imprimer l'argent."
    ],
    "at": [
     0
@@ -82,10 +82,6 @@
      "t": "Paris",
      "s": "1719"
     }
-   ],
-   "ton": [
-    "accroche",
-    "mystere"
    ]
   },
   {
@@ -95,7 +91,7 @@
    "chapitre": "L'inconnu",
    "titre": "John Law",
    "say": [
-    "Il s'appelle John Law. Un joueur, condamné à mort à Londres… puis évadé de prison.",
+    "Il s'appelle John Law. Un joueur, condamné à mort à Londres, puis évadé de prison.",
     "La France, elle, est ruinée par les guerres de Louis XIV. Alors, quand il arrive, on l'écoute.",
     "Son idée est folle : remplacer l'or par du papier !"
    ],
@@ -134,11 +130,6 @@
      "t": "Édimbourg",
      "s": "il est né ici"
     }
-   ],
-   "ton": [
-    "mystere",
-    "complice",
-    "choc"
    ]
   },
   {
@@ -149,7 +140,7 @@
    "titre": "Un trésor très loin",
    "say": [
     "Il crée une banque, et il imprime des billets. Puis une compagnie, qui promet les trésors de la Louisiane.",
-    "Sauf que de l'or, là-bas… il n'y en a presque pas. Et à Paris, personne ne vérifie."
+    "Sauf que de l'or, là-bas, il n'y en a presque pas. Et à Paris, personne ne vérifie."
    ],
    "at": [
     0,
@@ -234,10 +225,6 @@
      "t": "Louisiane",
      "s": "La Nouvelle-Orléans"
     }
-   ],
-   "ton": [
-    "complice",
-    "mystere"
    ]
   },
   {
@@ -298,11 +285,6 @@
       -18
      ]
     }
-   ],
-   "ton": [
-    "choc",
-    "accroche",
-    "mystere"
    ]
   },
   {
@@ -371,11 +353,6 @@
       16
      ]
     }
-   ],
-   "ton": [
-    "mystere",
-    "choc",
-    "choc"
    ]
   },
   {
@@ -418,10 +395,6 @@
      "t": "Venise",
      "s": "1729"
     }
-   ],
-   "ton": [
-    "mystere",
-    "complice"
    ]
   },
   {
@@ -432,7 +405,7 @@
    "titre": "Ce qu'il faut garder",
    "say": [
     "Retiens ça : imprimer des billets, ça ne crée pas de richesse. Ça change juste l'étiquette des prix.",
-    "Alors, quand un prix s'envole, pose-toi une seule question : derrière, il y a des bénéfices… ou juste une promesse ?"
+    "Alors, quand un prix s'envole, pose-toi une seule question : derrière, il y a des bénéfices, ou juste une promesse ?"
    ],
    "at": [
     0,
@@ -462,10 +435,6 @@
       0
      ]
     }
-   ],
-   "ton": [
-    "complice",
-    "complice"
    ]
   },
   {
@@ -488,11 +457,8 @@
      "s": "Newton perd une fortune"
     }
    ],
-   "holo": "billets",
-   "ton": [
-    "complice",
-    "accroche"
-   ]
+   "holo": "billets"
   }
- ]
+ ],
+ "stable": true
 }

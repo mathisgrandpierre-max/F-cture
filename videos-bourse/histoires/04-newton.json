@@ -4,11 +4,11 @@
  "format": "histoire",
  "serie": "L'histoire de la bourse",
  "episode": 4,
- "voix": "voix/impact",
+ "voix": "voix/conteur",
  "musique": "tension.mp3",
- "musique_force": 2.1,
+ "musique_force": 1.35,
  "musique_retrait": 0.5,
- "debit": 1.06,
+ "debit": 1.12,
  "eclat": true,
  "legende": "1720. L'un des plus grands génies de l'histoire vend trop tôt… puis fait l'erreur que tout le monde fait. Épisode 4.",
  "hashtags": [
@@ -38,7 +38,7 @@
    "titre": "Le génie qui a tout raté",
    "say": [
     "Il a compris la gravité, la lumière, le mouvement des planètes. Un génie absolu !",
-    "Et pourtant, en 1720, il perd une fortune en bourse… Son nom ? Isaac Newton."
+    "Et pourtant, en 1720, il perd une fortune en bourse. Son nom ? Isaac Newton."
    ],
    "at": [
     1
@@ -49,11 +49,7 @@
      "t": "Isaac Newton"
     }
    ],
-   "holo": "pomme",
-   "ton": [
-    "accroche",
-    "mystere"
-   ]
+   "holo": "pomme"
   },
   {
    "type": "histoire",
@@ -63,7 +59,7 @@
    "titre": "Les mers du Sud",
    "say": [
     "À Londres, tout le monde ne parle que d'une chose : la Compagnie des mers du Sud !",
-    "Elle promet un commerce fabuleux avec l'Amérique du Sud. Sauf qu'en réalité… ce commerce est minuscule.",
+    "Elle promet un commerce fabuleux avec l'Amérique du Sud. Sauf qu'en réalité, ce commerce est minuscule.",
     "Mais l'histoire est tellement belle. Alors, le prix monte."
    ],
    "at": [
@@ -145,11 +141,6 @@
      "t": "Amérique du Sud",
      "s": "la promesse"
     }
-   ],
-   "ton": [
-    "accroche",
-    "mystere",
-    "mystere"
    ]
   },
   {
@@ -161,7 +152,7 @@
    "say": [
     "Newton, lui, a des actions. Au printemps, il se méfie, et il vend.",
     "Avec un très beau gain. Bravo, franchement !",
-    "L'histoire aurait pu s'arrêter là…"
+    "L'histoire aurait pu s'arrêter là."
    ],
    "at": [
     0,
@@ -203,11 +194,6 @@
       10
      ]
     }
-   ],
-   "ton": [
-    "complice",
-    "complice",
-    "mystere"
    ]
   },
   {
@@ -218,7 +204,7 @@
    "titre": "Les autres gagnent",
    "say": [
     "Sauf que le prix continue de monter. Encore, et encore !",
-    "Autour de lui, les gens s'enrichissent. Lui, il regarde. Et chaque jour, ça fait un peu plus mal…",
+    "Autour de lui, les gens s'enrichissent. Lui, il regarde. Et chaque jour, ça fait un peu plus mal.",
     "Alors il craque ! Il rachète, beaucoup plus cher, avec presque tout ce qu'il possède."
    ],
    "at": [
@@ -269,11 +255,6 @@
       -20
      ]
     }
-   ],
-   "ton": [
-    "accroche",
-    "mystere",
-    "choc"
    ]
   },
   {
@@ -330,10 +311,6 @@
       0
      ]
     }
-   ],
-   "ton": [
-    "accroche",
-    "choc"
    ]
   },
   {
@@ -366,12 +343,7 @@
      "c": "rouge"
     }
    ],
-   "holo": "pomme",
-   "ton": [
-    "complice",
-    "complice",
-    "accroche"
-   ]
+   "holo": "pomme"
   },
   {
    "type": "histoire",
@@ -382,7 +354,7 @@
    "say": [
     "Aujourd'hui, ce piège a un nom anglais : le {FOMO|fomo}. La peur de rater quelque chose.",
     "Et il ne vise pas les idiots. Il a eu Newton !",
-    "Alors, avant d'acheter, pose-toi une seule question : est-ce que je comprends… ou est-ce que je suis les autres ?"
+    "Alors, avant d'acheter, pose-toi une seule question : est-ce que je comprends, ou est-ce que je suis les autres ?"
    ],
    "at": [
     0,
@@ -412,11 +384,6 @@
       0
      ]
     }
-   ],
-   "ton": [
-    "complice",
-    "complice",
-    "complice"
    ]
   },
   {
@@ -439,11 +406,8 @@
      "s": "L'arbre de Wall Street"
     }
    ],
-   "holo": "pomme",
-   "ton": [
-    "complice",
-    "accroche"
-   ]
+   "holo": "pomme"
   }
- ]
+ ],
+ "stable": true
 }
