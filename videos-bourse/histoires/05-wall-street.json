@@ -6,7 +6,7 @@
  "episode": 5,
  "voix": "voix/conteur",
  "musique": "revelation.mp3",
- "musique_force": 2.1,
+ "musique_force": 1.35,
  "musique_retrait": 0.5,
  "debit": 1.12,
  "eclat": true,
