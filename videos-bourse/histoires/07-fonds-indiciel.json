@@ -4,11 +4,11 @@
  "format": "histoire",
  "serie": "L'histoire de la bourse",
  "episode": 7,
- "voix": "voix/impact",
+ "voix": "voix/conteur",
  "musique": "revelation.mp3",
  "musique_force": 2.1,
  "musique_retrait": 0.5,
- "debit": 1.06,
+ "debit": 1.12,
  "eclat": true,
  "legende": "1976. On se moque de son idée : tout acheter, sans choisir. Voilà ce qu'elle est devenue. Épisode 7.",
  "hashtags": [
@@ -37,8 +37,8 @@
    "chapitre": "États-Unis",
    "titre": "On a ri de lui",
    "say": [
-    "1976. Un homme propose l'idée la plus bête de Wall Street !",
-    "Tellement bête qu'on lui donne un surnom… la folie de Bogle."
+    "1976. Un homme propose l'idée la plus bête de Wall Street.",
+    "Tellement bête qu'on lui donne un surnom : la folie de Bogle."
    ],
    "at": [
     1
@@ -70,10 +70,6 @@
       8
      ]
     }
-   ],
-   "ton": [
-    "accroche",
-    "mystere"
    ]
   },
   {
@@ -83,7 +79,7 @@
    "chapitre": "L'idée",
    "titre": "Ne pas choisir",
    "say": [
-    "John Bogle regarde les professionnels, qui choisissent les meilleures actions.",
+    "John Bogle regarde les professionnels qui choisissent les meilleures actions.",
     "Et il pose une question très gênante : et si on arrêtait de choisir ?",
     "Son idée : acheter un petit morceau des 500 grandes entreprises d'un indice. Toutes ! Sans deviner."
    ],
@@ -115,11 +111,6 @@
       -10
      ]
     }
-   ],
-   "ton": [
-    "mystere",
-    "mystere",
-    "accroche"
    ]
   },
   {
@@ -129,7 +120,7 @@
    "chapitre": "31 août 1976",
    "titre": "Le flop",
    "say": [
-    "Il espère réunir 150 millions de dollars !",
+    "Il espère réunir 150 millions de dollars.",
     "Le jour du lancement ? Il en obtient 11. C'est un échec total !",
     "Il n'a même pas assez pour acheter les 500 entreprises. Il commence avec 280."
    ],
@@ -172,11 +163,6 @@
       12
      ]
     }
-   ],
-   "ton": [
-    "accroche",
-    "choc",
-    "mystere"
    ]
   },
   {
@@ -186,7 +172,7 @@
    "chapitre": "Le panier",
    "titre": "Une part de tout",
    "say": [
-    "Imagine un panier. Si une entreprise se casse la figure, il en reste 499 !",
+    "Imagine un panier. Si une entreprise se casse la figure, il en reste 499.",
     "Tu ne trouveras jamais le gros lot tout seul. Mais tu ne mises pas tout sur le mauvais cheval."
    ],
    "at": [
@@ -198,11 +184,7 @@
      "t": "Une part de chaque entreprise"
     }
    ],
-   "holo": "panier",
-   "ton": [
-    "complice",
-    "complice"
-   ]
+   "holo": "panier"
   },
   {
    "type": "histoire",
@@ -211,7 +193,7 @@
    "chapitre": "La patience",
    "titre": "Dix ans dans le désert",
    "say": [
-    "Et le succès… n'arrive pas.",
+    "Et le succès n'arrive pas.",
     "En 1985, presque dix ans plus tard, tous les fonds de ce type réunis pèsent à peine 511 millions de dollars.",
     "Mais Bogle continue."
    ],
@@ -236,11 +218,6 @@
       0
      ]
     }
-   ],
-   "ton": [
-    "mystere",
-    "mystere",
-    "mystere"
    ]
   },
   {
@@ -281,10 +258,6 @@
       0
      ]
     }
-   ],
-   "ton": [
-    "choc",
-    "complice"
    ]
   },
   {
@@ -339,10 +312,6 @@
       0
      ]
     }
-   ],
-   "ton": [
-    "complice",
-    "complice"
    ]
   },
   {
@@ -365,11 +334,8 @@
      "s": "La suite arrive"
     }
    ],
-   "holo": "panier",
-   "ton": [
-    "complice",
-    "accroche"
-   ]
+   "holo": "panier"
   }
- ]
+ ],
+ "stable": true
 }

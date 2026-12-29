@@ -140,6 +140,10 @@ def eclat(y,cible=-13.5,maxi=6):
     g=np.clip(cible-10*np.log10(r(2000,5000)/max(1e-9,r(150,1000))),0,maxi);y=y+b*(10**(g/20)-1)
     v=np.sqrt(np.maximum(1e-9,np.convolve(y*y,np.ones(384)/384,"same")));l=np.sqrt(np.maximum(1e-9,np.convolve(y*y,np.ones(5760)/5760,"same")))
     return y*filtre(np.clip((v/l)**.25,.85,1.22),0,40,1)
+def egaliser(y):
+    """volume constant : remonte les passages trop bas (pas de chuchotement), retient les trop forts, sans toucher aux silences"""
+    e=np.sqrt(np.maximum(1e-9,filtre(y*y,0,2.5,1)));on=e>.12*np.percentile(e,95);c=np.percentile(e[on],60);g=np.where(on,np.clip((c/e)**.75,.55,2.6),1.)
+    return y*np.clip(filtre(g-1,0,4,1)+1,.5,2.6)
 def parler(d,gr,nomv):
     global MODELE,OREILLE,MOTEUR
     from faster_whisper import WhisperModel
@@ -192,7 +196,7 @@ def melanger(d,gr,dst,P,S,fx,t,bilan):
     fin=t+1.1;N=int(fin*HR);v=np.zeros(N)
     # une émotion = un volume : on se penche pour le mystère, on lâche tout pour la révélation
     J=[k for q in d["scenes"] for i,k in enumerate(q.get("ton",[])) if i==0 or q["ton"][i-1]!=k];J=J if len(J)==len(P) else [None]*len(P)
-    for (a,y),k in zip(P,J):y=monter(y*(.10/max(.01,np.sqrt(np.mean(y[np.abs(y)>.02]**2)))));y=eclat(y) if d.get("eclat") else y;y=y*{"mystere":.74,"complice":.9,"accroche":1.06,"choc":1.28}.get(k,1);i=int(a*HR);v[i:i+len(y)]+=y[:N-i]
+    for (a,y),k in zip(P,J):y=monter(y*(.10/max(.01,np.sqrt(np.mean(y[np.abs(y)>.02]**2)))));y=eclat(y) if d.get("eclat") else y;y=egaliser(y) if d.get("stable") else y;y=y*{"mystere":.74,"complice":.9,"accroche":1.06,"choc":1.28}.get(k,1);i=int(a*HR);v[i:i+len(y)]+=y[:N-i]
     nf=int(fin*FPS);e=np.sqrt(np.maximum(0,filtre(v*v,0,12,1)));his=d.get("format")=="histoire";m=piste(d["musique"],fin,[(s["t"],q.get("tension",.5)) for s,q in zip(S,d["scenes"])],d.get("musique_force",1)) if d.get("musique") else (.62*musique(fin,gr,fin+9,fin) if his else .42*musique(fin,gr,S[1]["t"]+.12,S[-1]["t"]+.12))
     if his:
         # ton documentaire : pas de batterie, un coup grave à chaque chapitre et une pulsation lointaine

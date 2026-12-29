@@ -4,11 +4,11 @@
  "format": "histoire",
  "serie": "L'histoire de la bourse",
  "episode": 6,
- "voix": "voix/impact",
+ "voix": "voix/conteur",
  "musique": "tension.mp3",
  "musique_force": 2.1,
  "musique_retrait": 0.5,
- "debit": 1.06,
+ "debit": 1.12,
  "eclat": true,
  "legende": "1929. Pour gagner plus, ils ont acheté avec l'argent des autres. Voici ce qui s'est passé. Épisode 6.",
  "hashtags": [
@@ -38,7 +38,7 @@
    "titre": "Dix dollars pour en jouer cent",
    "say": [
     "1929. Tu as 10 dollars en poche, et tu peux acheter 100 dollars d'actions !",
-    "Ça semblait génial… Ça a tout fait exploser."
+    "Ça semblait génial. Ça a tout fait exploser."
    ],
    "at": [
     0
@@ -80,10 +80,6 @@
      "t": "Wall Street",
      "s": "1929"
     }
-   ],
-   "ton": [
-    "accroche",
-    "mystere"
    ]
   },
   {
@@ -93,8 +89,8 @@
    "chapitre": "Les années folles",
    "titre": "Tout le monde achète",
    "say": [
-    "Pendant des années, la bourse américaine ne fait presque que monter !",
-    "On achète sans réfléchir. Et surtout… on achète à crédit.",
+    "Pendant des années, la bourse américaine ne fait presque que monter.",
+    "On achète sans réfléchir. Et surtout, on achète à crédit.",
     "Tu mets souvent 10 %. Et le reste ? On te le prête."
    ],
    "at": [
@@ -130,11 +126,6 @@
       -14
      ]
     }
-   ],
-   "ton": [
-    "accroche",
-    "mystere",
-    "complice"
    ]
   },
   {
@@ -145,8 +136,8 @@
    "titre": "Le calcul qui fait rêver",
    "say": [
     "Si l'action monte de 10 %, tes 100 dollars deviennent 110. Tu rembourses 90. Il te reste 20 : tu as doublé !",
-    "Mais si elle baisse de 10 % ? Tes 100 dollars deviennent 90. Et tu dois rembourser… 90.",
-    "Il te reste zéro !"
+    "Mais si elle baisse de 10 % ? Tes 100 dollars deviennent 90. Et tu dois rembourser 90.",
+    "Il te reste zéro."
    ],
    "at": [
     0,
@@ -182,11 +173,6 @@
       18
      ]
     }
-   ],
-   "ton": [
-    "accroche",
-    "mystere",
-    "choc"
    ]
   },
   {
@@ -196,8 +182,8 @@
    "chapitre": "Octobre 1929",
    "titre": "La chaîne",
    "say": [
-    "Le 24 octobre 1929, c'est la panique ! Le 29, 16 millions d'actions changent de main, en un seul jour !",
-    "Chaque baisse oblige des gens à vendre. Et chaque vente… fait baisser encore."
+    "Le 24 octobre 1929, c'est la panique ! Le 29, 16 millions d'actions changent de main en un seul jour.",
+    "Chaque baisse oblige des gens à vendre. Et chaque vente fait baisser encore."
    ],
    "at": [
     0,
@@ -210,11 +196,7 @@
      "c": "rouge"
     }
    ],
-   "holo": "dominos",
-   "ton": [
-    "choc",
-    "mystere"
-   ]
+   "holo": "dominos"
   },
   {
    "type": "histoire",
@@ -272,11 +254,6 @@
       0
      ]
     }
-   ],
-   "ton": [
-    "mystere",
-    "choc",
-    "choc"
    ]
   },
   {
@@ -319,10 +296,6 @@
       0
      ]
     }
-   ],
-   "ton": [
-    "mystere",
-    "accroche"
    ]
   },
   {
@@ -333,7 +306,7 @@
    "titre": "La leçon de 1929",
    "say": [
     "Tu vois, celui qui avait acheté avec son propre argent, lui, pouvait attendre.",
-    "Celui qui avait emprunté… n'avait plus le choix.",
+    "Celui qui avait emprunté n'avait plus le choix.",
     "Ça s'appelle l'effet de levier. Il multiplie tout. Même les erreurs !"
    ],
    "at": [
@@ -357,11 +330,6 @@
       0
      ]
     }
-   ],
-   "ton": [
-    "complice",
-    "complice",
-    "complice"
    ]
   },
   {
@@ -384,11 +352,8 @@
      "s": "L'idée la plus moquée"
     }
    ],
-   "holo": "dominos",
-   "ton": [
-    "complice",
-    "accroche"
-   ]
+   "holo": "dominos"
   }
- ]
+ ],
+ "stable": true
 }
