@@ -234,6 +234,11 @@ def main(src,dst):
     try:c,V=pickle.load(open(F,"rb"))
     except Exception:c=V=None
     if c!=cle:V=parler(d,gr,nomv);pickle.dump((cle,V),open(F,"wb"))
+    if len(V[0])==len(V[1]):
+        # l'oreille situe parfois trop tard le premier mot d'une scène : la voix, elle, commence dès le début du bloc
+        for (a,_),q in zip(V[0],V[1]):
+            p=q["phrases"][0];m=p["mots"][0];x=a+.03
+            if x<m[1]<x+1.6:p["d"]+=p["t"]-x;p["t"]=x;m[1]=round(x,3)
     if d.get("debit"):V=presser(V,d["debit"])
     melanger(d,gr,dst,*V)
 main(*sys.argv[1:3])
