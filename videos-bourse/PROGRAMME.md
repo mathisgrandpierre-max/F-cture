@@ -3,11 +3,11 @@ Une ligne = une série de 10. Prends la première ligne qui n'est pas marquée �
 
 
 ## Histoires (le programme en cours)
-Une ligne = un épisode, dans l'ordre. Chacun raconte une histoire vraie et fait comprendre UNE notion. Marque « fait » après la fabrication, et vérifie chaque fait la nuit même. Après la liste : prends une notion des séries ci-dessous et trouve l'histoire vraie qui l'explique.
+Une ligne = un épisode, dans l'ordre, au format « keynote » depuis le 31/12. Chacun raconte une histoire vraie et fait comprendre UNE notion. Marque « fait » après la fabrication, et vérifie chaque fait la nuit même. Après la liste : prends une notion des séries ci-dessous et trouve l'histoire vraie qui l'explique.
 - Saison 1, **faite** : 1 première action (action), 2 tulipes (bulle), 3 John Law (monnaie et confiance), 4 Newton (FOMO), 5 Wall Street (frais et règles), 6 krach de 1929 (levier), 7 fonds indiciel (diversification)
 - 8 Charles Ponzi, 1920 (reconnaître une arnaque)
 - 9 Allemagne, 1923 (inflation)
-- 10 lundi noir, 19 octobre 1987, **fait** (format documentaire : indice, volatilité, liquidité, marché baissier)
+- 10 lundi noir, 19 octobre 1987, **fait** (documentaire, puis keynote : indice, volatilité, liquidité, marché baissier)
 - 11 choc pétrolier, 1973 (énergie, inflation et bourse)
 - 12 bulle internet, 2000 (prix et bénéfices)
 - 13 la vente à découvert de 1609, Isaac Le Maire (parier sur la baisse)

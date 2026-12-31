@@ -1,5 +1,5 @@
 # Fabriquer une série de 10 vidéos
-**Depuis le 26/12, TOUTES les nouvelles vidéos sont au format « histoire » (section du bas).** Les étapes 2 à 6 ci-dessous, « Un script » et « Image » décrivent l'ancien format, gardé pour mémoire : ne l'utilise plus. Rythme : une vidéo par jour à 19 h (Paris), séries de 7 épisodes soignés. Restent valables : l'écriture, « Apprendre des résultats » et les règles.
+**Depuis le 31/12, TOUTES les nouvelles vidéos sont au format « keynote » (dernière section).** Les formats « histoire » (hologramme) et « documentaire » (personnages) ne servent plus à fabriquer ; leurs règles d'écriture, de voix, de musique et de vérification des faits restent valables. Les étapes 2 à 6 ci-dessous, « Un script » et « Image » décrivent l'ancien format, gardé pour mémoire : ne l'utilise plus. Rythme : une vidéo par jour à 19 h (Paris), séries de 7 épisodes soignés. Restent valables : l'écriture, « Apprendre des résultats » et les règles.
 Une nouvelle série se fabrique seulement quand les 10 vidéos précédentes sont toutes publiées. Avant d'écrire, on lit les statistiques et on en tire des leçons (voir « Apprendre des résultats »).
 Public : débutants francophones sur TikTok. But : une idée par vidéo, comprise en 40 à 60 secondes. Contenu éducatif, jamais un conseil.
 
@@ -54,7 +54,7 @@ Mesures disponibles par vidéo : vues, personnes touchées, durée moyenne regar
 - Ne mets aucune information personnelle dans les scripts : ce dépôt est public.
 
 ## Format « histoire » (mini-documentaire, 75 à 150 secondes)
-Format unique depuis le 26/12. Modèles : `histoires/01-premiere-action.json` à `07-fonds-indiciel.json`. Sujets et ordre : « Histoires » dans `PROGRAMME.md`. Le premier mot de la vidéo doit déjà intriguer : pas d'introduction. Une histoire vraie, un personnage, une seule notion à retenir, un épisode d'une série.
+Remplacé le 31/12 par le format « keynote » (image), l'écriture reste valable. Modèles : `histoires/01-premiere-action.json` à `07-fonds-indiciel.json`. Sujets et ordre : « Histoires » dans `PROGRAMME.md`. Le premier mot de la vidéo doit déjà intriguer : pas d'introduction. Une histoire vraie, un personnage, une seule notion à retenir, un épisode d'une série.
 - Fabriquer : `bash installer.sh`, puis `bash fabriquer-histoire.sh histoires/NN-nom.json <dossier> [ouest est sud nord ...]` (rectangles de carte à montrer de très près ; `PLANCHES=1` pour s'arrêter à l'image de contrôle). Compte 10 à 20 minutes par épisode, un seul à la fois, en arrière-plan : programme chaque épisode dès qu'il est prêt.
 - Contrôles avant de publier : regarder `planche.jpg` en entier, lire les alertes de fidélité de la voix, `ffprobe` (1080x1920, du son), et regarder 6 images de la vidéo finie.
 - Carte : regarde une image de chaque plan rapproché (« carte.py … image T »). Une distance dont log2(d × 1,15) a une partie décimale entre 0,32 et 0,68 tombe entre deux tailles de points et les déforme : décale-la un peu.
@@ -81,11 +81,16 @@ Demandé le 31/12 : noir, bleu nuit, blanc, touches de vert, personnages illustr
 - Zone utile pour TikTok : entre y = 230 et 1370, sous-titres à 1478.
 
 ## Format « keynote » (motion design typographique, environ 70 secondes)
-Demandé le 31/12 (« motion design de meilleure qualité » dans le style d'une vidéo de référence). Le texte dit apparaît mot à mot en grand, le mot clé est entouré d'un trait néon, les fonds alternent (nuit, clair, vert, bleu), les objets sont des cartes et des appareils inclinés en 3D. Aucun personnage dessiné. Modèle : `keynote/01-lundi-noir.json` (texte, sources, bruitages) et `keynote/01-lundi-noir.js` (une fonction par scène, même `nom`, même ordre).
+Format unique depuis le 31/12 : validé pour tous les prochains épisodes. Le texte dit apparaît mot à mot en grand, le mot clé est entouré d'un trait néon, les fonds alternent (nuit, clair, vert, bleu), les objets sont des cartes et des appareils inclinés en 3D. Aucun personnage dessiné. Modèle : `keynote/01-lundi-noir.json` (texte, sources, bruitages) et `keynote/01-lundi-noir.js` (une fonction par scène, même `nom`, même ordre).
 - Fabriquer : `bash installer.sh`, puis `bash fabriquer-keynote.sh keynote/NN-nom.json <dossier>`. Reprendre le style, jamais le texte, le logo ni les images de la référence.
 - `scene(nom, thème, passage, q => { … return (u, t) => { … } })` : thèmes `nuit clair vert bleu`, passages `zoom recul droite haut bas`. Changer de thème à chaque scène. `u` = secondes depuis le début de la scène.
 - `texte(q, phrase, premierMot, ['ligne', 'avec [mot clé]'], {y, z, fin})` : les mots doivent être exactement ceux de `say`. `_` = espace insécable (`22,6_%`, `nom_?`). Deux ou trois lignes, 20 signes au plus, un ou deux mots clés.
 - `quand(S, phrase, 'mot', n)` donne l'instant où un mot est dit. Jamais de secondes écrites à la main pour un événement.
 - `pose(élément, {x, y, z, rx, ry, rz, s, o, b})` place par le centre ; `z` règle aussi l'ordre d'affichage. `res(secondes)` = ressort, `ex` et `io3` = courbes de mouvement, `courbe`, `rouleau` (compteur), `terme` (pastille « Mot à retenir »).
 - Tout doit dépendre du temps seulement (pas de transition CSS ni de `Math.random`) : le flou de mouvement calcule jusqu'à 8 vues par image.
+- Durée : 60 à 120 secondes, 10 à 14 scènes. Accroche dans les 3 premières secondes, histoire vraie, 3 ou 4 mots de Bourse définis simplement, résumé, question finale, puis la signature Déclic Bourse (reprendre la scène `fin` du modèle).
+- Chaque épisode a ses propres images : invente les objets qui racontent son histoire, ne recopie pas les scènes du modèle, sauf la signature. Un exemple ou un tracé inventé est signalé à l'image.
+- `fiche` (`retenir`, `question`, `reponse`) est obligatoire : l'appli en a besoin.
+- Temps : environ 15 minutes de voix et 20 de rendu par épisode, plus l'écriture. Un seul à la fois. Sans attendre la voix, on règle les images avec un `temps.json` provisoire (mêmes clés : `fin`, `images`, `scenes[].t, fin, phrases[].t, d, mots[[mot, début, fin]]`).
+- Contrôles : regarder la planche, puis `node keynote.mjs script.json dossier image T fichier.jpg` en taille réelle pour deux ou trois scènes. Défauts déjà vus : texte trop large (signalé dans le terminal), élément qui dépasse à droite, objet qui cache une courbe, scène vide au début, signature trop courte.
 - `"generique": 2.2` allonge la fin pour la signature.

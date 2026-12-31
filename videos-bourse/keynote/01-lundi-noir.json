@@ -26,6 +26,11 @@
   "16/03/2020 (-12,93 %) et 28/10/1929 (-12,82 %) — https://abc7news.com/post/here-are-worst-days-history-us-stock-market/16140269/",
   "Clôtures du Dow Jones — https://www.davemanuel.com/dow-jones-historical-data.php"
  ],
+ "fiche": {
+  "retenir": "Un prix en Bourse, c'est ce que le prochain acheteur accepte de payer. Quand presque tout le monde vend en même temps, la liquidité disparaît et le prix chute.",
+  "question": "Que veut dire « liquidité » ?",
+  "reponse": "La facilité à acheter ou à vendre vite sans faire bouger le prix."
+ },
  "scenes": [
   {
    "type": "histoire",
