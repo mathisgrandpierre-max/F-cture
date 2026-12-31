@@ -26,11 +26,11 @@ accroche(u,S,d,t){const soir=mot(S,0,'Lundi',2),reste=mot(S,0,'774'),v=mot(S,1),
  for(let i=0;i<13;i++)immeuble(40+i*85,1330,74,190+alea(i+5)*330,teinte(N2,'#050913',.35+.25*n),{k:i,lum:'#7FA0DE'});c.fillStyle=degr(0,1000,0,1340,[0,'rgba(5,9,19,0)'],[1,'#050913']);c.fillRect(0,1000,W,330);c.fillStyle='#050913';c.fillRect(0,1326,W,600);
  avec(1-p2,()=>{txt(n<.5?'LUNDI MATIN':'LUNDI SOIR',90,330,40,{al:'left',c:VE,g:'SemiBold',e:5});const val=mix(1000,774,io(ph(u,soir+.2,reste-soir+.2)));en(84,488,1+.05*Math.sin(cl(ph(u,reste,.5))*PI),0,()=>txt(fr(val)+' $',0,0,168,{al:'left',e:-7}));txt('en grandes valeurs américaines',92,553,34,{al:'left',c:'#B7C7E2',g:'Medium'})});
  // pile de 31 billets : 7 s'envolent, soit 22,6 %
- const N=31;for(let i=0;i<N;i++){const parti=i>=N-7,k=parti?ph(u,soir+.35+(N-i)*.13,1.5):0,a=1-ph(k,.6,.35),q=res(ph(u,.05+i*.022,.5)),xx=745+alea(i)*14-7,yy=1290-i*17;if(k<=0)billet(xx,mix(yy-500,yy,ex(ph(u,.02+i*.022,.4))),270,(alea(i+9)-.5)*.05,q*(1-p2));else billet(xx+Math.sin(k*5+i)*110,yy-k*470,270*(1-.25*k),k*2.6*(i%2?1:-1),a*(1-p2))}
+ const N=31;for(let i=0;i<N;i++){const parti=i>=N-7,k=parti?ph(u,soir+.35+(N-i)*.13,1.5):0,a=1-ph(k,.6,.35),q=1,xx=745+alea(i)*14-7,yy=1290-i*17;if(k<=0)billet(xx,mix(yy-500,yy,1),270,(alea(i+9)-.5)*.05,q*(1-p2));else billet(xx+Math.sin(k*5+i)*110,yy-k*470,270*(1-.25*k),k*2.6*(i%2?1:-1),a*(1-p2))}
  // le personnage
  const e=ph(u,reste-.25,.35),choc=e>.4,px=mix(330,540,p2),sc=mix(3.5,4.1,p2),g=gens(1),lev=ex(e)*(1-p2),h=p2;halo(px,980,520*p2+1,VE,.16*p2);
  avec(p2,()=>{c.fillStyle=degr(0,300,0,1330,[0,'rgba(220,232,255,.17)'],[1,'rgba(220,232,255,.02)']);c.beginPath();c.moveTo(470,300);c.lineTo(610,300);c.lineTo(900,1330);c.lineTo(180,1330);c.fill()});
- perso({x:px,y:1345,s:sc,peau:'#E3B08A',chev:'#1B2133',coupe:'raie',veste:'#2B4C8C',cravate:VE,expr:p2>.5?'inquiet':choc?'choc':'content',rx:p2>.5?Math.sin(t*2.2)*1.0:.9,clign:(t%2.9)<.1,tete:p2*Math.sin(t*2.2)*.08,rebond:Math.sin(t*3)*.6+.6,bg:[mix(.16,.5,h)+lev*2.1,mix(.1,1.75,h)+lev*2.0],bd:[mix(.16,.5,h)+lev*2.1,mix(.1,1.75,h)+lev*2.0]});
+ perso({x:px,y:1345,s:sc,peau:'#E3B08A',chev:'#1B2133',coupe:'raie',veste:'#2B4C8C',cravate:VE,expr:p2>.5?'inquiet':choc?'choc':'content',rx:p2>.5?Math.sin(t*2.2)*1.0:.9,clign:((t+1.2)%2.9)<.1,tete:p2*Math.sin(t*2.2)*.08,rebond:Math.sin(t*3)*.6+.6,bg:[mix(.16,.5,h)+lev*2.1,mix(.1,1.75,h)+lev*2.0],bd:[mix(.16,.5,h)+lev*2.1,mix(.1,1.75,h)+lev*2.0]});
  if(u>v)avec(ph(u,v,.3),()=>{{}});
  if(u>ou){monte('Où est passé',540,420,104,u-ou,{max:900});monte('l\'argent ?',540,540,132,u-ou-.35,{c:VE,max:900})}
 },
