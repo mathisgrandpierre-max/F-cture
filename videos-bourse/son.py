@@ -193,7 +193,7 @@ def parler(d,gr,nomv):
         t+=.34;S.append({"t":deb-.12 if si else 0,"phrases":ph,"items":it})
     return P,S,fx,t,bilan
 def melanger(d,gr,dst,P,S,fx,t,bilan):
-    fin=t+1.1;N=int(fin*HR);v=np.zeros(N)
+    fin=t+1.1+d.get("generique",0);N=int(fin*HR);v=np.zeros(N)
     # une émotion = un volume : on se penche pour le mystère, on lâche tout pour la révélation
     J=[k for q in d["scenes"] for i,k in enumerate(q.get("ton",[])) if i==0 or q["ton"][i-1]!=k];J=J if len(J)==len(P) else [None]*len(P)
     for (a,y),k in zip(P,J):y=monter(y*(.10/max(.01,np.sqrt(np.mean(y[np.abs(y)>.02]**2)))));y=eclat(y) if d.get("eclat") else y;y=egaliser(y) if d.get("stable") else y;y=y*{"mystere":.74,"complice":.9,"accroche":1.06,"choc":1.28}.get(k,1);i=int(a*HR);v[i:i+len(y)]+=y[:N-i]

@@ -1,0 +1,227 @@
+{
+ "id": "keynote-01-lundi-noir",
+ "titre": "Où est passé l'argent ?",
+ "format": "histoire",
+ "voix": "voix/conteur",
+ "stable": true,
+ "eclat": true,
+ "debit": 1.14,
+ "generique": 2.2,
+ "musique": "revelation.mp3",
+ "musique_force": 1.25,
+ "musique_retrait": 0.5,
+ "legende": "Le 19 octobre 1987, la Bourse américaine perd 22,6 % en un seul jour. Alors, où est passé l'argent ? 4 mots de la Bourse à retenir. Contenu éducatif, pas un conseil d'investissement.",
+ "hashtags": [
+  "bourse",
+  "finance",
+  "motiondesign",
+  "economie",
+  "apprendresurtiktok"
+ ],
+ "chiffres_reels": true,
+ "sources": [
+  "Réserve fédérale, M. Carlson (2007) — https://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf",
+  "Federal Reserve History — https://www.federalreservehistory.org/essays/stock_market_crash_of_1987",
+  "Record : Guinness — https://www.guinnessworldrecords.com/world-records/68807-largest-percentage-fall-on-the-dow-jones-industrial-average-in-one-day (la baisse de 24 % parfois citée pour le 12/12/1914 vient d'un changement de calcul de l'indice)",
+  "16/03/2020 (-12,93 %) et 28/10/1929 (-12,82 %) — https://abc7news.com/post/here-are-worst-days-history-us-stock-market/16140269/",
+  "Clôtures du Dow Jones — https://www.davemanuel.com/dow-jones-historical-data.php"
+ ],
+ "scenes": [
+  {
+   "type": "histoire",
+   "nom": "solde",
+   "tension": 0.6,
+   "say": [
+    "Lundi matin, tu as 1 000 dollars en Bourse.",
+    "Lundi soir, il t'en reste 774."
+   ],
+   "sons": [
+    ["chute", 1, "soir", 0],
+    ["impact", 1, "774", 0.02]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "vol",
+   "tension": 0.5,
+   "say": [
+    "Personne ne t'a rien volé.",
+    "Alors, où est passé l'argent ?"
+   ],
+   "sons": [
+    ["souffle", 0, null, -0.42],
+    ["bulle", 0, "rien", 0],
+    ["bulle", 0, "rien", 0.13],
+    ["bulle", 0, "rien", 0.26],
+    ["tac", 1, null, 0.0],
+    ["neon", 1, "argent", 0.1]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "krach",
+   "tension": 1.0,
+   "say": [
+    "19 octobre 1987.",
+    "La Bourse américaine perd 22,6 % en un seul jour.",
+    "C'est encore le record."
+   ],
+   "sons": [
+    ["souffle", 0, null, -0.42],
+    ["neon", 0, "1987", 0.1],
+    ["chute", 1, null, 0.1],
+    ["impact", 1, "22", 0.05],
+    ["tac", 2, null, 0.05],
+    ["neon", 2, "record", 0.1]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "vendre",
+   "tension": 0.9,
+   "say": [
+    "Ce jour-là, presque tout le monde veut vendre.",
+    "En même temps."
+   ],
+   "sons": [
+    ["souffle", 0, null, -0.42],
+    ["clic", 0, "jour", 0],
+    ["clic", 0, "presque", 0],
+    ["clic", 0, "tout", 0],
+    ["clic", 0, "monde", 0],
+    ["clic", 0, "veut", 0],
+    ["clic", 0, "vendre", 0],
+    ["clic", 0, "vendre", 0.16],
+    ["impact", 1, "meme", 0]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "boucle",
+   "tension": 0.9,
+   "say": [
+    "Des programmes vendent dès que le prix baisse.",
+    "Donc le prix baisse. Donc ils vendent encore."
+   ],
+   "sons": [
+    ["souffle", 0, null, -0.42],
+    ["bulle", 0, "vendent", -0.2],
+    ["souffle", 0, "baisse", -0.3],
+    ["souffle", 1, null, -0.2],
+    ["souffle", 1, "vendent", -0.3],
+    ["monte", 1, "encore", -0.1]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "carnet",
+   "tension": 0.8,
+   "say": [
+    "Et en face ? Presque plus d'acheteurs."
+   ],
+   "sons": [
+    ["souffle", 0, null, -0.42],
+    ["griffe", 0, "presque", 0],
+    ["tac", 0, "acheteurs", 0.1]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "liquidite",
+   "tension": 0.6,
+   "say": [
+    "Ça porte un nom : la liquidité.",
+    "C'est pouvoir vendre vite, sans casser le prix.",
+    "Pense à une salle de cinéma. Si tout le monde court vers la même porte, ça bloque."
+   ],
+   "sons": [
+    ["souffle", 0, null, -0.42],
+    ["mot", 0, "liquidite", 0],
+    ["neon", 1, "vite", 0.1],
+    ["foule", 2, "court", -0.4],
+    ["tonnerre", 2, "bloque", 0]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "volatilite",
+   "tension": 0.8,
+   "say": [
+    "Et quand les prix partent dans tous les sens ?",
+    "C'est la volatilité."
+   ],
+   "sons": [
+    ["souffle", 0, null, -0.42],
+    ["griffe", 0, "partent", -0.05],
+    ["mot", 1, "volatilite", 0]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "baissier",
+   "tension": 0.8,
+   "say": [
+    "Au moins 20 % de chute depuis le sommet ?",
+    "On parle de marché baissier."
+   ],
+   "sons": [
+    ["souffle", 0, null, -0.42],
+    ["chute", 0, "chute", -0.1],
+    ["bulle", 0, "sommet", 0],
+    ["mot", 1, "baissier", 0]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "argent",
+   "tension": 0.5,
+   "say": [
+    "Alors, où est passé l'argent ? Nulle part.",
+    "Un prix, ce n'est pas un tas de billets.",
+    "C'est ce que le prochain acheteur accepte de payer."
+   ],
+   "sons": [
+    ["souffle", 0, null, -0.42],
+    ["impact", 0, "nulle", 0],
+    ["souffle", 1, "billets", 0],
+    ["bulle", 2, "acheteur", -0.5],
+    ["bulle", 2, "acheteur", 0.05],
+    ["bulle", 2, "payer", -0.1]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "retour",
+   "tension": 0.7,
+   "say": [
+    "Un indice, c'est la moyenne d'un groupe d'entreprises.",
+    "Celui-ci a mis moins de deux ans à remonter.",
+    "Après 1929 ? Il avait fallu 25 ans."
+   ],
+   "sons": [
+    ["souffle", 0, null, -0.42],
+    ["mot", 0, "indice", 0],
+    ["neon", 1, "moins", 0.1],
+    ["monte", 2, "25", -0.95],
+    ["tac", 2, "25", 0.1]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "fin",
+   "tension": 0.7,
+   "say": [
+    "Et toi, ce lundi-là ?",
+    "Tu aurais vendu, ou attendu ?"
+   ],
+   "sons": [
+    ["souffle", 0, null, -0.42],
+    ["clic", 1, "vendu", 0],
+    ["clic", 1, "attendu", 0],
+    ["monte", 1, "attendu", 0.35],
+    ["impact", 1, "attendu", 1.4],
+    ["mot", 1, "attendu", 1.75]
+   ]
+  }
+ ]
+}

@@ -25,6 +25,11 @@ def mot():
     for f,k in((587.3,0),(880,.09)):t=x(1.2);s=(np.sin(2*np.pi*f*t)+.25*np.sin(4*np.pi*f*t))*np.exp(-t/.3)*np.minimum(1,t/.004);i=int(k*SR);o[i:i+len(s)]+=s
     return o*.055
 def griffe():t=x(.5);return bande(R.standard_normal(len(t)),700,5200)*np.interp(t,[0,.12,.5],[0,1,0])*.26
+def souffle():t=x(.75);z=R.standard_normal(len(t));e=np.interp(t,[0,.42,.75],[0,1,0])**1.6;return (bande(z,250,1400)*np.interp(t,[0,.42,.75],[1,.4,1])+bande(z,900,5200)*np.interp(t,[0,.42,.75],[.1,.9,.2]))*e*.26
+def neon():t=x(1.1);return sum(a*np.sin(2*np.pi*f*t)*np.exp(-t/d) for f,a,d in((1174.7,1,.28),(1760,.6,.22),(2349.3,.35,.16)))*np.minimum(1,t/.006)*.034
+def bulle():t=x(.16);return np.sin(2*np.pi*np.cumsum(380+900*t/.16)/SR)*np.exp(-t/.045)*np.minimum(1,t/.004)*.13
+def clic():t=x(.05);return bande(R.standard_normal(len(t)),1500,7000)*np.exp(-t/.006)*.30
+def monte():t=x(1.1);return bande(R.standard_normal(len(t)),500,6500)*(t/1.1)**2.6*.20
 def tac():t=x(.12);return np.sin(2*np.pi*(150*t+3*(1-np.exp(-t/.01))))*np.exp(-t/.025)*.2
 V=np.sqrt(np.convolve(np.mean(y,0)**2,np.ones(SR)/SR,"same").mean())
 for s,S in zip(d["scenes"],T["scenes"]):

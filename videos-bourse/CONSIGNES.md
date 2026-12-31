@@ -79,3 +79,13 @@ Demandé le 31/12 : noir, bleu nuit, blanc, touches de vert, personnages illustr
 - Bruitages : `"sons": [[nom, phrase, mot ou null, décalage]]`, noms dans `documentaire-son.py`.
 - Pas de rouge : la hausse est verte, la baisse blanche. Un chiffre ou un tracé inventé est signalé à l'image.
 - Zone utile pour TikTok : entre y = 230 et 1370, sous-titres à 1478.
+
+## Format « keynote » (motion design typographique, environ 70 secondes)
+Demandé le 31/12 (« motion design de meilleure qualité » dans le style d'une vidéo de référence). Le texte dit apparaît mot à mot en grand, le mot clé est entouré d'un trait néon, les fonds alternent (nuit, clair, vert, bleu), les objets sont des cartes et des appareils inclinés en 3D. Aucun personnage dessiné. Modèle : `keynote/01-lundi-noir.json` (texte, sources, bruitages) et `keynote/01-lundi-noir.js` (une fonction par scène, même `nom`, même ordre).
+- Fabriquer : `bash installer.sh`, puis `bash fabriquer-keynote.sh keynote/NN-nom.json <dossier>`. Reprendre le style, jamais le texte, le logo ni les images de la référence.
+- `scene(nom, thème, passage, q => { … return (u, t) => { … } })` : thèmes `nuit clair vert bleu`, passages `zoom recul droite haut bas`. Changer de thème à chaque scène. `u` = secondes depuis le début de la scène.
+- `texte(q, phrase, premierMot, ['ligne', 'avec [mot clé]'], {y, z, fin})` : les mots doivent être exactement ceux de `say`. `_` = espace insécable (`22,6_%`, `nom_?`). Deux ou trois lignes, 20 signes au plus, un ou deux mots clés.
+- `quand(S, phrase, 'mot', n)` donne l'instant où un mot est dit. Jamais de secondes écrites à la main pour un événement.
+- `pose(élément, {x, y, z, rx, ry, rz, s, o, b})` place par le centre ; `z` règle aussi l'ordre d'affichage. `res(secondes)` = ressort, `ex` et `io3` = courbes de mouvement, `courbe`, `rouleau` (compteur), `terme` (pastille « Mot à retenir »).
+- Tout doit dépendre du temps seulement (pas de transition CSS ni de `Math.random`) : le flou de mouvement calcule jusqu'à 8 vues par image.
+- `"generique": 2.2` allonge la fin pour la signature.
