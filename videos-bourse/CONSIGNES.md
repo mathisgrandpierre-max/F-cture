@@ -69,3 +69,13 @@ Format unique depuis le 26/12. Modèles : `histoires/01-premiere-action.json` à
 - Musique : `"musique"` = `tension.mp3` ou `revelation.mp3` (vrai rythme, grosse basse, batterie, environ 145 battements par minute), avec `"musique_force": 1.35` et `"musique_retrait": 0.5` pour qu’elle s’entende bien sous la voix. Créées avec ACE-Step 1.5 (MIT). Alterner. `mystere` et `enquete` sont trop calmes.
 - Chaque date, nom et chiffre est confirmé par deux sources sérieuses. Ce qui est contesté est retiré ou présenté comme tel. Un tracé inventé est signalé à l'image. Les faits sombres ne sont pas effacés.
 - Légende : ajouter « Relief : Terrain Tiles (Mapzen), Natural Earth ».
+
+## Format « documentaire » (motion design illustré, environ 2 minutes)
+Demandé le 31/12 : noir, bleu nuit, blanc, touches de vert, personnages illustrés, bougies, 3 à 5 mots de vocabulaire. Modèle : `documentaires/01-lundi-noir.json` (texte, sources, bruitages) et `documentaires/01-lundi-noir.mjs` (une fonction d'animation par scène, même `nom`).
+- Fabriquer : `bash installer.sh`, puis `bash fabriquer-documentaire.sh documentaires/NN-nom.json <dossier>`. La voix prend 30 à 40 minutes, l'image quelques minutes.
+- Structure : accroche (0-10 s, une question), histoire, fiches de vocabulaire (mot, définition, animation, exemple), explication, résumé et question.
+- Les animations se calent sur les mots dits : `mot(S, phrase, 'mot', n)` donne l'instant du n-ième mot de la phrase. Jamais de secondes écrites à la main.
+- Boîte à outils (`documentaire-outils.mjs`) : `perso` (personnage articulé : bras, jambes, expression, regard, de dos), `gens(i)` (tenue au hasard), `marche`, `Trois` (boîtes et bougies 3D), `bougie`, `fiche` (mot n sur 4), `etiquette`, `monte` (texte animé), `verre` (panneau), `fond`.
+- Bruitages : `"sons": [[nom, phrase, mot ou null, décalage]]`, noms dans `documentaire-son.py`.
+- Pas de rouge : la hausse est verte, la baisse blanche. Un chiffre ou un tracé inventé est signalé à l'image.
+- Zone utile pour TikTok : entre y = 230 et 1370, sous-titres à 1478.

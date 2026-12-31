@@ -1,0 +1,194 @@
+{
+ "id": "documentaire-01-lundi-noir",
+ "titre": "Le lundi où la Bourse s'est effondrée",
+ "format": "histoire",
+ "serie": "Les histoires de la Bourse",
+ "episode": 8,
+ "voix": "voix/conteur",
+ "stable": true,
+ "eclat": true,
+ "debit": 1.12,
+ "musique": "tension.mp3",
+ "musique_force": 1.2,
+ "musique_retrait": 0.55,
+ "legende": "Le 19 octobre 1987, la Bourse américaine perd 22,6 % en une seule journée. Pourquoi ? Et surtout : où est passé l'argent ? 4 mots de la Bourse à retenir. Contenu éducatif, pas un conseil d'investissement.",
+ "hashtags": [
+  "bourse",
+  "histoire",
+  "economie",
+  "finance",
+  "apprendresurtiktok"
+ ],
+ "fiche": {
+  "retenir": "Un prix en Bourse, c'est ce que le prochain acheteur accepte de payer. Quand presque tout le monde vend en même temps, la liquidité disparaît et le prix chute.",
+  "question": "Que veut dire « liquidité » ?",
+  "reponse": "La facilité à acheter ou à vendre vite sans faire bouger le prix."
+ },
+ "chiffres_reels": true,
+ "sources": [
+  "Réserve fédérale, M. Carlson, A Brief History of the 1987 Stock Market Crash (2007) — https://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf",
+  "Federal Reserve History, Stock Market Crash of 1987 — https://www.federalreservehistory.org/essays/stock_market_crash_of_1987",
+  "Federal Register, règle 80B du NYSE adoptée en octobre 1988 — https://www.federalregister.gov/documents/2011/10/04/2011-25525/self-regulatory-organizations-new-york-stock-exchange-llc-notice-of-filing-of-proposed-rule-change",
+  "Clôtures du Dow Jones — https://www.davemanuel.com/dow-jones-historical-data.php"
+ ],
+ "scenes": [
+  {
+   "type": "histoire",
+   "nom": "accroche",
+   "tension": 0.7,
+   "say": [
+    "Imagine. Lundi matin, tu as 1 000 dollars en Bourse. Lundi soir, il t'en reste 774.",
+    "Personne ne t'a rien volé. Alors, où est passé l'argent ?"
+   ],
+   "sons": [
+    ["mot", 1, "Alors", 0]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "newyork",
+   "tension": 0.5,
+   "say": [
+    "New York, 19 octobre 1987.",
+    "Depuis cinq ans, la Bourse grimpe. Mais là, en trois jours, elle vient de perdre plus de 10 %.",
+    "Tout le week-end, l'inquiétude monte."
+   ],
+   "sons": [
+    ["tac", 1, "10", 0]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "cloche",
+   "tension": 0.9,
+   "say": [
+    "Lundi, la cloche sonne. Et presque tout le monde veut vendre, en même temps.",
+    "Chez les courtiers, ceux qui passent tes ordres, les téléphones sonnent dans le vide."
+   ],
+   "sons": [
+    ["cloche", 0, "cloche", -0.1],
+    ["foule", 0, "Et", 0],
+    ["telephone", 1, "téléphones", -0.3]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "machines",
+   "tension": 0.9,
+   "say": [
+    "Et il y a pire. Des programmes informatiques sont censés limiter les pertes.",
+    "Leur règle ? Quand le prix baisse, vendre. Donc le prix baisse encore. Donc ils vendent encore."
+   ],
+   "sons": [
+    ["tac", 1, "baisse", 0],
+    ["tac", 1, "vendre", 0]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "chute",
+   "tension": 1.0,
+   "say": [
+    "Le soir, le choc : moins 22,6 % en une seule journée.",
+    "Aujourd'hui encore, c'est le record."
+   ],
+   "sons": [
+    ["chute", 0, null, 0],
+    ["impact", 0, "moins", 0]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "indice",
+   "tension": 0.5,
+   "say": [
+    "Mais 22,6 % de quoi ? D'un indice boursier.",
+    "C'est comme la moyenne d'une classe. Sauf que les élèves sont des entreprises.",
+    "Ici, le Dow Jones : 30 géants américains."
+   ],
+   "sons": [
+    ["mot", 0, "indice", -0.05]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "volatilite",
+   "tension": 0.6,
+   "say": [
+    "Deuxième mot : la volatilité. C'est la force des vagues.",
+    "Mer calme, les prix bougent peu. Tempête, ils partent dans tous les sens.",
+    "Deux jours après le krach, l'indice reprend 10 % d'un coup !"
+   ],
+   "sons": [
+    ["mot", 0, "volatilité", -0.05],
+    ["tonnerre", 1, "Tempête", 0]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "liquidite",
+   "tension": 0.6,
+   "say": [
+    "Troisième mot : la liquidité. C'est pouvoir vendre vite, sans casser le prix.",
+    "Pense à un cinéma. En temps normal, tout le monde sort tranquillement.",
+    "Mais si toute la salle court vers la même porte, ça bloque. Ce lundi-là, la porte, c'était les acheteurs."
+   ],
+   "sons": [
+    ["mot", 0, "liquidité", -0.05],
+    ["foule", 2, null, 0]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "baissier",
+   "tension": 0.8,
+   "say": [
+    "Dernier mot : le marché baissier, ou {bear market|bère markette}. C'est une chute d'au moins 20 % depuis le sommet.",
+    "Son symbole, c'est l'ours, qui frappe de haut en bas."
+   ],
+   "sons": [
+    ["mot", 0, "marché", -0.05],
+    ["griffe", 1, "frappe", 0],
+    ["impact", 1, "frappe", 0.12]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "argent",
+   "tension": 0.5,
+   "say": [
+    "Alors, où est passé l'argent ? Nulle part.",
+    "Un prix en Bourse, ce n'est pas un tas de billets. C'est ce que le prochain acheteur accepte de payer.",
+    "Moins d'acheteurs, prix plus bas."
+   ],
+   "sons": [
+    ["mot", 1, "prochain", 0]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "retour",
+   "tension": 0.6,
+   "say": [
+    "Moins de deux ans plus tard, l'indice dépasse son ancien sommet.",
+    "Mais attention : après 1929, il avait fallu 25 ans. Rien n'est jamais garanti."
+   ],
+   "sons": [
+    ["tac", 1, "25", 0.2]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "fin",
+   "tension": 0.55,
+   "say": [
+    "Indice, volatilité, liquidité, marché baissier. Quatre mots, une histoire.",
+    "Et toi, ce lundi-là, tu aurais vendu, ou attendu ?"
+   ],
+   "sons": [
+    ["tac", 1, "vendu", 0],
+    ["tac", 1, "attendu", 0]
+   ]
+  }
+ ]
+}

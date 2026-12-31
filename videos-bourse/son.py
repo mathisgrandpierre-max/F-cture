@@ -151,7 +151,7 @@ def parler(d,gr,nomv):
     if "/" in nomv:
         # narrateur inventé (Qwen3-TTS, Apache 2.0) : voix/<nom>.wav est l'échantillon, voix/<nom>.txt ce qu'il dit
         from qwen_tts import Qwen3TTSModel
-        torch.set_num_threads(int(os.environ.get("FILS","4")));MOTEUR="qwen";MODELE=Qwen3TTSModel.from_pretrained(O+"/qwen-Base",device_map="cpu",dtype=torch.bfloat16);R=os.path.join(os.path.dirname(os.path.abspath(__file__)),nomv);voix=MODELE.create_voice_clone_prompt(ref_audio=R+".wav",ref_text=open(R+".txt",encoding="utf8").read().strip())
+        torch.set_num_threads(int(os.environ.get("FILS","4")));MOTEUR="qwen";MODELE=Qwen3TTSModel.from_pretrained(O+"/qwen-Base",device_map="cpu",dtype=torch.bfloat16 if re.search("amx_bf16|avx512_bf16",open("/proc/cpuinfo").read()) else torch.float32);R=os.path.join(os.path.dirname(os.path.abspath(__file__)),nomv);voix=MODELE.create_voice_clone_prompt(ref_audio=R+".wav",ref_text=open(R+".txt",encoding="utf8").read().strip())
         # tons joués : même voix, un échantillon par émotion (voix/<nom>-<ton>.wav)
         for tn in sorted({x for s in d["scenes"] for x in s.get("ton",[])}):
             TONS[tn]=MODELE.create_voice_clone_prompt(ref_audio=R+"-"+tn+".wav",ref_text=open(R+"-"+tn+".txt",encoding="utf8").read().strip());TONS[tn][0].ref_spk_embedding=voix[0].ref_spk_embedding
@@ -174,7 +174,7 @@ def parler(d,gr,nomv):
             tn=tons[bi]
             if tn and bi:t+={"choc":.42,"mystere":.3}.get(tn,.14)
             if tn=="choc":fx.append((t,"choc"))
-            y,M,q,ent=dire(bl,TONS.get(tn,voix),gr+si*10+bi,2 if tn else 1);P.append((t,y));L=len(y)/SR
+            y,M,q,ent=dire(bl,TONS.get(tn,voix),gr+si*10+bi,2 if tn else 1);P.append((t,y));L=len(y)/SR;print("  scène %d : %.1f s de voix, %.0f %% fidèle"%(si+1,L,q*100),flush=True)
             if q<.93:bilan.append("  %s scène %d : %.0f %% fidèle, entendu « %s »"%(d["id"],si+1,q*100,ent.strip()))
             for i,m in enumerate(M):ph.append({"t":t+m[0][1],"d":m[-1][2]-m[0][1],"mots":[[k,round(t+u,3),round(t+max(v,u+.05),3)] for k,u,v in m]})
             t+=L+.12
