@@ -1,0 +1,473 @@
+{
+ "id": "keynote-06-krach-1929",
+ "titre": "10 dollars en poche",
+ "format": "histoire",
+ "voix": "voix/conteur",
+ "stable": true,
+ "eclat": true,
+ "debit": 1.14,
+ "generique": 2.2,
+ "musique": "tension.mp3",
+ "musique_force": 1.25,
+ "musique_retrait": 0.5,
+ "legende": "1929 : avec 10 dollars, tu pouvais acheter 100 dollars d'actions. Voici pourquoi ça a mal fini. Tu aurais emprunté ?",
+ "hashtags": [
+  "bourse",
+  "finance",
+  "motiondesign",
+  "histoire",
+  "apprendresurtiktok"
+ ],
+ "chiffres_reels": true,
+ "sources": [
+  "Federal Reserve History — https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+  "Library of Congress, July 8 — https://www.loc.gov/item/today-in-history/july-08",
+  "History.com — https://www.history.com/topics/great-depression/1929-stock-market-crash"
+ ],
+ "fiche": {
+  "retenir": "Emprunter pour investir multiplie les gains, mais aussi les pertes : une petite baisse peut tout effacer.",
+  "question": "Avec 10 dollars à toi et 90 empruntés, que se passe-t-il si le prix baisse de 10 % ?",
+  "reponse": "Tes 100 dollars d'actions valent 90. Tu dois rembourser 90. Il ne te reste rien."
+ },
+ "scenes": [
+  {
+   "type": "histoire",
+   "nom": "debut",
+   "tension": 0.7,
+   "say": [
+    "Tu as 10 dollars en poche.",
+    "Et tu achètes 100 dollars d'actions."
+   ],
+   "sons": [
+    [
+     "bulle",
+     0,
+     "10",
+     0
+    ],
+    [
+     "monte",
+     1,
+     null,
+     -0.3
+    ],
+    [
+     "impact",
+     1,
+     "100",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "pret",
+   "tension": 0.6,
+   "say": [
+    "Comment ? On te prête le reste.",
+    "En 1929, beaucoup d'Américains font ça."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "bulle",
+     0,
+     "prete",
+     0
+    ],
+    [
+     "neon",
+     0,
+     "reste",
+     0.1
+    ],
+    [
+     "tac",
+     1,
+     null,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "levier",
+   "tension": 0.6,
+   "say": [
+    "Ça s'appelle l'effet de levier.",
+    "Tu soulèves gros avec peu d'argent à toi."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "mot",
+     0,
+     "levier",
+     0
+    ],
+    [
+     "monte",
+     1,
+     "souleves",
+     -0.5
+    ],
+    [
+     "tac",
+     1,
+     "gros",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "monte",
+   "tension": 0.6,
+   "say": [
+    "L'action monte de 10 % ?",
+    "Tu rembourses, et tu as doublé ta mise."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "monte",
+     0,
+     "monte",
+     -0.5
+    ],
+    [
+     "clic",
+     1,
+     "rembourses",
+     0
+    ],
+    [
+     "neon",
+     1,
+     "double",
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "baisse",
+   "tension": 0.9,
+   "say": [
+    "Elle baisse de 10 % ?",
+    "Tu rembourses, et il te reste zéro."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "chute",
+     0,
+     "baisse",
+     -0.1
+    ],
+    [
+     "clic",
+     1,
+     "rembourses",
+     0
+    ],
+    [
+     "impact",
+     1,
+     "zero",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "appel",
+   "tension": 0.8,
+   "say": [
+    "Et celui qui a prêté n'attend pas.",
+    "Il réclame de l'argent : c'est l'appel de marge.",
+    "Tu ne peux pas payer ? Il vend tes actions."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "telephone",
+     0,
+     "attend",
+     -0.3
+    ],
+    [
+     "mot",
+     1,
+     "marge",
+     0
+    ],
+    [
+     "clic",
+     2,
+     "vend",
+     0
+    ],
+    [
+     "clic",
+     2,
+     "actions",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "panique",
+   "tension": 1,
+   "say": [
+    "Le 24 octobre 1929, c'est la panique.",
+    "Le 29, 16 millions d'actions changent de main."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "cloche",
+     0,
+     null,
+     0
+    ],
+    [
+     "foule",
+     0,
+     "panique",
+     -0.4
+    ],
+    [
+     "impact",
+     1,
+     "16",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "spirale",
+   "tension": 1,
+   "say": [
+    "Des ventes forcées font baisser le prix.",
+    "Et la baisse force d'autres ventes."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "tac",
+     0,
+     "ventes",
+     0
+    ],
+    [
+     "tac",
+     0,
+     "baisser",
+     0
+    ],
+    [
+     "tac",
+     1,
+     "baisse",
+     0
+    ],
+    [
+     "tac",
+     1,
+     "force",
+     0
+    ],
+    [
+     "tac",
+     1,
+     "ventes",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "chute",
+   "tension": 0.9,
+   "say": [
+    "En moins de trois ans, la Bourse perd 89 %.",
+    "De 100 dollars, il en reste 11."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "chute",
+     0,
+     "bourse",
+     -0.2
+    ],
+    [
+     "impact",
+     0,
+     "89",
+     0
+    ],
+    [
+     "neon",
+     1,
+     "11",
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "retour",
+   "tension": 0.6,
+   "say": [
+    "Pour remonter, il faut une multiplication par 9.",
+    "Ça a pris 25 ans."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "bulle",
+     0,
+     "multiplication",
+     0
+    ],
+    [
+     "monte",
+     1,
+     "25",
+     -1
+    ],
+    [
+     "tac",
+     1,
+     "25",
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "patience",
+   "tension": 0.5,
+   "say": [
+    "Avec ton propre argent, tu peux attendre.",
+    "Avec l'argent des autres, ce sont eux qui décident."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "bulle",
+     0,
+     "attendre",
+     0
+    ],
+    [
+     "griffe",
+     1,
+     "decident",
+     -0.1
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "fin",
+   "tension": 0.7,
+   "say": [
+    "Et toi, en 1929 ?",
+    "Tu aurais emprunté, ou refusé ?"
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "clic",
+     1,
+     "emprunte",
+     0
+    ],
+    [
+     "clic",
+     1,
+     "refuse",
+     0
+    ],
+    [
+     "monte",
+     1,
+     "refuse",
+     0.35
+    ],
+    [
+     "impact",
+     1,
+     "refuse",
+     1.4
+    ],
+    [
+     "mot",
+     1,
+     "refuse",
+     1.75
+    ]
+   ]
+  }
+ ]
+}

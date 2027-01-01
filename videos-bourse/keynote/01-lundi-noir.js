@@ -1,8 +1,4 @@
 // Où est passé l'argent ? — une fonction par scène ; elle construit les objets puis renvoie la mise à jour (u = secondes depuis le début de la scène)
-const euro='\u202f$',puce=(q,cls,icone,t,css='')=>el(q.cam,'puce '+cls,icone+`<span>${t}</span>`,css);
-const flotte=(t,k,a=1)=>({dx:Math.sin(t*.7+k*1.9)*9*a,dy:Math.cos(t*.6+k*2.7)*12*a,dr:Math.sin(t*.5+k)*2.2*a});
-const terme=(q,n,y=300)=>{const e=puce(q,q.theme==='clair'?'carte':'verre',`<span class="rond" style="width:44px;height:44px;background:${VF};color:#fff;font-size:26px">${n}</span>`,'Mot à retenir','font-size:32px;padding:.42em 1em .42em .5em');return(u,t0,t1=1e9)=>{const a=res(u-t0),s=ex(ph(u,t1,.4));pose(e,{x:540,y:y+(1-a)*60-s*60,s:.7+.3*a,o:cl((u-t0)*5)*(1-s)})}};
-const jour=(n,d,f)=>Array.from({length:n},(_,i)=>f(i/(n-1),i));
 
 scene('solde','nuit','zoom',q=>{const S=q.S,soir=quand(S,1),h=quand(S,1,'774'),w=520,hh=1010;
  const tel=el(q.cam,'g3','',`width:${w}px;height:${hh}px`);
