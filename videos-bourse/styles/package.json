@@ -1,0 +1,22 @@
+{
+  "name": "st",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/baloo-2": "^6.0.3",
+    "@fontsource/caveat-brush": "^6.0.1",
+    "@fontsource/oswald": "^6.0.2",
+    "@fontsource/playfair-display": "^6.0.2",
+    "@fontsource/special-elite": "^6.0.0",
+    "gsap": "^3.15.1",
+    "roughjs": "^4.6.6",
+    "three": "^0.188.0"
+  }
+}

@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Caveat;src:url(/node_modules/@fontsource/caveat-brush/files/caveat-brush-latin-400-normal.woff2)}
+@font-face{font-family:Playfair;font-weight:900;src:url(/node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Playfair;font-weight:400;src:url(/node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:Playfair;font-weight:700;font-style:italic;src:url(/node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Elite;src:url(/node_modules/@fontsource/special-elite/files/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:Oswald;font-weight:700;src:url(/node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:800;src:url(/node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2)}
+body{margin:0;background:#000}</style><canvas id=c width=1080 height=1920></canvas>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+const n=new URLSearchParams(location.search).get('s');
+await Promise.all([...document.fonts].map(f=>f.load()));await document.fonts.load('900 50px "Inter Display"');
+const m=await import('/s/s'+n+'.js');await m.init?.();const k=document.getElementById('c'),c=k.getContext('2d',{willReadFrequently:false});
+const NOM={1:'Motion design premium',2:'Flat design illustré',3:'Isométrique 3D',4:'Documentaire cinématique',5:'Tableau blanc',6:'Typographie cinétique',7:'Rétro / vintage',8:'Personnages 3D',9:'Le mélange'}[n];const eti=()=>{c.save();c.font='700 30px "Inter Display"';c.textBaseline='middle';const s=n+'  ·  '+NOM,w=c.measureText(s).width+52;c.fillStyle='rgba(5,10,24,.72)';c.beginPath();c.roundRect(540-w/2,44,w,58,29);c.fill();c.fillStyle='#fff';c.textAlign='center';c.fillText(s,540,74);c.restore()};
+const acc=Object.assign(document.createElement('canvas'),{width:1080,height:1920}),A=acc.getContext('2d');
+window.photo=(t,sub=1)=>{for(let j=0;j<sub;j++){c.reset();c.imageSmoothingQuality='high';m.rendre(c,t+j/sub*.6/30);eti();if(sub>1){A.globalAlpha=1/(j+1);A.drawImage(k,0,0)}}return(sub>1?acc:k).toDataURL('image/jpeg',.94).split(',')[1]};window.pret=true;
+</script>
