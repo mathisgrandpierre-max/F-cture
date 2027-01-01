@@ -1,0 +1,515 @@
+{
+ "id": "melange-05-wall-street",
+ "titre": "L'arbre de Wall Street",
+ "format": "histoire",
+ "voix": "voix/conteur",
+ "stable": true,
+ "eclat": true,
+ "debit": 1.14,
+ "generique": 2.2,
+ "musique": "revelation.mp3",
+ "musique_force": 1.25,
+ "musique_retrait": 0.5,
+ "legende": "1792 : un homme en prison, 24 courtiers et deux règles. Wall Street commence là. Et toi, tu connais les frais que tu paies ?",
+ "hashtags": [
+  "bourse",
+  "finance",
+  "motiondesign",
+  "histoire",
+  "apprendresurtiktok"
+ ],
+ "chiffres_reels": true,
+ "sources": [
+  "History.com — https://www.history.com/articles/new-york-stock-exchange-origin-buttonwood-agreement-tree",
+  "SEC Historical Society — https://sechistorical.org/",
+  "American Heritage, The Great Crash of 1792 — https://americanheritage.com/great-crash-1792",
+  "Time — https://time.com/4777959/buttonwood-agreement-stock-exchange"
+ ],
+ "fiche": {
+  "retenir": "Une bourse, c'est surtout des règles : qui a le droit de négocier, et combien coûte chaque opération.",
+  "question": "Que décident les 24 courtiers en 1792 ?",
+  "reponse": "De négocier en priorité entre eux et de ne pas descendre sous une commission de 0,25 %."
+ },
+ "scenes": [
+  {
+   "type": "histoire",
+   "nom": "debut",
+   "tension": 0.7,
+   "say": [
+    "Wall Street serait née sous un arbre.",
+    "Et tout commence par un homme en prison."
+   ],
+   "sons": [
+    [
+     "bulle",
+     0,
+     "arbre",
+     0
+    ],
+    [
+     "neon",
+     0,
+     "arbre",
+     0.1
+    ],
+    [
+     "griffe",
+     1,
+     "prison",
+     -0.3
+    ],
+    [
+     "impact",
+     1,
+     "prison",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "duer",
+   "tension": 0.6,
+   "say": [
+    "William Duer est riche, et il a des amis puissants.",
+    "Il emprunte énormément pour parier sur la hausse."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "clic",
+     0,
+     "riche",
+     0
+    ],
+    [
+     "bulle",
+     1,
+     "emprunte",
+     0
+    ],
+    [
+     "bulle",
+     1,
+     "enormement",
+     0
+    ],
+    [
+     "bulle",
+     1,
+     "parier",
+     0
+    ],
+    [
+     "monte",
+     1,
+     "hausse",
+     -0.9
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "speculer",
+   "tension": 0.6,
+   "say": [
+    "Ça s'appelle spéculer.",
+    "Tu achètes juste pour revendre plus cher."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "mot",
+     0,
+     "speculer",
+     0
+    ],
+    [
+     "clic",
+     1,
+     "achetes",
+     0
+    ],
+    [
+     "clic",
+     1,
+     "revendre",
+     0
+    ],
+    [
+     "neon",
+     1,
+     "cher",
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "chute",
+   "tension": 1,
+   "say": [
+    "Mais en mars 1792, les prix tombent.",
+    "Il ne peut plus rembourser. Il finit en prison."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "chute",
+     0,
+     "prix",
+     0
+    ],
+    [
+     "griffe",
+     1,
+     "finit",
+     -0.1
+    ],
+    [
+     "tonnerre",
+     1,
+     "prison",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "dominos",
+   "tension": 0.9,
+   "say": [
+    "Ceux qui lui avaient prêté perdent leur argent.",
+    "C'est la panique à New York."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "tac",
+     0,
+     "perdent",
+     0
+    ],
+    [
+     "tac",
+     0,
+     "perdent",
+     0.14
+    ],
+    [
+     "tac",
+     0,
+     "perdent",
+     0.28
+    ],
+    [
+     "tac",
+     0,
+     "perdent",
+     0.42
+    ],
+    [
+     "foule",
+     1,
+     null,
+     -0.3
+    ],
+    [
+     "neon",
+     1,
+     "panique",
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "courtiers",
+   "tension": 0.6,
+   "say": [
+    "Le 17 mai, 24 courtiers se réunissent.",
+    "Un courtier, c'est celui qui achète et vend pour toi."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "bulle",
+     0,
+     "24",
+     0
+    ],
+    [
+     "bulle",
+     0,
+     "24",
+     0.12
+    ],
+    [
+     "bulle",
+     0,
+     "24",
+     0.24
+    ],
+    [
+     "mot",
+     1,
+     "courtier",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "arbre",
+   "tension": 0.5,
+   "say": [
+    "La légende dit : sous un platane.",
+    "Les historiens en sont moins sûrs."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "bulle",
+     0,
+     "platane",
+     0
+    ],
+    [
+     "neon",
+     1,
+     "moins",
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "pacte",
+   "tension": 0.8,
+   "say": [
+    "Ils signent deux règles.",
+    "Un : négocier d'abord entre eux.",
+    "Deux : au moins 0,25 % de commission."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "griffe",
+     0,
+     "signent",
+     0
+    ],
+    [
+     "tac",
+     1,
+     null,
+     0
+    ],
+    [
+     "tac",
+     2,
+     null,
+     0
+    ],
+    [
+     "neon",
+     2,
+     "25",
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "commission",
+   "tension": 0.6,
+   "say": [
+    "La commission, c'est ce que tu paies à chaque opération."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "mot",
+     0,
+     "commission",
+     0
+    ],
+    [
+     "clic",
+     0,
+     "paies",
+     0
+    ],
+    [
+     "clic",
+     0,
+     "commission",
+     0.45
+    ],
+    [
+     "clic",
+     0,
+     "operation",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "frais",
+   "tension": 0.7,
+   "say": [
+    "Tu places 1 000 euros. 1 % à l'achat, 1 % à la vente.",
+    "Le prix n'a pas bougé. Tu as perdu presque 20 euros."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "clic",
+     0,
+     "achat",
+     0
+    ],
+    [
+     "clic",
+     0,
+     "vente",
+     0
+    ],
+    [
+     "impact",
+     1,
+     "20",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "naissance",
+   "tension": 0.8,
+   "say": [
+    "De ce petit accord est née la Bourse de New York.",
+    "Une Bourse, c'est d'abord des règles."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "monte",
+     0,
+     "bourse",
+     -1
+    ],
+    [
+     "impact",
+     0,
+     "york",
+     -0.3
+    ],
+    [
+     "neon",
+     1,
+     "regles",
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "fin",
+   "tension": 0.7,
+   "say": [
+    "Et toi, tes frais ?",
+    "Tu les connais, ou pas du tout ?"
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "clic",
+     1,
+     "connais",
+     0
+    ],
+    [
+     "clic",
+     1,
+     "tout",
+     0
+    ],
+    [
+     "monte",
+     1,
+     "tout",
+     0.35
+    ],
+    [
+     "impact",
+     1,
+     "tout",
+     1.4
+    ],
+    [
+     "mot",
+     1,
+     "tout",
+     1.75
+    ]
+   ]
+  }
+ ]
+}

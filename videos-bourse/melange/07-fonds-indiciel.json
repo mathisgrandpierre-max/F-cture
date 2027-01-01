@@ -1,0 +1,447 @@
+{
+ "id": "melange-07-fonds-indiciel",
+ "titre": "La folie de Bogle",
+ "format": "histoire",
+ "voix": "voix/conteur",
+ "stable": true,
+ "eclat": true,
+ "debit": 1.14,
+ "generique": 2.2,
+ "musique": "revelation.mp3",
+ "musique_force": 1.25,
+ "musique_retrait": 0.5,
+ "legende": "1976 : il veut tout acheter, sans choisir. On se moque de lui, et pourtant… Toi, tu choisis ou tu prends tout ?",
+ "hashtags": [
+  "bourse",
+  "finance",
+  "motiondesign",
+  "histoire",
+  "apprendresurtiktok"
+ ],
+ "chiffres_reels": true,
+ "sources": [
+  "Vanguard, communiqué du 31/08/2026 — https://corporate.vanguard.com/content/corporatesite/us/en/corp/who-we-are/pressroom/press-release-50th-anniversary-vanguard-500-index-fund-083126.html",
+  "Morningstar — https://www.morningstar.com/funds/index-fund-turns-50-how-jack-bogle-changed-investing-forever",
+  "Jason Zweig — https://jasonzweig.com/?p=5486"
+ ],
+ "fiche": {
+  "retenir": "Un fonds indiciel achète une petite part de toutes les entreprises d'un indice, au lieu d'essayer de choisir les gagnantes. Il baisse quand le marché baisse.",
+  "question": "Que fait un fonds indiciel ?",
+  "reponse": "Il suit un indice en achetant ses entreprises, sans chercher à deviner lesquelles vont gagner. Il ne protège pas des baisses."
+ },
+ "scenes": [
+  {
+   "type": "histoire",
+   "nom": "debut",
+   "tension": 0.7,
+   "say": [
+    "1976. Wall Street se moque d'un homme.",
+    "Son idée ? Tout acheter, sans choisir."
+   ],
+   "sons": [
+    [
+     "bulle",
+     0,
+     "moque",
+     0
+    ],
+    [
+     "bulle",
+     0,
+     "moque",
+     0.15
+    ],
+    [
+     "bulle",
+     0,
+     "homme",
+     0
+    ],
+    [
+     "impact",
+     1,
+     "tout",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "chercher",
+   "tension": 0.5,
+   "say": [
+    "Les professionnels cherchent les meilleures actions.",
+    "John Bogle, lui, arrête de chercher."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "clic",
+     0,
+     "cherchent",
+     0
+    ],
+    [
+     "clic",
+     0,
+     "meilleures",
+     0
+    ],
+    [
+     "tac",
+     1,
+     "arrete",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "tout",
+   "tension": 0.7,
+   "say": [
+    "Il veut un petit morceau de 500 grandes entreprises.",
+    "Toutes en même temps."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "bulle",
+     0,
+     "morceau",
+     0
+    ],
+    [
+     "monte",
+     0,
+     "500",
+     -0.6
+    ],
+    [
+     "impact",
+     1,
+     "toutes",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "indiciel",
+   "tension": 0.6,
+   "say": [
+    "Ça s'appelle un fonds indiciel.",
+    "Un panier qui copie un indice."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "mot",
+     0,
+     "indiciel",
+     0
+    ],
+    [
+     "bulle",
+     1,
+     "panier",
+     0
+    ],
+    [
+     "neon",
+     1,
+     "copie",
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "folie",
+   "tension": 0.9,
+   "say": [
+    "On appelle ça la folie de Bogle.",
+    "Il espère 150 millions de dollars. Il en obtient 11."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "griffe",
+     0,
+     "folie",
+     0
+    ],
+    [
+     "monte",
+     1,
+     "150",
+     -0.5
+    ],
+    [
+     "chute",
+     1,
+     "obtient",
+     -0.3
+    ],
+    [
+     "impact",
+     1,
+     "11",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "manque",
+   "tension": 0.7,
+   "say": [
+    "Pas assez pour acheter les 500.",
+    "Il commence avec 280."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "tac",
+     0,
+     "500",
+     0
+    ],
+    [
+     "neon",
+     1,
+     "280",
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "diversifier",
+   "tension": 0.6,
+   "say": [
+    "Une entreprise s'écroule ? Il en reste 499.",
+    "Ça s'appelle la diversification."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "chute",
+     0,
+     "ecroule",
+     -0.2
+    ],
+    [
+     "tac",
+     0,
+     "499",
+     0
+    ],
+    [
+     "mot",
+     1,
+     "diversification",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "frais",
+   "tension": 0.5,
+   "say": [
+    "Et personne à payer pour choisir.",
+    "Donc les frais sont plus bas."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "clic",
+     0,
+     "personne",
+     0
+    ],
+    [
+     "bulle",
+     1,
+     "bas",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "geant",
+   "tension": 0.8,
+   "say": [
+    "Aujourd'hui, ce fonds pèse plus de 1 000 milliards de dollars."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "monte",
+     0,
+     "pese",
+     -0.4
+    ],
+    [
+     "impact",
+     0,
+     "1000",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "etf",
+   "tension": 0.6,
+   "say": [
+    "Tu connais peut-être son cousin : l'ETF.",
+    "Un panier qui s'achète comme une action."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "mot",
+     0,
+     "etf",
+     0
+    ],
+    [
+     "clic",
+     1,
+     "achete",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "limite",
+   "tension": 0.9,
+   "say": [
+    "Mais si tout le marché tombe, ton panier tombe aussi.",
+    "Rien n'est garanti."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "chute",
+     0,
+     "marche",
+     0
+    ],
+    [
+     "impact",
+     0,
+     "aussi",
+     0
+    ],
+    [
+     "neon",
+     1,
+     "garanti",
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "fin",
+   "tension": 0.7,
+   "say": [
+    "Et toi, tu ferais quoi ?",
+    "Tu choisis, ou tu prends tout ?"
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "clic",
+     1,
+     "choisis",
+     0
+    ],
+    [
+     "clic",
+     1,
+     "tout",
+     0
+    ],
+    [
+     "monte",
+     1,
+     "tout",
+     0.35
+    ],
+    [
+     "impact",
+     1,
+     "tout",
+     1.4
+    ],
+    [
+     "mot",
+     1,
+     "tout",
+     1.75
+    ]
+   ]
+  }
+ ]
+}
