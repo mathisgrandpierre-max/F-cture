@@ -1,0 +1,454 @@
+{
+ "id": "melange-08-ponzi",
+ "titre": "L'homme qui promettait 50 %",
+ "format": "histoire",
+ "voix": "voix/conteur",
+ "stable": true,
+ "eclat": true,
+ "debit": 1.14,
+ "generique": 2.2,
+ "musique": "tension.mp3",
+ "musique_force": 1.25,
+ "musique_retrait": 0.5,
+ "legende": "Boston, 1920 : 50 % de gain en 45 jours, et au début il paie vraiment. Voilà comment reconnaître ce piège. Toi, tu aurais signé ?",
+ "hashtags": [
+  "bourse",
+  "histoire",
+  "arnaque",
+  "economie",
+  "apprendresurtiktok"
+ ],
+ "chiffres_reels": true,
+ "sources": [
+  "Smithsonian Magazine, In Ponzi We Trust — https://www.smithsonianmag.com/history/in-ponzi-we-trust-64016168/",
+  "Smithsonian National Postal Museum, Ponzi Scheme — https://postalmuseum.si.edu/exhibition/behind-the-badge-case-histories-scams-and-schemes/ponzi-scheme",
+  "CNN, Who was Ponzi (160 millions et 27 000 coupons) — https://www.cnn.com/2008/LIVING/wayoflife/12/23/mf.ponzi.scheme/",
+  "Time, Payment (remboursement total de 37,5 %) — https://time.com/archive/6863517/business-finance-ponzi-payment",
+  "SEC, Ponzi Scheme (signaux d'alerte) — https://www.investor.gov/protect-your-investments/fraud/types-fraud/ponzi-scheme",
+  "AMF, Éviter les arnaques — https://www.amf-france.org/sites/institutionnel/files/pdf/59186/fr/Eviter_les_arnaques.pdf"
+ ],
+ "fiche": {
+  "retenir": "Dans une pyramide de Ponzi, l'argent des nouveaux sert à payer les anciens. Rien n'est vraiment gagné, et tout s'écroule quand les nouveaux manquent. Un gain énorme et garanti est un signal d'alerte.",
+  "question": "D'où vient l'argent versé aux premiers clients d'une pyramide de Ponzi ?",
+  "reponse": "De l'argent apporté par les clients suivants, et non d'un vrai placement."
+ },
+ "scenes": [
+  {
+   "type": "histoire",
+   "nom": "debut",
+   "tension": 0.8,
+   "say": [
+    "Boston, 1920. Cet homme promet l'impossible.",
+    "50 % de gain en 45 jours."
+   ],
+   "sons": [
+    [
+     "cloche",
+     0,
+     "boston",
+     0
+    ],
+    [
+     "griffe",
+     0,
+     "impossible",
+     0
+    ],
+    [
+     "impact",
+     1,
+     "50",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "paie",
+   "tension": 0.5,
+   "say": [
+    "Tu lui confies 100 dollars. Il t'en rend 150.",
+    "Et au début, il paie vraiment."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "bulle",
+     0,
+     "100",
+     0
+    ],
+    [
+     "monte",
+     0,
+     "rend",
+     -0.3
+    ],
+    [
+     "bulle",
+     0,
+     "150",
+     0
+    ],
+    [
+     "tac",
+     1,
+     "paie",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "rendement",
+   "tension": 0.5,
+   "say": [
+    "Ce que ton argent rapporte, c'est le rendement."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "bulle",
+     0,
+     "rapporte",
+     0
+    ],
+    [
+     "mot",
+     0,
+     "rendement",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "coupons",
+   "tension": 0.6,
+   "say": [
+    "Son secret ? Des coupons postaux, achetés moins cher à l'étranger.",
+    "Sur le papier, ça marche."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "clic",
+     0,
+     "coupons",
+     0
+    ],
+    [
+     "clic",
+     0,
+     "etranger",
+     0
+    ],
+    [
+     "tac",
+     1,
+     "papier",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "file",
+   "tension": 0.8,
+   "say": [
+    "Des dizaines de milliers de gens lui confient leur argent.",
+    "Même des policiers."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "foule",
+     0,
+     "dizaines",
+     0
+    ],
+    [
+     "monte",
+     0,
+     "milliers",
+     -0.3
+    ],
+    [
+     "bulle",
+     1,
+     "policiers",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "calcul",
+   "tension": 0.9,
+   "say": [
+    "Un journaliste fait le calcul. Il lui faudrait 160 millions de coupons.",
+    "Il en circule 27 000."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "clic",
+     0,
+     "calcul",
+     0
+    ],
+    [
+     "monte",
+     0,
+     "160",
+     -0.6
+    ],
+    [
+     "impact",
+     1,
+     "27000",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "pyramide",
+   "tension": 0.7,
+   "say": [
+    "Alors d'où vient l'argent ? Des nouveaux clients. Il sert à payer les anciens.",
+    "C'est une pyramide de Ponzi."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "bulle",
+     0,
+     "nouveaux",
+     0
+    ],
+    [
+     "monte",
+     0,
+     "payer",
+     -0.2
+    ],
+    [
+     "mot",
+     1,
+     "pyramide",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "chute",
+   "tension": 1,
+   "say": [
+    "Le jour où les nouveaux manquent, tout s'écroule."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "tac",
+     0,
+     "manquent",
+     0
+    ],
+    [
+     "tonnerre",
+     0,
+     "tout",
+     -0.1
+    ],
+    [
+     "chute",
+     0,
+     "ecroule",
+     -0.1
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "arret",
+   "tension": 0.8,
+   "say": [
+    "12 août 1920. Ponzi est arrêté.",
+    "Ses clients récupèrent moins de la moitié de leur argent."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "impact",
+     0,
+     "arrete",
+     0
+    ],
+    [
+     "chute",
+     1,
+     "moins",
+     -0.2
+    ],
+    [
+     "tac",
+     1,
+     "moitie",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "signaux",
+   "tension": 0.6,
+   "say": [
+    "Retiens trois signaux d'alerte.",
+    "Un gain énorme. Garanti. Et il faut faire vite."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "neon",
+     1,
+     "enorme",
+     0
+    ],
+    [
+     "neon",
+     1,
+     "garanti",
+     0
+    ],
+    [
+     "neon",
+     1,
+     "vite",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "mefie",
+   "tension": 0.6,
+   "say": [
+    "Plus la promesse est belle, plus tu dois te méfier."
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "monte",
+     0,
+     "promesse",
+     -0.2
+    ],
+    [
+     "impact",
+     0,
+     "mefier",
+     0
+    ]
+   ]
+  },
+  {
+   "type": "histoire",
+   "nom": "fin",
+   "tension": 0.5,
+   "say": [
+    "Et toi, en 1920, tu aurais signé ?",
+    "Oui, ou jamais ?"
+   ],
+   "sons": [
+    [
+     "souffle",
+     0,
+     null,
+     -0.42
+    ],
+    [
+     "clic",
+     1,
+     "oui",
+     0
+    ],
+    [
+     "clic",
+     1,
+     "jamais",
+     0
+    ],
+    [
+     "monte",
+     1,
+     "jamais",
+     0.35
+    ],
+    [
+     "impact",
+     1,
+     "jamais",
+     1.4
+    ],
+    [
+     "mot",
+     1,
+     "jamais",
+     1.75
+    ]
+   ]
+  }
+ ]
+}
